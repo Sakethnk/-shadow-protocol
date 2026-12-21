@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://scripts/weapons/weapon_data.gd" id="1_data"]
+
+[resource]
+script = ExtResource("1_data")
+display_name = "Assault Rifle"
+slot = 3
+ammo_id = &"rifle"
+damage = 25.0
+knockback = 60.0
+hit_stop_frames = 0
+fire_interval = 0.09
+automatic = true
+spread_degrees = 4.0
+bullet_speed = 1800.0
+bullet_color = Color(1, 0.75, 0.3, 1)
+clip_size = 30
+max_reserve = 90
+reload_time = 1.8
+noise_radius = 700.0
+awareness_per_shot = 3.0

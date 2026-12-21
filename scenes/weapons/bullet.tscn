@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/weapons/bullet.gd" id="1_bullet"]
+[ext_resource type="Script" path="res://scripts/combat/hitbox.gd" id="2_hitbox"]
+[ext_resource type="PackedScene" path="res://scenes/effects/hit_spark.tscn" id="3_spark"]
+
+[node name="Bullet" type="Node2D" node_paths=PackedStringArray("hitbox")]
+z_index = 2
+script = ExtResource("1_bullet")
+hit_effect_scene = ExtResource("3_spark")
+hitbox = NodePath("Hitbox")
+
+[node name="Hitbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("2_hitbox")

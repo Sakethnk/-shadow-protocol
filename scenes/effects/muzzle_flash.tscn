@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/effects/flash_effect.gd" id="1_flash"]
+
+[node name="MuzzleFlash" type="Node2D"]
+z_index = 3
+script = ExtResource("1_flash")
+duration = 0.06
+radius = 5.0
+color = Color(1, 0.9, 0.5, 1)
+spark_count = 3
+spark_length = 9.0
+spark_spread_degrees = 20.0

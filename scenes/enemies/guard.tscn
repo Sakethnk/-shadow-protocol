@@ -1,0 +1,137 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/enemy_base.gd" id="1_enemy"]
+[ext_resource type="Script" path="res://scripts/components/vision_cone.gd" id="2_vision"]
+[ext_resource type="Script" path="res://scripts/combat/hurtbox.gd" id="3_hurtbox"]
+[ext_resource type="Script" path="res://scripts/combat/hitbox.gd" id="4_hitbox"]
+[ext_resource type="Script" path="res://scripts/enemies/enemy_state_machine.gd" id="5_state_machine"]
+[ext_resource type="Script" path="res://scripts/enemies/enemy_states/patrol.gd" id="6_patrol"]
+[ext_resource type="Script" path="res://scripts/enemies/enemy_states/suspicious.gd" id="7_suspicious"]
+[ext_resource type="Script" path="res://scripts/enemies/enemy_states/alert.gd" id="8_alert"]
+[ext_resource type="Script" path="res://scripts/enemies/enemy_states/chase.gd" id="9_chase"]
+[ext_resource type="Script" path="res://scripts/enemies/enemy_states/attack.gd" id="10_attack"]
+[ext_resource type="Script" path="res://scripts/enemies/enemy_states/stunned.gd" id="11_stunned"]
+[ext_resource type="Script" path="res://scripts/enemies/enemy_states/dead.gd" id="12_dead"]
+[ext_resource type="Script" path="res://scripts/enemies/enemy_states/taken_down.gd" id="13_taken_down"]
+[ext_resource type="PackedScene" path="res://scenes/props/pickup.tscn" id="14_pickup"]
+[ext_resource type="Resource" path="res://data/weapons/silenced_pistol.tres" id="15_pistol"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(28, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_punch"]
+size = Vector2(32, 20)
+
+[node name="Guard" type="CharacterBody2D" node_paths=PackedStringArray("state_machine", "hurtbox", "sprite", "vision", "alert_label", "prompt_label")]
+collision_layer = 4
+collision_mask = 1
+script = ExtResource("1_enemy")
+state_machine = NodePath("StateMachine")
+hurtbox = NodePath("Hurtbox")
+sprite = NodePath("Sprite")
+vision = NodePath("VisionCone")
+alert_label = NodePath("AlertLabel")
+prompt_label = NodePath("PromptLabel")
+drop_scene = ExtResource("14_pickup")
+drop_weapon = ExtResource("15_pistol")
+
+[node name="VisionCone" type="Node2D" parent="."]
+position = Vector2(0, -48)
+script = ExtResource("2_vision")
+
+[node name="Sprite" type="ColorRect" parent="."]
+offset_left = -14.0
+offset_top = -60.0
+offset_right = 14.0
+mouse_filter = 2
+color = Color(0.85, 0.2, 0.2, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -30)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("3_hurtbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -30)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="PunchHitbox" type="Area2D" parent="."]
+position = Vector2(30, -34)
+collision_layer = 16
+collision_mask = 2
+script = ExtResource("4_hitbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PunchHitbox"]
+shape = SubResource("RectangleShape2D_punch")
+
+[node name="Slash" type="ColorRect" parent="PunchHitbox"]
+offset_left = -16.0
+offset_top = -10.0
+offset_right = 16.0
+offset_bottom = 10.0
+mouse_filter = 2
+color = Color(1, 0.5, 0.2, 0.55)
+
+[node name="AlertLabel" type="Label" parent="."]
+offset_left = -20.0
+offset_top = -94.0
+offset_right = 20.0
+offset_bottom = -64.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PromptLabel" type="Label" parent="."]
+visible = false
+offset_left = -30.0
+offset_top = -118.0
+offset_right = 30.0
+offset_bottom = -96.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 16
+text = "E"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PatrolA" type="Marker2D" parent="."]
+position = Vector2(-150, 0)
+
+[node name="PatrolB" type="Marker2D" parent="."]
+position = Vector2(150, 0)
+
+[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("initial_state")]
+script = ExtResource("5_state_machine")
+initial_state = NodePath("Patrol")
+
+[node name="Patrol" type="Node" parent="StateMachine"]
+script = ExtResource("6_patrol")
+
+[node name="Suspicious" type="Node" parent="StateMachine"]
+script = ExtResource("7_suspicious")
+
+[node name="Alert" type="Node" parent="StateMachine"]
+script = ExtResource("8_alert")
+
+[node name="Chase" type="Node" parent="StateMachine"]
+script = ExtResource("9_chase")
+
+[node name="Attack" type="Node" parent="StateMachine" node_paths=PackedStringArray("hitbox")]
+script = ExtResource("10_attack")
+hitbox = NodePath("../../PunchHitbox")
+
+[node name="Stunned" type="Node" parent="StateMachine"]
+script = ExtResource("11_stunned")
+
+[node name="TakenDown" type="Node" parent="StateMachine"]
+script = ExtResource("13_taken_down")
+
+[node name="Dead" type="Node" parent="StateMachine"]
+script = ExtResource("12_dead")

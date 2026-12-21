@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://scripts/weapons/weapon_data.gd" id="1_data"]
+
+[resource]
+script = ExtResource("1_data")
+display_name = "Gunner Rifle"
+slot = 3
+ammo_id = &"rifle"
+damage = 15.0
+knockback = 160.0
+hit_stop_frames = 3
+spread_degrees = 0.0
+bullet_speed = 900.0
+max_range = 700.0
+bullet_color = Color(1, 0.35, 0.25, 1)
+noise_radius = 0.0

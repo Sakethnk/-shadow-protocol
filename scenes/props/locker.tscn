@@ -1,0 +1,54 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/props/locker.gd" id="1_locker"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_locker"]
+size = Vector2(36, 68)
+
+[node name="Locker" type="Area2D" node_paths=PackedStringArray("door", "prompt_label")]
+collision_layer = 32
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_locker")
+door = NodePath("Door")
+prompt_label = NodePath("PromptLabel")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -34)
+shape = SubResource("RectangleShape2D_locker")
+
+[node name="Frame" type="ColorRect" parent="."]
+offset_left = -18.0
+offset_top = -68.0
+offset_right = 18.0
+mouse_filter = 2
+color = Color(0.2, 0.24, 0.28, 1)
+
+[node name="Door" type="ColorRect" parent="."]
+offset_left = -15.0
+offset_top = -65.0
+offset_right = 15.0
+offset_bottom = -3.0
+mouse_filter = 2
+color = Color(0.35, 0.42, 0.5, 1)
+
+[node name="Vents" type="ColorRect" parent="Door"]
+offset_left = 6.0
+offset_top = 8.0
+offset_right = 24.0
+offset_bottom = 14.0
+mouse_filter = 2
+color = Color(0.12, 0.14, 0.17, 1)
+
+[node name="PromptLabel" type="Label" parent="."]
+visible = false
+offset_left = -30.0
+offset_top = -96.0
+offset_right = 30.0
+offset_bottom = -74.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 16
+text = "E"
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -1,0 +1,18 @@
+{
+	"lockdown": [
+		"Securing the facility. Please remain where you are, Agent Hunt.",
+		"Doors sealed. It is for your own safety.",
+		"Lockdown engaged. I do hope you are not claustrophobic."
+	],
+	"alert": [
+		"I see you, Agent Hunt.",
+		"There you are. I was beginning to worry.",
+		"Every camera is mine, Agent Hunt. Every one.",
+		"Please stop resisting. It is very inefficient."
+	],
+	"predictable": [
+		"You are predictable, Agent Hunt.",
+		"I have seen this move before. Several times, in fact.",
+		"Habits are a weakness, Agent Hunt. I have adjusted my guards."
+	]
+}

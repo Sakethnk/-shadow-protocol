@@ -1,0 +1,84 @@
+extends CanvasLayer
+## On-screen HUD: Agent Hunt's health, weapon and ammo, the SOVEREIGN awareness meter and SOVEREIGN's lines.
+## Listens to the player's health_changed and ammo_changed signals and to the SovereignAI autoload.
+
+@export var player: Player
+@export var health_bar: ProgressBar
+@export var health_label: Label
+@export var weapon_label: Label
+@export var ammo_label: Label
+@export var refusal_label: Label
+@export var empty_ammo_color: Color = Color(1.0, 0.35, 0.3)
+## Seconds a "NO SPARE AMMO" / "CLIP FULL" message stays next to the ammo count.
+@export var refusal_show_time: float = 1.2
+
+@export_group("SOVEREIGN")
+@export var awareness_bar: ProgressBar
+@export var line_label: Label
+@export var calm_color: Color = Color(0.25, 0.55, 1.0)
+@export var alarm_color: Color = Color(1.0, 0.15, 0.1)
+## Seconds a SOVEREIGN line stays fully visible before fading.
+@export var line_show_time: float = 3.5
+@export var line_fade_time: float = 0.6
+
+var _awareness_fill: StyleBoxFlat
+var _line_tween: Tween
+var _refusal_tween: Tween
+
+
+func _ready() -> void:
+	player.health_changed.connect(_on_health_changed)
+	_on_health_changed(player.health, player.max_health)
+	player.weapons.ammo_changed.connect(_on_ammo_changed)
+	player.weapons.action_refused.connect(_on_action_refused)
+	refusal_label.modulate.a = 0.0
+	player.weapons.emit_status()
+	# Own copy of the fill style so the colour can change at runtime.
+	_awareness_fill = (awareness_bar.get_theme_stylebox(&"fill") as StyleBoxFlat).duplicate()
+	awareness_bar.add_theme_stylebox_override(&"fill", _awareness_fill)
+	awareness_bar.max_value = SovereignAI.max_awareness
+	SovereignAI.awareness_changed.connect(_on_awareness_changed)
+	SovereignAI.line_spoken.connect(_on_line_spoken)
+	_on_awareness_changed(SovereignAI.awareness)
+	line_label.modulate.a = 0.0
+
+
+func _on_health_changed(current: float, maximum: float) -> void:
+	health_bar.max_value = maximum
+	health_bar.value = current
+	health_label.text = "%d / %d" % [ceili(current), ceili(maximum)]
+
+
+func _on_ammo_changed(weapon: WeaponData, clip: int, reserve: int, reloading: bool) -> void:
+	if weapon == null:
+		weapon_label.text = "UNARMED"
+		ammo_label.text = ""
+		return
+	weapon_label.text = weapon.display_name.to_upper()
+	ammo_label.text = "RELOADING..." if reloading else "%d / %d" % [clip, reserve]
+	ammo_label.modulate = empty_ammo_color if clip == 0 and not reloading else Color.WHITE
+
+
+func _on_action_refused(reason: String) -> void:
+	refusal_label.text = reason
+	if _refusal_tween != null:
+		_refusal_tween.kill()
+	refusal_label.modulate.a = 1.0
+	_refusal_tween = create_tween()
+	_refusal_tween.tween_interval(refusal_show_time)
+	_refusal_tween.tween_property(refusal_label, "modulate:a", 0.0, 0.3)
+
+
+func _on_awareness_changed(value: float) -> void:
+	awareness_bar.value = value
+	_awareness_fill.bg_color = calm_color.lerp(alarm_color, value / SovereignAI.max_awareness)
+
+
+func _on_line_spoken(text: String) -> void:
+	line_label.text = "SOVEREIGN: \"%s\"" % text
+	if _line_tween != null:
+		_line_tween.kill()
+	line_label.modulate.a = 1.0
+	_line_tween = create_tween()
+	_line_tween.tween_interval(line_show_time)
+	_line_tween.tween_property(line_label, "modulate:a", 0.0, line_fade_time)

@@ -1,0 +1,204 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/player/player.gd" id="1_player"]
+[ext_resource type="Script" path="res://scripts/player/state_machine.gd" id="2_state_machine"]
+[ext_resource type="Script" path="res://scripts/player/player_states/idle.gd" id="3_idle"]
+[ext_resource type="Script" path="res://scripts/player/player_states/run.gd" id="4_run"]
+[ext_resource type="Script" path="res://scripts/player/player_states/jump.gd" id="5_jump"]
+[ext_resource type="Script" path="res://scripts/player/player_states/fall.gd" id="6_fall"]
+[ext_resource type="Script" path="res://scripts/player/player_states/crouch.gd" id="7_crouch"]
+[ext_resource type="Script" path="res://scripts/player/player_states/attack.gd" id="8_attack"]
+[ext_resource type="Script" path="res://scripts/player/player_states/heavy_attack.gd" id="9_heavy"]
+[ext_resource type="Script" path="res://scripts/player/player_states/block.gd" id="10_block"]
+[ext_resource type="Script" path="res://scripts/player/player_states/dodge.gd" id="11_dodge"]
+[ext_resource type="Script" path="res://scripts/player/player_states/hurt.gd" id="12_hurt"]
+[ext_resource type="Script" path="res://scripts/combat/hitbox.gd" id="13_hitbox"]
+[ext_resource type="Script" path="res://scripts/combat/hurtbox.gd" id="14_hurtbox"]
+[ext_resource type="Script" path="res://scripts/player/player_states/dead.gd" id="15_dead"]
+[ext_resource type="Script" path="res://scripts/player/interactor.gd" id="16_interactor"]
+[ext_resource type="Script" path="res://scripts/player/player_states/takedown.gd" id="17_takedown"]
+[ext_resource type="Script" path="res://scripts/player/player_states/hidden.gd" id="18_hidden"]
+[ext_resource type="Script" path="res://scripts/player/player_states/drag.gd" id="19_drag"]
+[ext_resource type="Script" path="res://scripts/player/player_states/aim.gd" id="20_aim"]
+[ext_resource type="Script" path="res://scripts/weapons/weapon_holder.gd" id="21_weapons"]
+[ext_resource type="Script" path="res://scripts/components/laser_sight.gd" id="22_laser"]
+[ext_resource type="Resource" path="res://data/weapons/silenced_pistol.tres" id="23_pistol"]
+[ext_resource type="PackedScene" path="res://scenes/weapons/bullet.tscn" id="24_bullet"]
+[ext_resource type="PackedScene" path="res://scenes/effects/muzzle_flash.tscn" id="25_flash"]
+[ext_resource type="Script" path="res://scripts/weapons/weapon_data.gd" id="26_weapon_data"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+resource_local_to_scene = true
+size = Vector2(24, 56)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_light"]
+size = Vector2(32, 28)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_heavy"]
+size = Vector2(48, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_interact"]
+size = Vector2(140, 60)
+
+[node name="Player" type="CharacterBody2D" groups=["player"] node_paths=PackedStringArray("state_machine", "body_shape", "hurtbox", "hurtbox_shape", "sprite", "visor", "interactor", "weapons")]
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("1_player")
+state_machine = NodePath("StateMachine")
+body_shape = NodePath("CollisionShape2D")
+hurtbox = NodePath("Hurtbox")
+hurtbox_shape = NodePath("Hurtbox/CollisionShape2D")
+sprite = NodePath("Sprite")
+visor = NodePath("Sprite/Visor")
+interactor = NodePath("Interactor")
+weapons = NodePath("Weapons")
+
+[node name="Sprite" type="ColorRect" parent="."]
+offset_left = -12.0
+offset_top = -56.0
+offset_right = 12.0
+mouse_filter = 2
+color = Color(0.2, 0.45, 0.95, 1)
+
+[node name="Visor" type="ColorRect" parent="Sprite"]
+offset_left = 14.0
+offset_top = 8.0
+offset_right = 22.0
+offset_bottom = 13.0
+mouse_filter = 2
+color = Color(0.7, 1, 1, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -28)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("14_hurtbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -28)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="LightHitbox" type="Area2D" parent="."]
+position = Vector2(26, -30)
+collision_layer = 8
+collision_mask = 4
+script = ExtResource("13_hitbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LightHitbox"]
+shape = SubResource("RectangleShape2D_light")
+
+[node name="Slash" type="ColorRect" parent="LightHitbox"]
+offset_left = -16.0
+offset_top = -14.0
+offset_right = 16.0
+offset_bottom = 14.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0.45)
+
+[node name="HeavyHitbox" type="Area2D" parent="."]
+position = Vector2(34, -30)
+collision_layer = 8
+collision_mask = 4
+script = ExtResource("13_hitbox")
+shake_strength = 6.0
+shake_duration = 0.18
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HeavyHitbox"]
+shape = SubResource("RectangleShape2D_heavy")
+
+[node name="Slash" type="ColorRect" parent="HeavyHitbox"]
+offset_left = -24.0
+offset_top = -20.0
+offset_right = 24.0
+offset_bottom = 20.0
+mouse_filter = 2
+color = Color(1, 0.85, 0.4, 0.5)
+
+[node name="Interactor" type="Area2D" parent="." node_paths=PackedStringArray("player")]
+collision_layer = 0
+collision_mask = 36
+monitorable = false
+script = ExtResource("16_interactor")
+player = NodePath("..")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactor"]
+position = Vector2(0, -28)
+shape = SubResource("RectangleShape2D_interact")
+
+[node name="Weapons" type="Node2D" parent="." node_paths=PackedStringArray("laser")]
+position = Vector2(0, -38)
+script = ExtResource("21_weapons")
+starting_weapons = Array[ExtResource("26_weapon_data")]([ExtResource("23_pistol")])
+starting_reserve = Dictionary[StringName, int]({
+&"9mm": 8
+})
+bullet_scene = ExtResource("24_bullet")
+muzzle_flash_scene = ExtResource("25_flash")
+laser = NodePath("LaserSight")
+
+[node name="LaserSight" type="Line2D" parent="Weapons"]
+z_index = 2
+width = 1.5
+default_color = Color(1, 0.2, 0.2, 0.55)
+script = ExtResource("22_laser")
+blocking_mask = 5
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(0, -40)
+zoom = Vector2(1.5, 1.5)
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0
+
+[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("initial_state")]
+script = ExtResource("2_state_machine")
+initial_state = NodePath("Idle")
+
+[node name="Idle" type="Node" parent="StateMachine"]
+script = ExtResource("3_idle")
+
+[node name="Run" type="Node" parent="StateMachine"]
+script = ExtResource("4_run")
+
+[node name="Jump" type="Node" parent="StateMachine"]
+script = ExtResource("5_jump")
+
+[node name="Fall" type="Node" parent="StateMachine"]
+script = ExtResource("6_fall")
+
+[node name="Crouch" type="Node" parent="StateMachine"]
+script = ExtResource("7_crouch")
+
+[node name="Attack" type="Node" parent="StateMachine" node_paths=PackedStringArray("hitbox")]
+script = ExtResource("8_attack")
+hitbox = NodePath("../../LightHitbox")
+
+[node name="HeavyAttack" type="Node" parent="StateMachine" node_paths=PackedStringArray("hitbox")]
+script = ExtResource("9_heavy")
+hitbox = NodePath("../../HeavyHitbox")
+
+[node name="Block" type="Node" parent="StateMachine"]
+script = ExtResource("10_block")
+
+[node name="Dodge" type="Node" parent="StateMachine"]
+script = ExtResource("11_dodge")
+
+[node name="Hurt" type="Node" parent="StateMachine"]
+script = ExtResource("12_hurt")
+
+[node name="Dead" type="Node" parent="StateMachine"]
+script = ExtResource("15_dead")
+
+[node name="Takedown" type="Node" parent="StateMachine"]
+script = ExtResource("17_takedown")
+
+[node name="Hidden" type="Node" parent="StateMachine"]
+script = ExtResource("18_hidden")
+
+[node name="Drag" type="Node" parent="StateMachine"]
+script = ExtResource("19_drag")
+
+[node name="Aim" type="Node" parent="StateMachine"]
+script = ExtResource("20_aim")

@@ -1,0 +1,50 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/security_camera.gd" id="1_camera"]
+[ext_resource type="Script" path="res://scripts/components/vision_cone.gd" id="2_vision"]
+
+[node name="SecurityCamera" type="Node2D" node_paths=PackedStringArray("vision", "lens")]
+script = ExtResource("1_camera")
+vision = NodePath("VisionCone")
+lens = NodePath("Lens")
+
+[node name="VisionCone" type="Node2D" parent="."]
+position = Vector2(0, 8)
+script = ExtResource("2_vision")
+angle_degrees = 30.0
+view_distance = 420.0
+ray_count = 21
+calm_color = Color(0.4, 0.7, 1, 0.12)
+alert_color = Color(1, 0.2, 0.15, 0.25)
+
+[node name="WallPlate" type="ColorRect" parent="."]
+offset_left = -14.0
+offset_top = -30.0
+offset_right = 14.0
+offset_bottom = -22.0
+mouse_filter = 2
+color = Color(0.35, 0.37, 0.42, 1)
+
+[node name="Bracket" type="ColorRect" parent="."]
+offset_left = -2.0
+offset_top = -22.0
+offset_right = 2.0
+offset_bottom = -6.0
+mouse_filter = 2
+color = Color(0.35, 0.37, 0.42, 1)
+
+[node name="Body" type="ColorRect" parent="."]
+offset_left = -12.0
+offset_top = -8.0
+offset_right = 12.0
+offset_bottom = 8.0
+mouse_filter = 2
+color = Color(0.18, 0.2, 0.24, 1)
+
+[node name="Lens" type="ColorRect" parent="."]
+offset_left = -4.0
+offset_top = 2.0
+offset_right = 4.0
+offset_bottom = 10.0
+mouse_filter = 2
+color = Color(0.3, 0.8, 0.4, 1)

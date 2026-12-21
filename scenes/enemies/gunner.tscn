@@ -1,0 +1,43 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/enemies/guard.tscn" id="1_guard"]
+[ext_resource type="Script" path="res://scripts/enemies/enemy_states/gunner_chase.gd" id="2_chase"]
+[ext_resource type="Script" path="res://scripts/enemies/enemy_states/gunner_shoot.gd" id="3_shoot"]
+[ext_resource type="Script" path="res://scripts/components/laser_sight.gd" id="4_laser"]
+[ext_resource type="Resource" path="res://data/weapons/gunner_rifle.tres" id="5_gunner_rifle"]
+[ext_resource type="Resource" path="res://data/weapons/assault_rifle.tres" id="6_assault_rifle"]
+[ext_resource type="PackedScene" path="res://scenes/weapons/bullet.tscn" id="7_bullet"]
+[ext_resource type="PackedScene" path="res://scenes/effects/muzzle_flash.tscn" id="8_flash"]
+
+[node name="Gunner" instance=ExtResource("1_guard")]
+body_color = Color(0.9, 0.5, 0.1, 1)
+drop_weapon = ExtResource("6_assault_rifle")
+drop_gives_weapon = true
+drop_amount_min = 12
+drop_amount_max = 12
+
+[node name="Gun" type="ColorRect" parent="."]
+offset_left = -10.0
+offset_top = -44.0
+offset_right = 10.0
+offset_bottom = -38.0
+mouse_filter = 2
+color = Color(0.12, 0.12, 0.14, 1)
+
+[node name="AimLine" type="Line2D" parent="."]
+z_index = 2
+width = 1.5
+default_color = Color(1, 0.1, 0.1, 0.85)
+script = ExtResource("4_laser")
+max_length = 800.0
+blocking_mask = 3
+
+[node name="Chase" parent="StateMachine"]
+script = ExtResource("2_chase")
+
+[node name="Shoot" type="Node" parent="StateMachine" node_paths=PackedStringArray("laser")]
+script = ExtResource("3_shoot")
+weapon = ExtResource("5_gunner_rifle")
+laser = NodePath("../../AimLine")
+bullet_scene = ExtResource("7_bullet")
+muzzle_flash_scene = ExtResource("8_flash")
