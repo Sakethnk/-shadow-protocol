@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/hud.gd" id="1_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="2_pause"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBox_bar_bg"]
 bg_color = Color(0.05, 0.05, 0.08, 0.85)
@@ -16,7 +17,7 @@ bg_color = Color(0.3, 0.85, 0.4, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBox_awareness_fill"]
 bg_color = Color(0.25, 0.55, 1, 1)
 
-[node name="HUD" type="CanvasLayer" node_paths=PackedStringArray("health_bar", "health_label", "awareness_bar", "line_label", "weapon_label", "ammo_label", "refusal_label")]
+[node name="HUD" type="CanvasLayer" node_paths=PackedStringArray("health_bar", "health_label", "awareness_bar", "line_label", "weapon_label", "ammo_label", "refusal_label", "toast_label")]
 script = ExtResource("1_hud")
 health_bar = NodePath("Panel/HealthBar")
 health_label = NodePath("Panel/HealthLabel")
@@ -25,6 +26,7 @@ line_label = NodePath("LineLabel")
 weapon_label = NodePath("Panel/WeaponLabel")
 ammo_label = NodePath("Panel/AmmoLabel")
 refusal_label = NodePath("Panel/RefusalLabel")
+toast_label = NodePath("ToastLabel")
 
 [node name="Panel" type="Control" parent="."]
 layout_mode = 3
@@ -169,3 +171,21 @@ theme_override_constants/outline_size = 5
 theme_override_font_sizes/font_size = 18
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="ToastLabel" type="Label" parent="."]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -170.0
+offset_bottom = -136.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 0.88, 0.45, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PauseMenu" parent="." instance=ExtResource("2_pause")]

@@ -11,9 +11,15 @@
 [ext_resource type="PackedScene" path="res://scenes/enemies/gunner.tscn" id="9_gunner"]
 [ext_resource type="PackedScene" path="res://scenes/props/pickup.tscn" id="10_pickup"]
 [ext_resource type="Resource" path="res://data/weapons/tranquilizer_gun.tres" id="11_tranq"]
+[ext_resource type="PackedScene" path="res://scenes/props/dialogue_trigger.tscn" id="12_dialogue_trigger"]
+[ext_resource type="PackedScene" path="res://scenes/props/note.tscn" id="13_note"]
+[ext_resource type="PackedScene" path="res://scenes/props/puzzle_station.tscn" id="14_station"]
+[ext_resource type="PackedScene" path="res://scenes/props/intel_pickup.tscn" id="15_intel"]
+[ext_resource type="PackedScene" path="res://scenes/props/checkpoint.tscn" id="16_checkpoint"]
+[ext_resource type="PackedScene" path="res://scenes/props/mission_exit.tscn" id="17_exit"]
 
 [sub_resource type="RectangleShape2D" id="Shape_floor"]
-size = Vector2(3200, 80)
+size = Vector2(4400, 80)
 
 [sub_resource type="RectangleShape2D" id="Shape_crate"]
 size = Vector2(48, 48)
@@ -41,21 +47,21 @@ size = Vector2(30, 40)
 [node name="Background" type="ColorRect" parent="."]
 offset_left = -400.0
 offset_top = -900.0
-offset_right = 3600.0
+offset_right = 4800.0
 offset_bottom = 400.0
 mouse_filter = 2
 color = Color(0.08, 0.09, 0.12, 1)
 
 [node name="Floor" type="StaticBody2D" parent="."]
-position = Vector2(1600, 40)
+position = Vector2(2200, 40)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Floor"]
 shape = SubResource("Shape_floor")
 
 [node name="ColorRect" type="ColorRect" parent="Floor"]
-offset_left = -1600.0
+offset_left = -2200.0
 offset_top = -40.0
-offset_right = 1600.0
+offset_right = 2200.0
 offset_bottom = 40.0
 mouse_filter = 2
 color = Color(0.3, 0.32, 0.36, 1)
@@ -75,7 +81,7 @@ mouse_filter = 2
 color = Color(0.22, 0.24, 0.28, 1)
 
 [node name="WallRight" type="StaticBody2D" parent="."]
-position = Vector2(3220, -300)
+position = Vector2(4420, -300)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WallRight"]
 shape = SubResource("Shape_wall")
@@ -200,26 +206,6 @@ offset_bottom = 40.0
 mouse_filter = 2
 color = Color(0.3, 0.32, 0.36, 1)
 
-[node name="Exit" type="Node2D" parent="."]
-position = Vector2(3160, 0)
-
-[node name="ColorRect" type="ColorRect" parent="Exit"]
-offset_left = -30.0
-offset_top = -80.0
-offset_right = 30.0
-mouse_filter = 2
-color = Color(0.2, 0.6, 0.3, 0.6)
-
-[node name="Label" type="Label" parent="Exit"]
-offset_left = -30.0
-offset_top = -104.0
-offset_right = 30.0
-offset_bottom = -82.0
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 4
-text = "EXIT"
-horizontal_alignment = 1
-
 [node name="Locker" parent="." instance=ExtResource("5_locker")]
 position = Vector2(1820, 0)
 
@@ -268,11 +254,90 @@ position = Vector2(-150, 0)
 [node name="PatrolB" parent="Gunner"]
 position = Vector2(80, 0)
 
+[node name="PatchIntroTrigger" parent="." instance=ExtResource("12_dialogue_trigger")]
+position = Vector2(150, 0)
+dialogue_file = "res://data/dialogue/test_patch_intro.json"
+size = Vector2(260, 160)
+
+[node name="RosaChoiceTrigger" parent="." instance=ExtResource("12_dialogue_trigger")]
+position = Vector2(470, 0)
+dialogue_file = "res://data/dialogue/test_choice.json"
+size = Vector2(60, 160)
+
+[node name="KeypadNote1" parent="." instance=ExtResource("13_note")]
+position = Vector2(720, 0)
+dialogue_file = "res://data/dialogue/note_keypad_1.json"
+
+[node name="IntelMemo" parent="." instance=ExtResource("15_intel")]
+position = Vector2(950, -270)
+intel_id = "intel_sovereign_memo"
+codex_id = "bletchley_enigma"
+
+[node name="Checkpoint1" parent="." instance=ExtResource("16_checkpoint")]
+position = Vector2(1440, 0)
+checkpoint_id = "test_checkpoint_1"
+
+[node name="VigenereKeyNote" parent="." instance=ExtResource("13_note")]
+position = Vector2(2500, -160)
+dialogue_file = "res://data/dialogue/note_vigenere_key.json"
+
+[node name="IntelManifest" parent="." instance=ExtResource("15_intel")]
+position = Vector2(3000, -80)
+intel_id = "intel_shipping_manifest"
+codex_id = "one_time_pad"
+
+[node name="Checkpoint2" parent="." instance=ExtResource("16_checkpoint")]
+position = Vector2(3170, 0)
+checkpoint_id = "test_checkpoint_2"
+
+[node name="CipherTerminal" parent="." instance=ExtResource("14_station")]
+position = Vector2(3300, 0)
+puzzle_file = "res://data/puzzles/cipher_caesar_test.json"
+station_name = "CIPHER TERMINAL"
+
+[node name="CipherDoor" parent="." instance=ExtResource("8_door")]
+position = Vector2(3420, 0)
+marked = false
+starts_locked = true
+
+[node name="ForgeryDesk" parent="." instance=ExtResource("14_station")]
+position = Vector2(3560, 0)
+puzzle_file = "res://data/puzzles/forgery_test.json"
+station_name = "DOCUMENT DESK"
+idle_color = Color(0.95, 0.85, 0.5, 1)
+
+[node name="KeypadNote2" parent="." instance=ExtResource("13_note")]
+position = Vector2(3700, 0)
+dialogue_file = "res://data/dialogue/note_keypad_2.json"
+
+[node name="KeypadTerminal" parent="." instance=ExtResource("14_station")]
+position = Vector2(3800, 0)
+puzzle_file = "res://data/puzzles/keypad_test.json"
+station_name = "KEYPAD"
+idle_color = Color(1, 0.55, 0.2, 1)
+
+[node name="KeypadDoor" parent="." instance=ExtResource("8_door")]
+position = Vector2(3900, 0)
+marked = false
+starts_locked = true
+
+[node name="ArchiveTerminal" parent="." instance=ExtResource("14_station")]
+position = Vector2(4060, 0)
+puzzle_file = "res://data/puzzles/cipher_vigenere_test.json"
+station_name = "ARCHIVE TERMINAL"
+
+[node name="MissionExit" parent="." instance=ExtResource("17_exit")]
+position = Vector2(4300, 0)
+
 [node name="Player" parent="." instance=ExtResource("1_player")]
 position = Vector2(120, 0)
 
 [node name="HUD" parent="." node_paths=PackedStringArray("player") instance=ExtResource("4_hud")]
 player = NodePath("../Player")
+
+
+[connection signal="solved" from="CipherTerminal" to="CipherDoor" method="unlock"]
+[connection signal="solved" from="KeypadTerminal" to="KeypadDoor" method="unlock"]
 
 [editable path="Guard2"]
 [editable path="Gunner"]

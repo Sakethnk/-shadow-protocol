@@ -5,7 +5,7 @@ extends Node2D
 ## muzzle_distance along the aim direction. The Aim state calls aim() and try_fire().
 
 signal ammo_changed(weapon: WeaponData, clip: int, reserve: int, reloading: bool)
-## A reload or shot couldn't happen; reason is short text for the HUD ("NO SPARE AMMO", "CLIP FULL").
+## A reload or shot couldn't happen; reason is HUD text from data/ui_text.json.
 signal action_refused(reason: String)
 
 @export var starting_weapons: Array[WeaponData] = []
@@ -87,7 +87,7 @@ func try_fire(direction: Vector2) -> bool:
 		return false
 	if _clips[current.ammo_id] <= 0:
 		if _reserves.get(current.ammo_id, 0) <= 0:
-			action_refused.emit("OUT OF AMMO")
+			action_refused.emit(JsonData.ui("ammo_out"))
 		start_reload()
 		return false
 	_clips[current.ammo_id] -= 1
@@ -110,10 +110,10 @@ func start_reload() -> void:
 	if current == null or _reload_timer > 0.0:
 		return
 	if _clips[current.ammo_id] >= current.clip_size:
-		action_refused.emit("CLIP FULL")
+		action_refused.emit(JsonData.ui("ammo_clip_full"))
 		return
 	if _reserves.get(current.ammo_id, 0) <= 0:
-		action_refused.emit("NO SPARE AMMO")
+		action_refused.emit(JsonData.ui("ammo_no_spare"))
 		return
 	_reload_timer = current.reload_time
 	emit_status()
@@ -144,6 +144,42 @@ func collect(weapon: WeaponData, amount: int, gives_weapon: bool) -> bool:
 	var taken: int = _add_reserve(weapon, amount)
 	emit_status()
 	return taken > 0
+
+
+## Owned weapons and ammo, for checkpoints (JSON-friendly: resource paths and plain numbers).
+func get_state() -> Dictionary:
+	var paths: Array[String] = []
+	for weapon: WeaponData in weapons:
+		paths.append(weapon.resource_path)
+	return {
+		"weapons": paths,
+		"current": current.resource_path if current != null else "",
+		"clips": _clips.duplicate(),
+		"reserves": _reserves.duplicate(),
+	}
+
+
+func set_state(state: Dictionary) -> void:
+	weapons.clear()
+	_clips.clear()
+	_reserves.clear()
+	for path: Variant in state.get("weapons", []):
+		var weapon: WeaponData = load(str(path)) as WeaponData
+		if weapon != null:
+			_add_weapon(weapon, 0)
+	var clips: Dictionary = state.get("clips", {})
+	for id: Variant in clips:
+		_clips[StringName(str(id))] = int(clips[id])
+	var reserves: Dictionary = state.get("reserves", {})
+	for id: Variant in reserves:
+		_reserves[StringName(str(id))] = int(reserves[id])
+	var current_path: String = str(state.get("current", ""))
+	current = load(current_path) as WeaponData if current_path != "" else null
+	if current == null and not weapons.is_empty():
+		current = weapons[0]
+	_reload_timer = 0.0
+	_cooldown = 0.0
+	emit_status()
 
 
 ## Tells listeners (the HUD) the current weapon and ammo.

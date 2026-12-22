@@ -1,6 +1,6 @@
 class_name Interactor
 extends Area2D
-## Finds what Agent Hunt can interact with nearby (takedown targets, lockers, bodies)
+## Finds what Agent Hunt can interact with nearby (takedown targets, lockers, Interactables, bodies)
 ## and shows a prompt above the best one. The player's states read the results.
 
 @export var player: Player
@@ -10,6 +10,7 @@ extends Area2D
 
 var takedown_target: Enemy
 var locker: Locker
+var interactable: Interactable
 var body: Enemy
 
 var _prompt_target: Node2D
@@ -19,6 +20,7 @@ var _prompt_target: Node2D
 func refresh(prompts_allowed: bool) -> void:
 	takedown_target = null
 	locker = null
+	interactable = null
 	body = null
 	var best_takedown: float = INF
 	var best_body: float = INF
@@ -34,10 +36,17 @@ func refresh(prompts_allowed: bool) -> void:
 		elif distance < best_takedown and enemy.can_be_taken_down_by(player):
 			best_takedown = distance
 			takedown_target = enemy
+	var best_interactable: float = INF
 	for area: Area2D in get_overlapping_areas():
 		var found: Locker = area as Locker
 		if found != null:
 			locker = found
+		var usable: Interactable = area as Interactable
+		if usable != null and usable.can_interact():
+			var distance: float = absf(usable.global_position.x - player.global_position.x)
+			if distance < best_interactable:
+				best_interactable = distance
+				interactable = usable
 	_update_prompt(prompts_allowed)
 
 
@@ -51,6 +60,9 @@ func _update_prompt(prompts_allowed: bool) -> void:
 		elif locker != null:
 			target = locker
 			text = locker_prompt
+		elif interactable != null:
+			target = interactable
+			text = interactable.prompt_text
 		elif body != null:
 			target = body
 			text = body_prompt
@@ -69,3 +81,7 @@ func _set_prompt(target: Node2D, text: String) -> void:
 	var found: Locker = target as Locker
 	if found != null:
 		found.set_prompt(text)
+		return
+	var usable: Interactable = target as Interactable
+	if usable != null:
+		usable.set_prompt(text)

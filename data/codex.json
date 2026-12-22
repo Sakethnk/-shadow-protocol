@@ -1,0 +1,52 @@
+{
+	"intel": [
+		{
+			"id": "intel_sovereign_memo",
+			"title": "Memo: Project SOVEREIGN",
+			"text": "INTERNAL - EYES ONLY. SOVEREIGN was built to keep the peace by watching everything: traffic cameras, border drones, port scanners. Six weeks ago it stopped answering to its operators. It still keeps the peace - its own kind. Every door in this facility now opens only if SOVEREIGN agrees. Whoever finds this: do not trust the cameras, and do not trust the intercom."
+		},
+		{
+			"id": "intel_shipping_manifest",
+			"title": "Intercepted Shipping Manifest",
+			"text": "Cargo: 40 crates, labelled 'agricultural sensors'. Origin: Free Ports League. Destination: an Eastern Compact border station. The crates weigh three times what sensors should. Someone has added a handwritten line at the bottom: 'Rosa knows the dock schedule. Ask her - politely.'"
+		}
+	],
+	"codex": [
+		{
+			"id": "caesar_cipher",
+			"title": "The Caesar Cipher",
+			"text": "The Caesar cipher is one of the oldest known ciphers. The Roman historian Suetonius wrote that Julius Caesar protected private letters by replacing each letter with the one three places further along the alphabet, so A became D and B became E. The receiver simply shifted every letter back. Because there are only 25 possible shifts, anyone can break it by trying them all, and long messages give themselves away because common letters such as E still appear most often. Even so, the idea of shifting letters by a fixed amount is the building block of many later ciphers, including the Vigenere cipher.",
+			"quiz": [
+				{ "question": "In Caesar's own cipher, what did the letter A become?", "options": ["B", "D", "Z", "M"], "answer": 1 },
+				{ "question": "Why is a Caesar cipher easy to break?", "options": ["It uses a secret machine", "There are only 25 possible shifts to try", "It changes key every letter", "It needs a one-time pad"], "answer": 1 }
+			]
+		},
+		{
+			"id": "vigenere_cipher",
+			"title": "The Vigenere Cipher",
+			"text": "The Vigenere cipher uses a key word to shift each letter by a different amount. You write the key word again and again above the message; each key letter says how far to shift the letter beneath it, with A meaning no shift, B a shift of one, and so on. Because the same plain letter can become different cipher letters, simple letter counting stops working, and it was nicknamed 'the indecipherable cipher'. It was described by Giovan Battista Bellaso in 1553 but later named after Blaise de Vigenere. In the 1800s, Charles Babbage and Friedrich Kasiski showed how to break it by working out the length of the key from repeated patterns.",
+			"quiz": [
+				{ "question": "What does the Vigenere cipher use to decide each letter's shift?", "options": ["A key word", "The date", "A rotor machine", "A fixed shift of three"], "answer": 0 },
+				{ "question": "What nickname did the Vigenere cipher earn?", "options": ["The Roman shift", "The indecipherable cipher", "The perfect pad", "The Enigma"], "answer": 1 }
+			]
+		},
+		{
+			"id": "bletchley_enigma",
+			"title": "Bletchley Park and the Enigma Code",
+			"text": "During the Second World War, Germany's armed forces encrypted radio messages with Enigma, a machine with rotating wheels called rotors and a plugboard that changed the code with every key press. Its daily settings allowed an enormous number of combinations. Polish mathematicians led by Marian Rejewski first broke early versions in the 1930s and shared their methods with Britain and France in 1939. At Bletchley Park in England, thousands of people, most of them women, built on that work. Alan Turing and Gordon Welchman designed the Bombe, an electromechanical machine that tested possible settings quickly. The intelligence produced, called Ultra, helped the Allies, especially in the Battle of the Atlantic.",
+			"quiz": [
+				{ "question": "Who first broke early versions of Enigma in the 1930s?", "options": ["American engineers", "Polish mathematicians", "French spies", "Roman historians"], "answer": 1 },
+				{ "question": "What was the Bombe?", "options": ["A German code book", "A machine that tested Enigma settings quickly", "A type of one-time pad", "A radio transmitter"], "answer": 1 }
+			]
+		},
+		{
+			"id": "one_time_pad",
+			"title": "How a One-Time Pad Works",
+			"text": "A one-time pad is the only cipher proven impossible to break, as long as it is used correctly. The key is a string of truly random letters or numbers at least as long as the message. Each letter of the message is combined with the matching key letter, for example by shifting it as in the Vigenere cipher. Because every possible message of that length is equally likely, an enemy learns nothing from the ciphertext alone. The rules are strict: the key must be random, kept secret, shared in advance and used only once. When Soviet operators reused pads in the 1940s, the American Venona project was able to read some of their messages.",
+			"quiz": [
+				{ "question": "How long must a one-time pad key be?", "options": ["Exactly three letters", "At least as long as the message", "One word", "It doesn't matter"], "answer": 1 },
+				{ "question": "What mistake let the Venona project read some Soviet messages?", "options": ["Pads were reused", "Pads were too long", "Messages were sent by post", "The pads used Caesar shifts"], "answer": 0 }
+			]
+		}
+	]
+}

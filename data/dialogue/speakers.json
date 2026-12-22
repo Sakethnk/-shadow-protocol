@@ -1,0 +1,9 @@
+{
+	"default": { "portrait": "#8a93a6", "text": "#ffffff" },
+	"Patch": { "portrait": "#3fbf5f", "text": "#ffffff" },
+	"SOVEREIGN": { "portrait": "#e03030", "text": "#ff5a4a", "glitch": true },
+	"Rosa": { "portrait": "#9b59d0", "text": "#ffffff" },
+	"Sami": { "portrait": "#f08c2a", "text": "#ffffff" },
+	"Hunt": { "portrait": "#3a73f0", "text": "#cfe0ff" },
+	"Note": { "portrait": "#d9c98c", "text": "#f2ead0" }
+}

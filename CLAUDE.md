@@ -35,3 +35,20 @@ Gameplay: close combat, stealth, gadgets, code puzzles and diplomacy choices.
 | reload | R | — (empty clip auto-reloads on fire) |
 | weapon_1 / 2 / 3 | 1 / 2 / 3 | — |
 | weapon_prev / weapon_next | — | D-pad left / D-pad right |
+
+## Systems (all text lives in data/, edit JSON — no code needed)
+Autoloads: GameFeel, NoiseBus, SovereignAI, MissionStats, GameState (flags, trust, intel, codex, skill points), DialogueManager, SaveSystem (user://save.json). UI strings: data/ui_text.json.
+
+**New dialogue** — add `data/dialogue/<name>.json`:
+- `"style"`: `"earpiece"` (radio box, game keeps running) or `"conversation"` (pauses, can have choices).
+- `"lines"`: list of `{ "speaker", "text" }`. Optional per line: `"id"` (jump target), `"goto"` (`"<id>"` or `"end"`), `"set_flags"` `{ "flag": true }`, `"trust"` `{ "Name": 10 }`, `"choices"` (2-4 of `{ "text", "goto", "set_flags", "trust" }`, conversation only).
+- Speaker colours/glitch: data/dialogue/speakers.json. Trigger it with a DialogueTrigger (scenes/props/dialogue_trigger.tscn, set `dialogue_file`, `one_shot`) or a Note (scenes/props/note.tscn).
+
+**New puzzle** — add `data/puzzles/<name>.json`, place scenes/props/puzzle_station.tscn and set `puzzle_file`; connect its `solved` signal to a door's `unlock()`.
+- Common: `"type"` (`cipher` | `keypad` | `forgery`), `"title"`, `"prompt"`, `"hints"` (3 strings Patch reads), optional `"unlocks_codex"` (codex id).
+- cipher: `"cipher": "caesar"` + `"shift"` + `"show_wheel"`, or `"vigenere"` + `"key"`; `"answer"` is the plain text (the encrypted text is generated).
+- keypad: `"code"` (e.g. `"2719"`). forgery: `"document"`, `"fields"`: list of `{ "label", "value", "wrong", "reason" }` with exactly 2 `"wrong": true`.
+
+**New codex or intel entry** — add to data/codex.json:
+- `"codex"` list: `{ "id", "title", "text", "quiz": [ { "question", "options": [4 strings], "answer": <index 0-3> } ] }`. Unlock it from a puzzle (`"unlocks_codex"`) or an IntelPickup (`codex_id`).
+- `"intel"` list: `{ "id", "title", "text" }`. Place scenes/props/intel_pickup.tscn and set `intel_id`.

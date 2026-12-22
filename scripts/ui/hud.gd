@@ -1,6 +1,7 @@
 extends CanvasLayer
-## On-screen HUD: Agent Hunt's health, weapon and ammo, the SOVEREIGN awareness meter and SOVEREIGN's lines.
-## Listens to the player's health_changed and ammo_changed signals and to the SovereignAI autoload.
+## On-screen HUD: Agent Hunt's health, weapon and ammo, the SOVEREIGN awareness meter and SOVEREIGN's lines,
+## plus pop-ups for new intel, Codex entries and checkpoints. Contains the pause menu.
+## Listens to the player's signals and to the SovereignAI, GameState and SaveSystem autoloads.
 
 @export var player: Player
 @export var health_bar: ProgressBar
@@ -11,6 +12,9 @@ extends CanvasLayer
 @export var empty_ammo_color: Color = Color(1.0, 0.35, 0.3)
 ## Seconds a "NO SPARE AMMO" / "CLIP FULL" message stays next to the ammo count.
 @export var refusal_show_time: float = 1.2
+@export var toast_label: Label
+## Seconds an "INTEL ACQUIRED" / "CHECKPOINT" pop-up stays on screen.
+@export var toast_show_time: float = 2.5
 
 @export_group("SOVEREIGN")
 @export var awareness_bar: ProgressBar
@@ -24,6 +28,8 @@ extends CanvasLayer
 var _awareness_fill: StyleBoxFlat
 var _line_tween: Tween
 var _refusal_tween: Tween
+var _toast_tween: Tween
+var _toast_queue: Array[String] = []
 
 
 func _ready() -> void:
@@ -41,6 +47,9 @@ func _ready() -> void:
 	SovereignAI.line_spoken.connect(_on_line_spoken)
 	_on_awareness_changed(SovereignAI.awareness)
 	line_label.modulate.a = 0.0
+	toast_label.modulate.a = 0.0
+	GameState.entry_unlocked.connect(_on_entry_unlocked)
+	SaveSystem.checkpoint_reached.connect(_on_checkpoint_reached)
 
 
 func _on_health_changed(current: float, maximum: float) -> void:
@@ -51,11 +60,11 @@ func _on_health_changed(current: float, maximum: float) -> void:
 
 func _on_ammo_changed(weapon: WeaponData, clip: int, reserve: int, reloading: bool) -> void:
 	if weapon == null:
-		weapon_label.text = "UNARMED"
+		weapon_label.text = JsonData.ui("hud_unarmed")
 		ammo_label.text = ""
 		return
 	weapon_label.text = weapon.display_name.to_upper()
-	ammo_label.text = "RELOADING..." if reloading else "%d / %d" % [clip, reserve]
+	ammo_label.text = JsonData.ui("hud_reloading") if reloading else "%d / %d" % [clip, reserve]
 	ammo_label.modulate = empty_ammo_color if clip == 0 and not reloading else Color.WHITE
 
 
@@ -69,13 +78,39 @@ func _on_action_refused(reason: String) -> void:
 	_refusal_tween.tween_property(refusal_label, "modulate:a", 0.0, 0.3)
 
 
+func _on_entry_unlocked(kind: StringName, _id: String, title: String) -> void:
+	_show_toast(JsonData.ui("toast_intel" if kind == &"intel" else "toast_codex") % title)
+
+
+func _on_checkpoint_reached(_id: String) -> void:
+	_show_toast(JsonData.ui("toast_checkpoint"))
+
+
+## Pop-ups queue up so two unlocks at once are both readable.
+func _show_toast(text: String) -> void:
+	_toast_queue.append(text)
+	if _toast_tween == null or not _toast_tween.is_running():
+		_next_toast()
+
+
+func _next_toast() -> void:
+	if _toast_queue.is_empty():
+		return
+	toast_label.text = _toast_queue.pop_front()
+	toast_label.modulate.a = 1.0
+	_toast_tween = create_tween()
+	_toast_tween.tween_interval(toast_show_time)
+	_toast_tween.tween_property(toast_label, "modulate:a", 0.0, 0.4)
+	_toast_tween.finished.connect(_next_toast)
+
+
 func _on_awareness_changed(value: float) -> void:
 	awareness_bar.value = value
 	_awareness_fill.bg_color = calm_color.lerp(alarm_color, value / SovereignAI.max_awareness)
 
 
 func _on_line_spoken(text: String) -> void:
-	line_label.text = "SOVEREIGN: \"%s\"" % text
+	line_label.text = JsonData.ui("hud_sovereign_line") % text
 	if _line_tween != null:
 		_line_tween.kill()
 	line_label.modulate.a = 1.0

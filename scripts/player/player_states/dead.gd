@@ -1,5 +1,5 @@
 extends PlayerState
-## Knocked out. Lies still, then respawns at the start of the room.
+## Knocked out. Lies still, then respawns at the last checkpoint (the player script switches to Idle).
 
 @export var respawn_delay: float = 1.5
 @export var knockback_friction: float = 900.0
@@ -27,4 +27,3 @@ func physics_update(delta: float) -> void:
 	player.velocity.x = move_toward(player.velocity.x, 0.0, knockback_friction * delta)
 	if _time >= respawn_delay:
 		player.respawn()
-		transition_requested.emit(&"Idle")

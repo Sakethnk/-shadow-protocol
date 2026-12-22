@@ -89,6 +89,7 @@ var _stagger_timer: float = 0.0
 var _shadow_count: int = 0
 ## Counts down after a tranquilizer hit; -1 = not drugged.
 var _tranq_timer: float = -1.0
+var _start_position: Vector2
 
 
 func _ready() -> void:
@@ -103,6 +104,8 @@ func _ready() -> void:
 			patrol_points.append(marker.global_position)
 	hurtbox.hit_received.connect(_on_hurtbox_hit_received, CONNECT_DEFERRED)
 	NoiseBus.noise_made.connect(_on_noise_made)
+	_start_position = global_position
+	SaveSystem.checkpoint_restart.connect(reset_to_patrol)
 	set_alert_icon("", Color.WHITE)
 	set_prompt("")
 	state_machine.setup(self)
@@ -247,6 +250,23 @@ func _spawn_drop() -> void:
 	pickup.amount = randi_range(drop_amount_min, drop_amount_max)
 	pickup.position = global_position
 	get_tree().current_scene.add_child(pickup)
+
+
+## Hunt respawned at a checkpoint: conscious guards go back to their start spot and patrol.
+## Knocked-out guards stay down.
+func reset_to_patrol() -> void:
+	if is_dead:
+		return
+	global_position = _start_position
+	velocity = Vector2.ZERO
+	facing = start_facing
+	health = max_health
+	seen_time = 0.0
+	_tranq_timer = -1.0
+	_stagger_timer = 0.0
+	_flash_timer = 0.0
+	last_seen_position = global_position
+	state_machine.change_state(&"Patrol")
 
 
 ## SOVEREIGN sends this guard to check a spot. Reacts as if it heard a noise there.

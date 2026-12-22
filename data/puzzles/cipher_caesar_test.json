@@ -1,0 +1,15 @@
+{
+	"type": "cipher",
+	"title": "CIPHER TERMINAL - EAST WING",
+	"prompt": "A guard message was intercepted on its way to SOVEREIGN. Decrypt it to open the security door.",
+	"cipher": "caesar",
+	"shift": 3,
+	"show_wheel": true,
+	"answer": "THE OWL FLIES AT MIDNIGHT",
+	"unlocks_codex": "caesar_cipher",
+	"hints": [
+		"Every letter has been moved the same number of places along the alphabet. That's a Caesar cipher.",
+		"Use the cipher wheel. The word THE is very common - look for a three-letter word that could be it.",
+		"The shift is 3. Move every letter back three places: W becomes T, K becomes H, H becomes E."
+	]
+}

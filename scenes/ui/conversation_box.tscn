@@ -1,0 +1,110 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/conversation_box.gd" id="1_box"]
+[ext_resource type="Script" path="res://scripts/ui/dialogue_text.gd" id="2_text"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_panel"]
+bg_color = Color(0.04, 0.05, 0.08, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.55, 0.62, 0.75, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="ConversationBox" type="CanvasLayer" node_paths=PackedStringArray("root", "portrait", "name_label", "line_text", "continue_hint", "choice_list", "click_catcher")]
+process_mode = 3
+layer = 31
+script = ExtResource("1_box")
+root = NodePath("Root")
+portrait = NodePath("Root/Panel/Portrait")
+name_label = NodePath("Root/Panel/NameLabel")
+line_text = NodePath("Root/Panel/LineText")
+continue_hint = NodePath("Root/Panel/ContinueHint")
+choice_list = NodePath("Root/Panel/ChoiceList")
+click_catcher = NodePath("Root/ClickCatcher")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ClickCatcher" type="ColorRect" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.45)
+
+[node name="Panel" type="Panel" parent="Root"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -400.0
+offset_top = -320.0
+offset_right = 400.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_panel")
+
+[node name="Portrait" type="ColorRect" parent="Root/Panel"]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 18.0
+offset_right = 114.0
+offset_bottom = 114.0
+mouse_filter = 2
+color = Color(0.6, 0.35, 0.82, 1)
+
+[node name="NameLabel" type="Label" parent="Root/Panel"]
+layout_mode = 0
+offset_left = 132.0
+offset_top = 12.0
+offset_right = 780.0
+offset_bottom = 38.0
+theme_override_colors/font_color = Color(0.75, 0.85, 1, 1)
+theme_override_font_sizes/font_size = 18
+text = "Rosa"
+
+[node name="LineText" type="Label" parent="Root/Panel"]
+layout_mode = 0
+offset_left = 132.0
+offset_top = 42.0
+offset_right = 780.0
+offset_bottom = 140.0
+theme_override_font_sizes/font_size = 17
+autowrap_mode = 3
+script = ExtResource("2_text")
+
+[node name="ContinueHint" type="Label" parent="Root/Panel"]
+layout_mode = 0
+offset_left = 640.0
+offset_top = 262.0
+offset_right = 784.0
+offset_bottom = 288.0
+theme_override_colors/font_color = Color(0.6, 0.7, 0.85, 1)
+theme_override_font_sizes/font_size = 13
+text = "Enter / E / click ▼"
+horizontal_alignment = 2
+
+[node name="ChoiceList" type="VBoxContainer" parent="Root/Panel"]
+layout_mode = 0
+offset_left = 132.0
+offset_top = 146.0
+offset_right = 780.0
+offset_bottom = 288.0
+theme_override_constants/separation = 4

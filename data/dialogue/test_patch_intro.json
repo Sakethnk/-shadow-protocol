@@ -1,0 +1,12 @@
+{
+	"style": "earpiece",
+	"lines": [
+		{ "speaker": "Patch", "text": "Hunt, it's Patch. You're on my channel. Let's run a quick systems check." },
+		{ "speaker": "Patch", "text": "A and D to move, Space to jump, S to crouch. Hold Ctrl to walk without a sound." },
+		{ "speaker": "Patch", "text": "J for a quick strike, K for a heavy one, L to block, Shift to roll out of trouble." },
+		{ "speaker": "Patch", "text": "Hold U or right mouse to aim, I or left click to fire, R to reload. E to use things." },
+		{ "speaker": "Patch", "text": "Stay in the shadows and watch the cameras. Esc opens the menu if you need a breather." },
+		{ "speaker": "SOVEREIGN", "text": "Hello, Agent Hunt. Your friend talks too much. I heard every word." },
+		{ "speaker": "Patch", "text": "...That's not good. Move fast, Hunt." }
+	]
+}

@@ -1,0 +1,14 @@
+{
+	"style": "conversation",
+	"lines": [
+		{ "speaker": "Rosa", "text": "So you're the one SOVEREIGN keeps whispering about. I'm Rosa. I run messages for the Free Ports." },
+		{ "speaker": "Rosa", "text": "I can get you the guard rotations for this wing. But first: why should I trust you?", "choices": [
+			{ "text": "Because SOVEREIGN wants us both gone.", "goto": "common_enemy", "set_flags": { "rosa_common_enemy": true }, "trust": { "Rosa": 10, "Free Ports League": 5 } },
+			{ "text": "I can pay. Name your price.", "goto": "paid", "set_flags": { "rosa_paid": true }, "trust": { "Rosa": -5, "Free Ports League": 10 } },
+			{ "text": "You shouldn't. I work alone.", "goto": "alone", "set_flags": { "rosa_refused": true }, "trust": { "Rosa": -10 } }
+		] },
+		{ "id": "common_enemy", "speaker": "Rosa", "text": "An honest answer. Rare these days. The guards change shifts every ninety seconds. Use it.", "goto": "end" },
+		{ "id": "paid", "speaker": "Rosa", "text": "Money talks, and the Free Ports always listen. The rotations are yours. Don't get caught with them.", "goto": "end" },
+		{ "id": "alone", "speaker": "Rosa", "text": "Then you'll die alone, Agent. Find me if you change your mind.", "goto": "end" }
+	]
+}

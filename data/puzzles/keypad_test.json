@@ -1,0 +1,11 @@
+{
+	"type": "keypad",
+	"title": "KEYPAD LOCK - STORAGE",
+	"prompt": "A 4-digit code opens this door. Staff here are bad at keeping secrets - look for notes.",
+	"code": "2719",
+	"hints": [
+		"The code is split across two notes left around the facility.",
+		"One note is near the training dummy at the start. The other is right next to this door.",
+		"The code is 2719."
+	]
+}

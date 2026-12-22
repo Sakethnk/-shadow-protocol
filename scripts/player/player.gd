@@ -78,6 +78,8 @@ var _coyote_timer: float = 0.0
 var _jump_buffer_timer: float = 0.0
 var _buffered: Dictionary[StringName, int] = {}
 var _spawn_position: Vector2
+## Health and weapons at level start, used for respawning before any checkpoint is reached.
+var _start_state: Dictionary = {}
 enum AimMode { MOUSE, STICK, KEYS }
 
 var _aim_mode: AimMode = AimMode.MOUSE
@@ -91,6 +93,11 @@ func _ready() -> void:
 	_spawn_position = global_position
 	hurtbox.hit_received.connect(_on_hurtbox_hit_received, CONNECT_DEFERRED)
 	state_machine.setup(self)
+	_start_state = get_save_state()
+	SaveSystem.checkpoint_restart.connect(_on_checkpoint_restart)
+	var saved: Dictionary = SaveSystem.get_current_checkpoint()
+	if not saved.is_empty():
+		_apply_checkpoint.call_deferred(saved)
 
 
 func _physics_process(delta: float) -> void:
@@ -254,11 +261,38 @@ func take_damage(amount: float) -> void:
 		state_machine.change_state(&"Dead")
 
 
+## Called by the Dead state: restart from the last checkpoint (guards reset too).
 func respawn() -> void:
-	global_position = _spawn_position
+	SaveSystem.restart_from_checkpoint()
+
+
+## What a checkpoint stores about Hunt.
+func get_save_state() -> Dictionary:
+	return {"health": health, "weapons": weapons.get_state()}
+
+
+func _on_checkpoint_restart() -> void:
+	var saved: Dictionary = SaveSystem.get_current_checkpoint()
+	if saved.is_empty():
+		global_position = _spawn_position
+		_apply_state(_start_state)
+	else:
+		_apply_checkpoint(saved)
+	state_machine.change_state(&"Idle")
+
+
+func _apply_checkpoint(saved: Dictionary) -> void:
+	var spot: Array = saved.get("position", [_spawn_position.x, _spawn_position.y])
+	global_position = Vector2(float(spot[0]), float(spot[1]))
+	_apply_state(saved.get("player", {}))
+
+
+func _apply_state(state: Dictionary) -> void:
 	velocity = Vector2.ZERO
-	health = max_health
+	health = clampf(float(state.get("health", max_health)), 1.0, max_health)
 	health_changed.emit(health, max_health)
+	if state.has("weapons"):
+		weapons.set_state(state["weapons"])
 
 
 func _on_hurtbox_hit_received(hitbox: Hitbox) -> void:

@@ -21,6 +21,9 @@ GameFeel="*res://scripts/autoload/game_feel.gd"
 NoiseBus="*res://scripts/autoload/noise.gd"
 SovereignAI="*res://scripts/autoload/sovereign_ai.gd"
 MissionStats="*res://scripts/autoload/mission_stats.gd"
+GameState="*res://scripts/autoload/game_state.gd"
+DialogueManager="*res://scripts/autoload/dialogue_manager.gd"
+SaveSystem="*res://scripts/autoload/save_system.gd"
 
 [display]
 

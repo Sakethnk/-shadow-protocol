@@ -66,6 +66,12 @@ func reset_mission() -> void:
 	_set_awareness(0.0)
 
 
+## Respawn at a checkpoint: Awareness back to 0 (learned habits are kept).
+func reset_awareness() -> void:
+	_since_seen = decay_delay
+	_set_awareness(0.0)
+
+
 ## Called by cameras each frame they see Hunt. amount is already multiplied by delta.
 func report_sighting(spot: Vector2, amount: float) -> void:
 	last_seen_position = spot

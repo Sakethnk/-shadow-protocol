@@ -43,6 +43,9 @@ func ground_action() -> StringName:
 			return &"Takedown"
 		if player.interactor.locker != null:
 			return &"Hidden"
+		if player.interactor.interactable != null:
+			player.interactor.interactable.interact()
+			return &""
 	if Input.is_action_pressed("interact") and player.interactor.body != null:
 		return &"Drag"
 	if Input.is_action_pressed("aim") and player.weapons.has_weapon() and player.can_stand():

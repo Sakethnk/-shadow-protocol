@@ -1,0 +1,14 @@
+{
+	"type": "cipher",
+	"title": "CIPHER TERMINAL - ARCHIVE",
+	"prompt": "This message uses a key word. Someone careless wrote it down somewhere in this facility.",
+	"cipher": "vigenere",
+	"key": "LANTERN",
+	"answer": "MEET ROSA AT THE DOCKS",
+	"unlocks_codex": "vigenere_cipher",
+	"hints": [
+		"This is a Vigenere cipher: each letter is shifted by a different amount, set by a key word.",
+		"The key word is written on a note up on the catwalk, past the crate.",
+		"The key is LANTERN. The answer is: MEET ROSA AT THE DOCKS."
+	]
+}

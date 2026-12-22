@@ -1,0 +1,21 @@
+{
+	"type": "forgery",
+	"title": "DOCUMENT CHECK",
+	"prompt": "A courier left this passport at the desk. Two details are forged. Click the 2 wrong fields, then press Submit.",
+	"document": "MERIDIAN UNION - PASSPORT",
+	"fields": [
+		{ "label": "Surname", "value": "KOVAC", "wrong": false },
+		{ "label": "Given names", "value": "ELENA MARIA", "wrong": false },
+		{ "label": "Nationality", "value": "Meridian Union", "wrong": false },
+		{ "label": "Date of birth", "value": "14 MAR 1988", "wrong": false },
+		{ "label": "Date of issue", "value": "02 JUN 2019", "wrong": false },
+		{ "label": "Date of expiry", "value": "02 JUN 2017", "wrong": true, "reason": "The expiry date is before the date of issue." },
+		{ "label": "Passport number", "value": "MU4471920", "wrong": false },
+		{ "label": "Issuing authority", "value": "Northern Accord Interior Ministry", "wrong": true, "reason": "A Meridian Union passport can only be issued by the Meridian Union." }
+	],
+	"hints": [
+		"Check whether the dates make sense together.",
+		"A country issues only its own passports. Who issued this one?",
+		"The date of expiry and the issuing authority are the forged fields."
+	]
+}
