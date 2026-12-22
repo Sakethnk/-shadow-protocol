@@ -66,7 +66,7 @@ func _pick_questions() -> Array[Dictionary]:
 func _show_question() -> void:
 	var question: Dictionary = _questions[_index]
 	progress_label.text = JsonData.ui("quiz_question_count") % [_index + 1, _questions.size()]
-	question_label.text = str(question.get("question", ""))
+	question_label.text = tr(str(question.get("question", "")))
 	feedback_label.text = ""
 	next_button.visible = false
 	continue_button.visible = false
@@ -75,7 +75,7 @@ func _show_question() -> void:
 	var options: Array = question.get("options", [])
 	for i: int in options.size():
 		var button: Button = Button.new()
-		button.text = str(options[i])
+		button.text = tr(str(options[i]))
 		button.pressed.connect(_on_option_pressed.bind(i))
 		option_list.add_child(button)
 	(option_list.get_child(0) as Button).grab_focus.call_deferred()
@@ -91,7 +91,7 @@ func _on_option_pressed(choice: int) -> void:
 		feedback_label.text = JsonData.ui("quiz_correct")
 		feedback_label.add_theme_color_override(&"font_color", correct_color)
 	else:
-		feedback_label.text = JsonData.ui("quiz_wrong") % str(question["options"][answer])
+		feedback_label.text = JsonData.ui("quiz_wrong") % tr(str(question["options"][answer]))
 		feedback_label.add_theme_color_override(&"font_color", wrong_color)
 	var last: bool = _index >= _questions.size() - 1
 	next_button.text = JsonData.ui("quiz_finish") if last else JsonData.ui("quiz_next")

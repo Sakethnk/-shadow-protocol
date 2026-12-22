@@ -13,9 +13,12 @@
 		{ "label": "Passport number", "value": "MU4471920", "wrong": false },
 		{ "label": "Issuing authority", "value": "Northern Accord Interior Ministry", "wrong": true, "reason": "A Meridian Union passport can only be issued by the Meridian Union." }
 	],
+	"explain_en": "What to do: this passport is fake. Exactly 2 of its lines are wrong. Read every line and ask: does this make sense? Select the 2 wrong lines, then press Submit.\n\nExample: an ID card says \"Issued: 2020\" and \"Expires: 2015\". A card cannot expire before it is made, so the expiry line is fake.\n\nTip: check the dates, and check who issued the document.",
+	"explain_te": "ఏం చేయాలి: ఈ పాస్‌పోర్ట్ నకిలీది. దానిలో సరిగ్గా 2 వరుసలు తప్పు. ప్రతి వరుస చదివి \"ఇది సరిగ్గా ఉందా?\" అని ఆలోచించండి. తప్పుగా ఉన్న 2 వరుసలు ఎంచుకుని పంపు (Submit) బటన్ నొక్కండి.\n\nఉదాహరణ: ఒక గుర్తింపు కార్డు మీద \"జారీ: 2020\", \"గడువు: 2015\" అని ఉంది. కార్డు తయారవక ముందే దాని గడువు ముగియదు, కాబట్టి గడువు వరుస నకిలీ.\n\nచిట్కా: తేదీలు చూడండి, పత్రాన్ని ఎవరు జారీ చేశారో కూడా చూడండి.",
+	"explain_hi": "क्या करना है: यह पासपोर्ट नकली है। इसकी ठीक 2 पंक्तियाँ गलत हैं। हर पंक्ति पढ़िए और सोचिए: क्या यह ठीक लगता है? 2 गलत पंक्तियाँ चुनिए, फिर भेजें (Submit) बटन दबाइए।\n\nउदाहरण: एक पहचान पत्र पर लिखा है \"जारी: 2020\" और \"समाप्ति: 2015\"। कार्ड बनने से पहले उसकी अवधि खत्म नहीं हो सकती, इसलिए समाप्ति वाली पंक्ति नकली है।\n\nसुझाव: तारीखें देखिए, और यह भी देखिए कि दस्तावेज़ किसने जारी किया।",
 	"hints": [
-		"Check whether the dates make sense together.",
-		"A country issues only its own passports. Who issued this one?",
-		"The date of expiry and the issuing authority are the forged fields."
+		"Read the dates. Do they make sense together?",
+		"Compare the date of issue with the date of expiry. Then check who issued the passport.",
+		"The date of expiry and the issuing authority are the 2 forged fields."
 	]
 }

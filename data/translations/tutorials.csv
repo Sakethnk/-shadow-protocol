@@ -1,0 +1,29 @@
+﻿en,te,hi
+Tutorial: the Caesar cipher,ట్యుటోరియల్: సీజర్ సైఫర్,ट्यूटोरियल: सीज़र सिफ़र
+A Caesar cipher hides a message by moving every letter the same number of places along the alphabet.,సీజర్ సైఫర్ ప్రతి అక్షరాన్ని వర్ణమాలలో ఒకే సంఖ్యలో స్థానాలు జరిపి సందేశాన్ని దాస్తుంది.,सीज़र सिफ़र हर अक्षर को वर्णमाला में बराबर जगह खिसकाकर संदेश छिपाता है।
+Worked example: the secret word IDB with shift 3. Watch each letter move 3 places back.,"ఉదాహరణ: రహస్య పదం IDB, షిఫ్ట్ 3. ప్రతి అక్షరం 3 స్థానాలు వెనక్కి ఎలా జరుగుతుందో చూడండి.","उदाहरण: गुप्त शब्द IDB, शिफ़्ट 3। देखिए हर अक्षर कैसे 3 जगह पीछे जाता है।"
+Practice: the secret word is GRJ and the shift is 3. Type the real word.,"సాధన: రహస్య పదం GRJ, షిఫ్ట్ 3. అసలు పదం టైప్ చేయండి.",अभ्यास: गुप्त शब्द GRJ है और शिफ़्ट 3 है। असली शब्द टाइप कीजिए।
+Move each letter 3 places back: G becomes D.,ప్రతి అక్షరాన్ని 3 స్థానాలు వెనక్కి జరపండి: G అంటే D.,हर अक्षर को 3 जगह पीछे ले जाइए: G से D बनता है।
+Tutorial: spotting forgeries,ట్యుటోరియల్: నకిలీలను పట్టుకోవడం,ट्यूटोरियल: नकली दस्तावेज़ पहचानना
+"In a forgery check, some lines of a document are fake, and you must find the ones that cannot be true.",నకిలీ తనిఖీలో పత్రంలోని కొన్ని వరుసలు నకిలీవి; నిజం కాలేని వాటిని మీరు కనిపెట్టాలి.,"नकली दस्तावेज़ की जाँच में कुछ पंक्तियाँ झूठी होती हैं, और आपको वे पंक्तियाँ ढूँढनी हैं जो सच हो ही नहीं सकतीं।"
+"Worked example: check each line of this ID card, one by one.",ఉదాహరణ: ఈ గుర్తింపు కార్డులోని ప్రతి వరుసను ఒక్కొక్కటిగా తనిఖీ చేయండి.,उदाहरण: इस पहचान पत्र की हर पंक्ति एक-एक करके जाँचिए।
+Name,పేరు,नाम
+It expires before it was issued.,జారీ కాక ముందే గడువు ముగుస్తోంది.,यह जारी होने से पहले ही खत्म हो रहा है।
+Practice: one line of this library card is fake. Select it.,సాధన: ఈ గ్రంథాలయ కార్డులో ఒక వరుస నకిలీ. దాన్ని ఎంచుకోండి.,अभ्यास: इस लाइब्रेरी कार्ड की एक पंक्ति नकली है। उसे चुनिए।
+Look closely at the date. How many days does February have?,తేదీని జాగ్రత్తగా చూడండి. ఫిబ్రవరిలో ఎన్ని రోజులు ఉంటాయి?,तारीख ध्यान से देखिए। फ़रवरी में कितने दिन होते हैं?
+Card number,కార్డు నంబర్,कार्ड नंबर
+February never has 31 days.,ఫిబ్రవరిలో ఎప్పుడూ 31 రోజులు ఉండవు.,फ़रवरी में कभी 31 दिन नहीं होते।
+Tutorial: keypad locks,ట్యుటోరియల్: కీప్యాడ్ తాళాలు,ट्यूटोरियल: कीपैड ताले
+"A keypad lock opens with a number code, and the code is hidden in pieces on notes around the level.",కీప్యాడ్ తాళం ఒక అంకెల కోడ్‌తో తెరుచుకుంటుంది; ఆ కోడ్ ముక్కలుగా చుట్టుపక్కల చీటీల్లో దాగి ఉంటుంది.,"कीपैड ताला अंकों वाले एक कोड से खुलता है, और वह कोड टुकड़ों में आसपास की पर्चियों में छिपा होता है।"
+"Worked example: one note says the code starts with 4 8, another says it ends with 2 5. Put the pieces together.","ఉదాహరణ: ఒక చీటీ కోడ్ 4 8 తో మొదలవుతుందని, ఇంకొకటి 2 5 తో ముగుస్తుందని చెబుతాయి. ముక్కలను కలపండి.","उदाहरण: एक पर्ची कहती है कोड 4 8 से शुरू होता है, दूसरी कहती है 2 5 पर खत्म होता है। टुकड़े जोड़िए।"
+"Note 1: ""The code starts with 4 8.""","చీటీ 1: ""కోడ్ 4 8 తో మొదలవుతుంది.""","पर्ची 1: ""कोड 4 8 से शुरू होता है।"""
+"Note 2: ""The code ends with 2 5.""","చీటీ 2: ""కోడ్ 2 5 తో ముగుస్తుంది.""","पर्ची 2: ""कोड 2 5 पर खत्म होता है।"""
+Practice: put these two notes together and type the 4-digit code.,సాధన: ఈ రెండు చీటీలను కలిపి 4 అంకెల కోడ్ టైప్ చేయండి.,अभ्यास: इन दोनों पर्चियों को जोड़कर 4 अंकों का कोड टाइप कीजिए।
+"The start comes first and the end comes last: 5 5, then 0 1.","మొదలు ముందు, ముగింపు చివర: 5 5, తర్వాత 0 1.","शुरुआत पहले और आखिर बाद में: 5 5, फिर 0 1।"
+"Note A: ""The code starts with 5 5.""","చీటీ A: ""కోడ్ 5 5 తో మొదలవుతుంది.""","पर्ची A: ""कोड 5 5 से शुरू होता है।"""
+"Note B: ""The code ends with 0 1.""","చీటీ B: ""కోడ్ 0 1 తో ముగుస్తుంది.""","पर्ची B: ""कोड 0 1 पर खत्म होता है।"""
+Tutorial: the Vigenere cipher,ట్యుటోరియల్: వీజెనేర్ సైఫర్,ट्यूटोरियल: विज़नेर सिफ़र
+"A Vigenere cipher moves each letter back by a different number of places, set by the letters of a keyword.",వీజెనేర్ సైఫర్‌లో ప్రతి అక్షరం వేర్వేరు సంఖ్యలో స్థానాలు జరుగుతుంది; ఎంతో కీ పదంలోని అక్షరాలు చెబుతాయి.,"विज़नेर सिफ़र में हर अक्षर अलग-अलग जगह खिसकता है; कितना, यह कुंजी शब्द के अक्षर बताते हैं।"
+"Worked example: the secret word DEW with the keyword BED. B = 1, E = 4, D = 3, so each letter moves back by its own number.","ఉదాహరణ: రహస్య పదం DEW, కీ పదం BED. B = 1, E = 4, D = 3, కాబట్టి ప్రతి అక్షరం తన సంఖ్య అంత వెనక్కి జరుగుతుంది.","उदाहरण: गुप्त शब्द DEW, कुंजी शब्द BED। B = 1, E = 4, D = 3, इसलिए हर अक्षर अपनी संख्या जितना पीछे जाता है।"
+"Practice: the secret word is EOJ and the keyword is BAD (B = 1, A = 0, D = 3). Type the real word.","సాధన: రహస్య పదం EOJ, కీ పదం BAD (B = 1, A = 0, D = 3). అసలు పదం టైప్ చేయండి.","अभ्यास: गुप्त शब्द EOJ और कुंजी शब्द BAD है (B = 1, A = 0, D = 3)। असली शब्द टाइप कीजिए।"
+"E back 1 is D, O back 0 stays O, J back 3 is G.","E ఒకటి వెనక్కి D, O సున్నా వెనక్కి O గానే ఉంటుంది, J మూడు వెనక్కి G.","E एक पीछे D, O शून्य पीछे O ही रहता है, J तीन पीछे G।"

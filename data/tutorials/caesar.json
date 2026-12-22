@@ -1,0 +1,24 @@
+{
+	"order": 1,
+	"title": "Tutorial: the Caesar cipher",
+	"steps": [
+		{
+			"kind": "text",
+			"text": "A Caesar cipher hides a message by moving every letter the same number of places along the alphabet."
+		},
+		{
+			"kind": "shift",
+			"text": "Worked example: the secret word IDB with shift 3. Watch each letter move 3 places back.",
+			"secret": "IDB",
+			"shift": 3
+		},
+		{
+			"kind": "practice",
+			"text": "Practice: the secret word is GRJ and the shift is 3. Type the real word.",
+			"secret": "GRJ",
+			"shift": 3,
+			"answer": "DOG",
+			"hint": "Move each letter 3 places back: G becomes D."
+		}
+	]
+}

@@ -14,13 +14,13 @@ var _selection_order: Array[int] = []
 
 
 func _setup() -> void:
-	document_label.text = str(data.get("document", ""))
+	document_label.text = tr(str(data.get("document", "")))
 	var fields: Array = data.get("fields", [])
 	for i: int in fields.size():
 		var button: Button = Button.new()
 		button.toggle_mode = true
 		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		button.text = "%s:   %s" % [fields[i].get("label", ""), fields[i].get("value", "")]
+		button.text = "%s:   %s" % [tr(str(fields[i].get("label", ""))), tr(str(fields[i].get("value", "")))]
 		button.toggled.connect(_on_field_toggled.bind(i))
 		field_list.add_child(button)
 		_buttons.append(button)
@@ -67,7 +67,7 @@ func _reasons() -> String:
 	var lines: PackedStringArray = [JsonData.ui("puzzle_correct")]
 	var fields: Array = data.get("fields", [])
 	for index: int in _forged_indices():
-		lines.append("- %s" % fields[index].get("reason", ""))
+		lines.append("- %s" % tr(str(fields[index].get("reason", ""))))
 	return "\n".join(lines)
 
 

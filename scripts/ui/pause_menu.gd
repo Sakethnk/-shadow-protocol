@@ -1,6 +1,7 @@
 extends CanvasLayer
 ## Pause menu (Esc / Start): Resume, Codex, Settings, Restart from checkpoint, Quit to desktop.
-## Settings: master volume, fullscreen and erasing the save. Works with mouse, keyboard and gamepad.
+## Settings: language, help language (for "Explain in my language"), puzzle difficulty, master volume,
+## fullscreen and erasing the save. Works with mouse, keyboard and gamepad.
 ## Doesn't open while something else has paused the game (conversation, puzzle, quiz).
 
 @export var volume_step: float = 0.05
@@ -17,6 +18,11 @@ extends CanvasLayer
 @export var fullscreen_check: CheckButton
 @export var erase_button: Button
 @export var settings_back_button: Button
+@export var language_option: OptionButton
+@export var help_language_option: OptionButton
+@export var difficulty_option: OptionButton
+## Setting values in menu order; their names come from data/ui_text.json ("difficulty_easy"...).
+@export var difficulties: PackedStringArray = ["easy", "normal", "hard"]
 
 var _erase_armed: bool = false
 var _erase_text: String = ""
@@ -36,6 +42,10 @@ func _ready() -> void:
 	fullscreen_check.toggled.connect(_on_fullscreen_toggled)
 	erase_button.pressed.connect(_on_erase_pressed)
 	codex_menu.closed.connect(_show_main)
+	language_option.item_selected.connect(_on_language_selected)
+	help_language_option.item_selected.connect(_on_help_language_selected)
+	difficulty_option.item_selected.connect(_on_difficulty_selected)
+	Localization.language_changed.connect(_on_language_changed)
 	_erase_text = erase_button.text
 
 
@@ -81,9 +91,42 @@ func _open_settings() -> void:
 	settings_panel.visible = true
 	_erase_armed = false
 	erase_button.text = _erase_text
+	_fill_options()
 	volume_slider.set_value_no_signal(float(SaveSystem.settings.get("master_volume", 1.0)))
 	fullscreen_check.set_pressed_no_signal(bool(SaveSystem.settings.get("fullscreen", false)))
-	volume_slider.grab_focus()
+	language_option.grab_focus()
+
+
+func _fill_options() -> void:
+	language_option.clear()
+	help_language_option.clear()
+	for code: String in Localization.languages:
+		language_option.add_item(Localization.language_name(code))
+		help_language_option.add_item(Localization.language_name(code))
+	language_option.select(Localization.languages.find(Localization.language))
+	help_language_option.select(Localization.languages.find(Localization.help_language))
+	difficulty_option.clear()
+	for difficulty: String in difficulties:
+		difficulty_option.add_item(JsonData.ui("difficulty_" + difficulty))
+	difficulty_option.select(maxi(difficulties.find(SaveSystem.get_difficulty()), 0))
+
+
+func _on_language_selected(index: int) -> void:
+	SaveSystem.set_setting("language", Localization.languages[index])
+
+
+func _on_help_language_selected(index: int) -> void:
+	SaveSystem.set_setting("help_language", Localization.languages[index])
+
+
+func _on_difficulty_selected(index: int) -> void:
+	SaveSystem.set_setting("difficulty", difficulties[index])
+
+
+## Menu labels re-translate themselves; the difficulty names are rebuilt.
+func _on_language_changed(_code: String) -> void:
+	if settings_panel.visible:
+		_fill_options()
 
 
 func _restart() -> void:

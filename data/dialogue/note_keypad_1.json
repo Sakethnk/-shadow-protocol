@@ -1,5 +1,8 @@
 {
 	"style": "conversation",
+	"explain_en": "A note from a supervisor. It gives the first two digits of the storage keypad code: 2 and 7. Remember them for the keypad door.",
+	"explain_te": "ఒక సూపర్‌వైజర్ రాసిన చీటీ. స్టోరేజ్ కీప్యాడ్ కోడ్‌లో మొదటి రెండు అంకెలు ఇందులో ఉన్నాయి: 2, 7. కీప్యాడ్ తలుపు కోసం వీటిని గుర్తుంచుకోండి.",
+	"explain_hi": "एक सुपरवाइज़र की पर्ची। इसमें स्टोरेज कीपैड कोड के पहले दो अंक हैं: 2 और 7। कीपैड वाले दरवाज़े के लिए इन्हें याद रखिए।",
 	"lines": [
 		{ "speaker": "Note", "text": "\"To night shift: the storage keypad code STARTS with 2 7. Memorise it and burn this note. - Supervisor\"" }
 	]

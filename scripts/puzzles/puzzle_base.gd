@@ -6,6 +6,8 @@ extends CanvasLayer
 ## Hints, wrong answers and shown solutions are recorded in MissionStats for the mission rating.
 ## Wrong answers never lock the player out; after max_wrong_before_solution of them a
 ## "Show solution" button appears (with a rating penalty).
+## The "Explain in my language" button (or H / gamepad Back) shows the JSON's "explain_<code>" text
+## in the help language picked in Settings.
 ## Subclasses override _setup(), _reveal_solution() and _focus_first(), and call check_answer().
 
 signal finished(success: bool)
@@ -16,9 +18,11 @@ signal finished(success: bool)
 @export var close_delay: float = 1.4
 @export var success_color: Color = Color(0.45, 1.0, 0.55)
 @export var fail_color: Color = Color(1.0, 0.5, 0.4)
+@export var explain_scene: PackedScene = preload("res://scenes/ui/explain_panel.tscn")
 
 @export_group("Nodes")
 @export var title_label: Label
+@export var explain_button: Button
 @export var prompt_label: Label
 @export var feedback_label: Label
 @export var hint_button: Button
@@ -33,6 +37,7 @@ var _wrong: int = 0
 var _done: bool = false
 var _closed: bool = false
 var _was_paused: bool = false
+var _explaining: bool = false
 
 
 ## The GameState flag set when a puzzle is solved (stations read it to stay solved after loading).
@@ -46,13 +51,15 @@ func open(id: String, puzzle_data: Dictionary) -> void:
 	data = puzzle_data
 	_was_paused = get_tree().paused
 	get_tree().paused = true
-	title_label.text = str(data.get("title", ""))
-	prompt_label.text = str(data.get("prompt", ""))
+	title_label.text = tr(str(data.get("title", "")))
+	prompt_label.text = tr(str(data.get("prompt", "")))
 	feedback_label.text = ""
 	solution_button.visible = false
 	hint_button.pressed.connect(_on_hint_pressed)
 	solution_button.pressed.connect(_on_solution_pressed)
 	close_button.pressed.connect(close.bind(false))
+	explain_button.text = Localization.explain_button_text()
+	explain_button.pressed.connect(explain)
 	_update_hint_button()
 	_setup()
 	_focus_first()
@@ -111,11 +118,32 @@ func _succeed(message: String) -> void:
 	get_tree().create_timer(close_delay).timeout.connect(close.bind(true))
 
 
+## Opens the explanation in the help language: the prompt in that language plus the "explain" text.
+func explain() -> void:
+	if _explaining:
+		return
+	_explaining = true
+	var code: String = Localization.help_language
+	var text: String = Localization.text_in(code, str(data.get("prompt", "")))
+	var extra: String = Localization.field_in(data, "explain", code)
+	if extra != "":
+		text += "\n\n" + extra
+	var panel: ExplainPanel = explain_scene.instantiate() as ExplainPanel
+	add_child(panel)
+	panel.closed.connect(_on_explain_closed)
+	panel.open(text)
+
+
+func _on_explain_closed() -> void:
+	_explaining = false
+	_focus_first()
+
+
 func _on_hint_pressed() -> void:
 	var hints: Array = data.get("hints", [])
 	if _hints_used >= hints.size():
 		return
-	DialogueManager.say(hint_speaker, str(hints[_hints_used]))
+	DialogueManager.say(hint_speaker, str(hints[_hints_used]))  # translated by DialogueManager
 	_hints_used += 1
 	MissionStats.record_puzzle_hint(puzzle_id)
 	_update_hint_button()
@@ -137,3 +165,6 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel") and not _done:
 		get_viewport().set_input_as_handled()
 		close(false)
+	elif event.is_action_pressed("explain"):
+		get_viewport().set_input_as_handled()
+		explain()

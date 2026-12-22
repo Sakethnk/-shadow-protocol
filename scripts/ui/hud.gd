@@ -50,6 +50,7 @@ func _ready() -> void:
 	toast_label.modulate.a = 0.0
 	GameState.entry_unlocked.connect(_on_entry_unlocked)
 	SaveSystem.checkpoint_reached.connect(_on_checkpoint_reached)
+	Localization.language_changed.connect(_on_language_changed)
 
 
 func _on_health_changed(current: float, maximum: float) -> void:
@@ -63,7 +64,7 @@ func _on_ammo_changed(weapon: WeaponData, clip: int, reserve: int, reloading: bo
 		weapon_label.text = JsonData.ui("hud_unarmed")
 		ammo_label.text = ""
 		return
-	weapon_label.text = weapon.display_name.to_upper()
+	weapon_label.text = tr(weapon.display_name).to_upper()
 	ammo_label.text = JsonData.ui("hud_reloading") if reloading else "%d / %d" % [clip, reserve]
 	ammo_label.modulate = empty_ammo_color if clip == 0 and not reloading else Color.WHITE
 
@@ -78,8 +79,12 @@ func _on_action_refused(reason: String) -> void:
 	_refusal_tween.tween_property(refusal_label, "modulate:a", 0.0, 0.3)
 
 
+func _on_language_changed(_code: String) -> void:
+	player.weapons.emit_status()
+
+
 func _on_entry_unlocked(kind: StringName, _id: String, title: String) -> void:
-	_show_toast(JsonData.ui("toast_intel" if kind == &"intel" else "toast_codex") % title)
+	_show_toast(JsonData.ui("toast_intel" if kind == &"intel" else "toast_codex") % tr(title))
 
 
 func _on_checkpoint_reached(_id: String) -> void:
@@ -110,7 +115,7 @@ func _on_awareness_changed(value: float) -> void:
 
 
 func _on_line_spoken(text: String) -> void:
-	line_label.text = JsonData.ui("hud_sovereign_line") % text
+	line_label.text = JsonData.ui("hud_sovereign_line") % tr(text)
 	if _line_tween != null:
 		_line_tween.kill()
 	line_label.modulate.a = 1.0

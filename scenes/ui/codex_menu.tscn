@@ -14,7 +14,7 @@ corner_radius_top_right = 6
 corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
 
-[node name="CodexMenu" type="Control" node_paths=PackedStringArray("tabs", "intel_list", "intel_text", "codex_list", "codex_text", "back_button")]
+[node name="CodexMenu" type="Control" node_paths=PackedStringArray("tabs", "intel_list", "intel_text", "codex_list", "codex_text", "back_button", "tutorial_list", "tutorial_text", "play_button")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -28,6 +28,9 @@ intel_text = NodePath("Panel/VBox/Tabs/Intel/Scroll/Text")
 codex_list = NodePath("Panel/VBox/Tabs/Codex/List")
 codex_text = NodePath("Panel/VBox/Tabs/Codex/Scroll/Text")
 back_button = NodePath("Panel/VBox/BackButton")
+tutorial_list = NodePath("Panel/VBox/Tabs/Tutorials/List")
+tutorial_text = NodePath("Panel/VBox/Tabs/Tutorials/Right/Text")
+play_button = NodePath("Panel/VBox/Tabs/Tutorials/Right/PlayButton")
 
 [node name="Panel" type="Panel" parent="."]
 layout_mode = 1
@@ -103,6 +106,29 @@ horizontal_scroll_mode = 0
 layout_mode = 2
 size_flags_horizontal = 3
 autowrap_mode = 3
+
+[node name="Tutorials" type="HBoxContainer" parent="Panel/VBox/Tabs"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 2
+
+[node name="List" type="ItemList" parent="Panel/VBox/Tabs/Tutorials"]
+custom_minimum_size = Vector2(260, 0)
+layout_mode = 2
+
+[node name="Right" type="VBoxContainer" parent="Panel/VBox/Tabs/Tutorials"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Text" type="Label" parent="Panel/VBox/Tabs/Tutorials/Right"]
+layout_mode = 2
+size_flags_vertical = 3
+autowrap_mode = 3
+
+[node name="PlayButton" type="Button" parent="Panel/VBox/Tabs/Tutorials/Right"]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Play tutorial"
 
 [node name="BackButton" type="Button" parent="Panel/VBox"]
 layout_mode = 2

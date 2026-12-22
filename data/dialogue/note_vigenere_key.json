@@ -1,5 +1,8 @@
 {
 	"style": "conversation",
+	"explain_en": "Someone scratched the archive keyword into the railing: LANTERN. You need this word for the archive cipher terminal.",
+	"explain_te": "ఎవరో ఆర్కైవ్ కీ పదాన్ని రెయిలింగ్ మీద గీకి రాశారు: LANTERN. ఆర్కైవ్ సైఫర్ టెర్మినల్ కోసం ఈ పదం కావాలి.",
+	"explain_hi": "किसी ने आर्काइव का कुंजी शब्द रेलिंग पर खुरच कर लिखा है: LANTERN। आर्काइव सिफ़र टर्मिनल के लिए यह शब्द चाहिए।",
 	"lines": [
 		{ "speaker": "Note", "text": "Scratched into the railing: \"ARCHIVE KEY = LANTERN. Stop asking me.\"" }
 	]

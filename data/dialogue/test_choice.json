@@ -1,5 +1,8 @@
 {
 	"style": "conversation",
+	"explain_en": "Rosa carries messages for the Free Ports League and can help you, but first wants to know why to trust you. Pick one answer with the mouse, the arrow keys + Enter, or keys 1-3. Your choice changes how much Rosa and the Free Ports League trust you later. There is no wrong answer.",
+	"explain_te": "Rosa, Free Ports League కోసం సందేశాలు చేరవేస్తారు. మీకు సహాయం చేయగలరు, కానీ ముందు మిమ్మల్ని ఎందుకు నమ్మాలో తెలుసుకోవాలనుకుంటున్నారు. ఒక జవాబు ఎంచుకోండి: మౌస్‌తో, బాణం కీలు + Enter తో, లేదా 1-3 కీలతో. మీ ఎంపిక వల్ల Rosa, Free Ports League మిమ్మల్ని తర్వాత ఎంత నమ్ముతారో మారుతుంది. తప్పు జవాబు అంటూ ఏదీ లేదు.",
+	"explain_hi": "Rosa का काम Free Ports League के संदेश पहुँचाना है। मदद मिल सकती है, पर पहले Rosa जानना चाहते हैं कि आप पर भरोसा क्यों किया जाए। एक जवाब चुनिए: माउस से, तीर वाली की + Enter से, या 1-3 की से। आपकी पसंद से बाद में Rosa और Free Ports League का आप पर भरोसा बदलेगा। कोई जवाब गलत नहीं है।",
 	"lines": [
 		{ "speaker": "Rosa", "text": "So you're the one SOVEREIGN keeps whispering about. I'm Rosa. I run messages for the Free Ports." },
 		{ "speaker": "Rosa", "text": "I can get you the guard rotations for this wing. But first: why should I trust you?", "choices": [

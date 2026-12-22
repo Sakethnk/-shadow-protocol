@@ -4,6 +4,9 @@ extends Node
 ## Style "conversation": the game pauses, lines can branch with "goto" and offer 2-4 "choices".
 ## Lines and choices can set story flags ("set_flags") and change trust ("trust") in GameState.
 ## Speaker colours and the SOVEREIGN glitch come from data/dialogue/speakers.json.
+## Text is written in English in the JSON and shown in the current language (data/translations/).
+## "Explain in my language" (button or H / gamepad Back) shows the line in the help language plus the
+## line's or file's "explain_<code>" text.
 
 signal conversation_started(path: String)
 signal conversation_finished(path: String)
@@ -11,6 +14,7 @@ signal conversation_finished(path: String)
 @export var speakers_path: String = "res://data/dialogue/speakers.json"
 @export var earpiece_scene: PackedScene = preload("res://scenes/ui/earpiece_box.tscn")
 @export var conversation_scene: PackedScene = preload("res://scenes/ui/conversation_box.tscn")
+@export var explain_scene: PackedScene = preload("res://scenes/ui/explain_panel.tscn")
 
 var _earpiece: CanvasLayer
 var _conversation: CanvasLayer
@@ -22,6 +26,8 @@ var _index: int = -1
 var _path: String = ""
 var _active: bool = false
 var _was_paused: bool = false
+var _earpiece_line: Dictionary = {}
+var _explain_panel: ExplainPanel
 
 
 func _ready() -> void:
@@ -33,6 +39,8 @@ func _ready() -> void:
 	_earpiece.line_finished.connect(_next_earpiece_line)
 	_conversation.advance_requested.connect(_on_advance_requested)
 	_conversation.choice_selected.connect(_on_choice_selected)
+	_conversation.explain_requested.connect(_explain_conversation)
+	_earpiece.explain_requested.connect(_explain_earpiece)
 
 
 ## Plays a dialogue file. Its "style" decides earpiece or conversation.
@@ -47,7 +55,9 @@ func play(path: String) -> void:
 	else:
 		for line: Variant in lines:
 			if line is Dictionary:
-				_queue_earpiece(line)
+				var queued: Dictionary = line.duplicate()
+				queued["_file"] = path
+				_queue_earpiece(queued)
 
 
 ## One earpiece line from code (puzzle hints, for example). The text itself should come from JSON.
@@ -79,9 +89,10 @@ func _next_earpiece_line() -> void:
 		return
 	_earpiece_busy = true
 	var line: Dictionary = _earpiece_queue.pop_front()
+	_earpiece_line = line
 	_apply_effects(line)
 	var speaker: String = str(line.get("speaker", ""))
-	_earpiece.show_line(speaker, get_speaker_style(speaker), str(line.get("text", "")))
+	_earpiece.show_line(speaker, get_speaker_style(speaker), tr(str(line.get("text", ""))))
 
 
 # --- Conversation ---
@@ -108,9 +119,9 @@ func _show_current_line() -> void:
 	_apply_effects(line)
 	var choices: Array[String] = []
 	for choice: Variant in line.get("choices", []):
-		choices.append(str(choice.get("text", "...")))
+		choices.append(tr(str(choice.get("text", "..."))))
 	var speaker: String = str(line.get("speaker", ""))
-	_conversation.show_line(speaker, get_speaker_style(speaker), str(line.get("text", "")), choices)
+	_conversation.show_line(speaker, get_speaker_style(speaker), tr(str(line.get("text", ""))), choices)
 
 
 func _on_advance_requested() -> void:
@@ -145,6 +156,53 @@ func _end_conversation() -> void:
 	_active = false
 	get_tree().paused = _was_paused
 	conversation_finished.emit(_path)
+
+
+# --- Explain in my language ---
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("explain") and _earpiece_busy and not _active and not get_tree().paused:
+		get_viewport().set_input_as_handled()
+		_explain_earpiece()
+
+
+func _explain_earpiece() -> void:
+	_open_explanation(_earpiece_line, str(_earpiece_line.get("_file", "")))
+
+
+func _explain_conversation() -> void:
+	if _active and _index >= 0 and _index < _lines.size():
+		_open_explanation(_lines[_index], _path)
+
+
+## The line in the help language, then the line's "explain_<code>" text (or the file's).
+func _open_explanation(line: Dictionary, path: String) -> void:
+	if _explain_panel != null:
+		return
+	var code: String = Localization.help_language
+	var text: String = Localization.text_in(code, str(line.get("text", "")))
+	var extra: String = _explain_field(line, JsonData.load_dict(path) if path != "" else {}, code)
+	if extra != "":
+		text += "\n\n" + extra
+	_explain_panel = explain_scene.instantiate() as ExplainPanel
+	add_child(_explain_panel)
+	_earpiece.process_mode = Node.PROCESS_MODE_DISABLED
+	_explain_panel.closed.connect(_on_explain_closed)
+	_explain_panel.open(text)
+
+
+func _explain_field(line: Dictionary, file_data: Dictionary, code: String) -> String:
+	for lang: String in [code, Localization.source_language]:
+		for source: Dictionary in [line, file_data]:
+			var value: String = str(source.get("explain_" + lang, ""))
+			if value != "":
+				return value
+	return ""
+
+
+func _on_explain_closed() -> void:
+	_explain_panel = null
+	_earpiece.process_mode = Node.PROCESS_MODE_ALWAYS
 
 
 func _apply_effects(entry: Dictionary) -> void:

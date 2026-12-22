@@ -7,9 +7,12 @@
 	"show_wheel": true,
 	"answer": "THE OWL FLIES AT MIDNIGHT",
 	"unlocks_codex": "caesar_cipher",
+	"explain_en": "What to do: every letter of this message was moved forward by the same number of places in the alphabet. Move each letter back by that number to read the real message, then type it in.\n\nExample: with a shift of 3, D goes back to A, E to B and F to C. So the secret word FDW is really CAT.\n\nTip: turn the cipher wheel with ◀ ▶. The outer ring is the secret letter, the inner ring is the real letter.",
+	"explain_te": "ఏం చేయాలి: ఈ సందేశంలో ప్రతి అక్షరాన్ని వర్ణమాలలో ఒకే సంఖ్యలో ముందుకు జరిపారు. ప్రతి అక్షరాన్ని అన్ని స్థానాలు వెనక్కి జరిపితే అసలు సందేశం వస్తుంది. దాన్ని టైప్ చేయండి.\n\nఉదాహరణ: షిఫ్ట్ 3 అయితే D వెనక్కి వెళ్లి A అవుతుంది, E అయితే B, F అయితే C. కాబట్టి రహస్య పదం FDW అసలు పదం CAT.\n\nచిట్కా: ◀ ▶ తో సైఫర్ చక్రాన్ని తిప్పండి. బయటి వలయం రహస్య అక్షరం, లోపలి వలయం అసలు అక్షరం.",
+	"explain_hi": "क्या करना है: इस संदेश के हर अक्षर को वर्णमाला में बराबर जगह आगे खिसकाया गया है। हर अक्षर को उतनी ही जगह पीछे ले जाइए, असली संदेश मिल जाएगा। फिर उसे टाइप कीजिए।\n\nउदाहरण: शिफ़्ट 3 हो तो D पीछे जाकर A बनता है, E से B और F से C। तो गुप्त शब्द FDW असल में CAT है।\n\nसुझाव: ◀ ▶ से सिफ़र पहिया घुमाइए। बाहरी घेरा गुप्त अक्षर है, अंदर का घेरा असली अक्षर।",
 	"hints": [
-		"Every letter has been moved the same number of places along the alphabet. That's a Caesar cipher.",
-		"Use the cipher wheel. The word THE is very common - look for a three-letter word that could be it.",
-		"The shift is 3. Move every letter back three places: W becomes T, K becomes H, H becomes E."
+		"Each letter is moved by the same number of places.",
+		"Try moving each letter 3 places back.",
+		"The first word is THE."
 	]
 }

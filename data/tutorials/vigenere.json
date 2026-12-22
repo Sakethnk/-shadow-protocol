@@ -1,0 +1,24 @@
+{
+	"order": 2,
+	"title": "Tutorial: the Vigenere cipher",
+	"steps": [
+		{
+			"kind": "text",
+			"text": "A Vigenere cipher moves each letter back by a different number of places, set by the letters of a keyword."
+		},
+		{
+			"kind": "shift",
+			"text": "Worked example: the secret word DEW with the keyword BED. B = 1, E = 4, D = 3, so each letter moves back by its own number.",
+			"secret": "DEW",
+			"key": "BED"
+		},
+		{
+			"kind": "practice",
+			"text": "Practice: the secret word is EOJ and the keyword is BAD (B = 1, A = 0, D = 3). Type the real word.",
+			"secret": "EOJ",
+			"key": "BAD",
+			"answer": "DOG",
+			"hint": "E back 1 is D, O back 0 stays O, J back 3 is G."
+		}
+	]
+}

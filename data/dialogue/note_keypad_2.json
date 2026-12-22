@@ -1,5 +1,8 @@
 {
 	"style": "conversation",
+	"explain_en": "This note says the last two digits are the year the building opened. The plaque says EST. '19, so the last two digits are 1 and 9.",
+	"explain_te": "చివరి రెండు అంకెలు ఈ భవనం ప్రారంభమైన సంవత్సరం అని ఈ చీటీ చెబుతోంది. ఫలకం మీద EST. '19 అని ఉంది, కాబట్టి చివరి రెండు అంకెలు 1, 9.",
+	"explain_hi": "यह पर्ची कहती है कि आखिरी दो अंक वह साल है जब यह इमारत खुली। तख्ती पर EST. '19 लिखा है, तो आखिरी दो अंक 1 और 9 हैं।",
 	"lines": [
 		{ "speaker": "Note", "text": "\"Storage code reminder: the last two digits are the year this facility opened. Plaque says: EST. '19\"" }
 	]

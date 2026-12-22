@@ -1,7 +1,8 @@
 class_name JsonData
 extends RefCounted
 ## Loads JSON files from data/ (cached after the first read) and looks up UI strings
-## in data/ui_text.json, so no player-facing text lives in scripts.
+## in data/ui_text.json, so no player-facing text lives in scripts. UI strings are English;
+## ui() returns them in the current language (translations: data/translations/*.csv).
 
 const UI_TEXT_PATH: String = "res://data/ui_text.json"
 
@@ -26,6 +27,11 @@ static func load_dict(path: String) -> Dictionary:
 	return value if value is Dictionary else {}
 
 
-## A UI string from data/ui_text.json. Falls back to the key itself if it's missing.
+## A UI string from data/ui_text.json in the current language. Falls back to the key if it's missing.
 static func ui(key: String) -> String:
+	return str(TranslationServer.translate(ui_raw(key)))
+
+
+## The English UI string, untranslated.
+static func ui_raw(key: String) -> String:
 	return str(load_dict(UI_TEXT_PATH).get(key, key))

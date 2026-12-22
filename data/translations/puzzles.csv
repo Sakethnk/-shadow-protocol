@@ -1,0 +1,33 @@
+﻿en,te,hi
+CIPHER TERMINAL - EAST WING,సైఫర్ టెర్మినల్ - తూర్పు విభాగం,सिफ़र टर्मिनल - पूर्वी हिस्सा
+A guard message was intercepted on its way to SOVEREIGN. Decrypt it to open the security door.,SOVEREIGN కి వెళ్తున్న ఒక కాపలాదారు సందేశాన్ని మధ్యలో పట్టుకున్నాం. భద్రతా తలుపు తెరవడానికి దాన్ని విప్పండి.,SOVEREIGN तक जा रहा पहरेदार का एक संदेश बीच में पकड़ा गया है। सुरक्षा दरवाज़ा खोलने के लिए इसे सुलझाइए।
+Each letter is moved by the same number of places.,ప్రతి అక్షరాన్ని ఒకే సంఖ్యలో స్థానాలు జరిపారు.,हर अक्षर को बराबर जगह खिसकाया गया है।
+Try moving each letter 3 places back.,ప్రతి అక్షరాన్ని 3 స్థానాలు వెనక్కి జరిపి చూడండి.,हर अक्षर को 3 जगह पीछे ले जाकर देखिए।
+The first word is THE.,మొదటి పదం THE.,पहला शब्द THE है।
+CIPHER TERMINAL - ARCHIVE,సైఫర్ టెర్మినల్ - ఆర్కైవ్,सिफ़र टर्मिनल - आर्काइव
+This message uses a key word. Someone careless wrote it down somewhere in this facility.,ఈ సందేశానికి ఒక కీ పదం ఉంది. ఎవరో అజాగ్రత్తగా దాన్ని ఈ భవనంలో ఎక్కడో రాసి పెట్టారు.,इस संदेश में एक कुंजी शब्द है। किसी लापरवाह ने उसे इस इमारत में कहीं लिख दिया है।
+Each letter moves back by a different number of places. A keyword decides how many.,ప్రతి అక్షరం వేర్వేరు సంఖ్యలో వెనక్కి జరుగుతుంది. ఎంత అనేది ఒక కీ పదం నిర్ణయిస్తుంది.,"हर अक्षर अलग-अलग जगह पीछे जाता है। कितनी जगह, यह एक कुंजी शब्द तय करता है।"
+"The keyword is scratched into the catwalk railing. Each key letter is a number: A = 0, B = 1, C = 2.","కీ పదం పై నడకదారి రెయిలింగ్ మీద గీకి రాసి ఉంది. ప్రతి కీ అక్షరం ఒక సంఖ్య: A = 0, B = 1, C = 2.","कुंजी शब्द ऊपर के रास्ते की रेलिंग पर खुरचा हुआ है। हर कुंजी अक्षर एक संख्या है: A = 0, B = 1, C = 2।"
+"The keyword is LANTERN, and the first word is MEET.","కీ పదం LANTERN, మొదటి పదం MEET.","कुंजी शब्द LANTERN है, और पहला शब्द MEET है।"
+DOCUMENT CHECK,పత్రం తనిఖీ,दस्तावेज़ जाँच
+"A courier left this passport at the desk. Two details are forged. Click the 2 wrong fields, then press Submit.","ఒక కొరియర్ ఈ పాస్‌పోర్ట్‌ను బల్ల మీద వదిలి వెళ్లారు. రెండు వివరాలు నకిలీవి. తప్పుగా ఉన్న 2 వరుసలను ఎంచుకుని, తర్వాత పంపు నొక్కండి.","एक कूरियर का छोड़ा हुआ यह पासपोर्ट डेस्क पर मिला है। दो बातें नकली हैं। 2 गलत पंक्तियाँ चुनिए, फिर भेजें दबाइए।"
+MERIDIAN UNION - PASSPORT,MERIDIAN UNION - పాస్‌పోర్ట్,MERIDIAN UNION - पासपोर्ट
+Read the dates. Do they make sense together?,తేదీలు చదవండి. అవి కలిపి చూస్తే సరిగ్గా ఉన్నాయా?,तारीखें पढ़िए। क्या वे साथ में ठीक बैठती हैं?
+Compare the date of issue with the date of expiry. Then check who issued the passport.,జారీ తేదీని గడువు తేదీతో పోల్చండి. తర్వాత పాస్‌పోర్ట్‌ను ఎవరు జారీ చేశారో చూడండి.,जारी होने की तिथि को समाप्ति तिथि से मिलाइए। फिर देखिए कि पासपोर्ट किसने जारी किया।
+The date of expiry and the issuing authority are the 2 forged fields.,"గడువు తేదీ, జారీ చేసిన సంస్థ - ఈ 2 వరుసలే నకిలీవి.",समाप्ति तिथि और जारी करने वाली संस्था - यही 2 पंक्तियाँ नकली हैं।
+Surname,ఇంటి పేరు,उपनाम
+Given names,పేర్లు,नाम
+Nationality,జాతీయత,राष्ट्रीयता
+Date of birth,పుట్టిన తేదీ,जन्म तिथि
+Date of issue,జారీ చేసిన తేదీ,जारी होने की तिथि
+Date of expiry,గడువు తేదీ,समाप्ति तिथि
+The expiry date is before the date of issue.,"గడువు తేదీ, జారీ చేసిన తేదీ కంటే ముందే ఉంది.",समाप्ति तिथि जारी होने की तिथि से पहले है।
+Passport number,పాస్‌పోర్ట్ నంబర్,पासपोर्ट नंबर
+Issuing authority,జారీ చేసిన సంస్థ,जारी करने वाली संस्था
+Northern Accord Interior Ministry,Northern Accord హోం మంత్రిత్వ శాఖ,Northern Accord गृह मंत्रालय
+A Meridian Union passport can only be issued by the Meridian Union.,Meridian Union పాస్‌పోర్ట్‌ను Meridian Union మాత్రమే జారీ చేయగలదు.,Meridian Union का पासपोर्ट सिर्फ़ Meridian Union ही जारी कर सकता है।
+KEYPAD LOCK - STORAGE,కీప్యాడ్ తాళం - స్టోరేజ్,कीपैड ताला - स्टोरेज
+A 4-digit code opens this door. Staff here are bad at keeping secrets - look for notes.,4 అంకెల కోడ్‌తో ఈ తలుపు తెరుచుకుంటుంది. ఇక్కడి సిబ్బంది రహస్యాలు దాచలేరు - చీటీల కోసం వెతకండి.,4 अंकों का कोड इस दरवाज़े को खोलता है। यहाँ के कर्मचारी राज़ नहीं रख पाते - पर्चियाँ ढूँढिए।
+Two notes in this building each give half of the code.,ఈ భవనంలోని రెండు చీటీలు ఒక్కొక్కటి కోడ్‌లో సగం చెబుతాయి.,इस इमारत की दो पर्चियाँ कोड का आधा-आधा हिस्सा बताती हैं।
+One note is by the training dummy at the start. The other is right next to this keypad.,ఒక చీటీ మొదట్లో ఉన్న శిక్షణ బొమ్మ దగ్గర ఉంది. ఇంకొకటి ఈ కీప్యాడ్ పక్కనే ఉంది.,एक पर्ची शुरुआत में अभ्यास वाले पुतले के पास है। दूसरी इसी कीपैड के बगल में है।
+The code starts with 2 7 and ends with the year on the plaque: 19.,"కోడ్ 2 7 తో మొదలై, ఫలకం మీది సంవత్సరం 19 తో ముగుస్తుంది.",कोड 2 7 से शुरू होता है और तख्ती वाले साल 19 पर खत्म होता है।

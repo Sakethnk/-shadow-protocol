@@ -1,0 +1,98 @@
+﻿en,te,hi
+_language_name,తెలుగు,हिन्दी
+Hint (%d left),సూచన (%d మిగిలాయి),संकेत (%d बाकी)
+Correct. Access granted.,సరైనది. ప్రవేశం అనుమతించబడింది.,सही। प्रवेश की अनुमति है।
+That's not right. Try again.,అది సరి కాదు. మళ్లీ ప్రయత్నించండి.,यह सही नहीं है। फिर से कोशिश कीजिए।
+Stuck? You can show the solution (it lowers your mission rating).,ఇరుక్కుపోయారా? మీరు సమాధానం చూడవచ్చు (దీనివల్ల మీ మిషన్ రేటింగ్ తగ్గుతుంది).,अटक गए? आप हल देख सकते हैं (इससे आपकी मिशन रेटिंग घटेगी)।
+Solution shown. Access granted.,సమాధానం చూపబడింది. ప్రవేశం అనుమతించబడింది.,हल दिखा दिया गया। प्रवेश की अनुमति है।
+Shift %d:  %s → %s,షిఫ్ట్ %d:  %s → %s,शिफ़्ट %d:  %s → %s
+"Select exactly 2 fields, then press Submit.","సరిగ్గా 2 వరుసలు ఎంచుకుని, తర్వాత పంపు నొక్కండి.","ठीक 2 पंक्तियाँ चुनिए, फिर भेजें दबाइए।"
+INTEL ACQUIRED: %s,సమాచారం దొరికింది: %s,खुफ़िया जानकारी मिली: %s
+CODEX ENTRY UNLOCKED: %s,Codex లో కొత్త అంశం: %s,Codex में नई प्रविष्टि: %s
+CHECKPOINT REACHED. GAME SAVED.,చెక్‌పాయింట్ చేరారు. ఆట సేవ్ అయింది.,चेकपॉइंट पहुँचे। गेम सेव हो गया।
+MISSION DEBRIEF,మిషన్ సమీక్ష,मिशन समीक्षा
+Question %d of %d,ప్రశ్న %d / %d,प्रश्न %d / %d
+Correct!,సరైనది!,सही!
+Not quite. The answer was: %s,కాదు. సరైన జవాబు: %s,नहीं। सही जवाब था: %s
+Next,తర్వాత,आगे
+See results,ఫలితాలు చూడండి,नतीजे देखें
+"No new Codex entries were unlocked this mission, so there is no quiz. Collect intel and solve puzzles to unlock entries.","ఈ మిషన్‌లో కొత్త Codex అంశాలు ఏవీ దొరకలేదు, అందుకే క్విజ్ లేదు. Codex అంశాలు పొందడానికి సమాచారం సేకరించండి, పజిల్స్ పరిష్కరించండి.","इस मिशन में कोई नई Codex प्रविष्टि नहीं खुली, इसलिए कोई क्विज़ नहीं है। प्रविष्टियाँ खोलने के लिए जानकारी इकट्ठा कीजिए और पहेलियाँ सुलझाइए।"
+You answered %d of %d correctly and earned %d skill points (total: %d).,"మీరు %d / %d ప్రశ్నలకు సరిగ్గా జవాబిచ్చారు, %d నైపుణ్య పాయింట్లు సంపాదించారు (మొత్తం: %d).",आपने %d / %d सवालों के सही जवाब दिए और %d कौशल अंक कमाए (कुल: %d)।
+"Puzzles solved: %d | hints used: %d | wrong answers: %d | solutions shown: %d
+Used lethal weapons: %s | tranquilizers: %s | melee: %s","పరిష్కరించిన పజిల్స్: %d | వాడిన సూచనలు: %d | తప్పు జవాబులు: %d | చూసిన సమాధానాలు: %d
+ప్రాణాంతక ఆయుధాలు: %s | మత్తు తుపాకీ: %s | చేతి పోరాటం: %s","सुलझी पहेलियाँ: %d | लिए गए संकेत: %d | गलत जवाब: %d | देखे गए हल: %d
+घातक हथियार: %s | बेहोशी की बंदूक: %s | हाथापाई: %s"
+yes,అవును,हाँ
+no,లేదు,नहीं
+Not found yet.,ఇంకా దొరకలేదు.,अभी तक नहीं मिला।
+Nothing here yet. Find intel and solve puzzles to fill the Codex.,"ఇక్కడ ఇంకా ఏమీ లేదు. Codex నింపడానికి సమాచారం కనుగొనండి, పజిల్స్ పరిష్కరించండి.",यहाँ अभी कुछ नहीं है। Codex भरने के लिए जानकारी ढूँढिए और पहेलियाँ सुलझाइए।
+Press again to erase ALL save data,మొత్తం సేవ్ డేటా తొలగించడానికి మళ్లీ నొక్కండి,सारा सेव डेटा मिटाने के लिए फिर से दबाइए
+Save data erased.,సేవ్ డేటా తొలగించబడింది.,सेव डेटा मिटा दिया गया।
+LOCKED,తాళం వేసి ఉంది,बंद
+UNARMED,ఆయుధం లేదు,निहत्थे
+RELOADING...,నింపుతోంది...,भर रहे हैं...
+OUT OF AMMO,తూటాలు అయిపోయాయి,गोलियाँ खत्म
+CLIP FULL,మ్యాగజైన్ నిండుగా ఉంది,मैगज़ीन भरी है
+NO SPARE AMMO,అదనపు తూటాలు లేవు,अतिरिक्त गोलियाँ नहीं
+Explain in English,తెలుగులో వివరించు,हिन्दी में समझाएँ
+Easy,సులభం,आसान
+Normal,సాధారణం,सामान्य
+Hard,కష్టం,कठिन
+There is no extra explanation for this yet.,దీనికి ఇంకా అదనపు వివరణ లేదు.,इसके लिए अभी कोई अतिरिक्त समझाइश नहीं है।
+Close (Esc),మూసివేయి (Esc),बंद करें (Esc)
+Step %d of %d,దశ %d / %d,चरण %d / %d
+Start the puzzle,పజిల్ మొదలుపెట్టండి,पहेली शुरू करें
+Finish,ముగించు,समाप्त
+Correct! Well done.,సరైనది! బాగా చేశారు.,सही! शाबाश।
+Not yet. %s,ఇంకా కాదు. %s,अभी नहीं। %s
+Secret,రహస్య,गुप्त
+Key,కీ,कुंजी
+Real,అసలు,असली
+Choose a tutorial and press Play.,ఒక ట్యుటోరియల్ ఎంచుకుని ప్లే నొక్కండి.,एक ट्यूटोरियल चुनिए और चलाएँ दबाइए।
+Shift: %d. Move each letter this many places back.,షిఫ్ట్: %d. ప్రతి అక్షరాన్ని ఇన్ని స్థానాలు వెనక్కి జరపండి.,शिफ़्ट: %d. हर अक्षर को इतनी जगह पीछे ले जाइए।
+Keyword: %s,కీ పదం: %s,कुंजी शब्द: %s
+"Each column: secret letter, what the wheel says, your letter.","ప్రతి నిలువు వరుస: రహస్య అక్షరం, చక్రం చెప్పేది, మీ అక్షరం.","हर कॉलम: गुप्त अक्षर, पहिया क्या कहता है, आपका अक्षर।"
+"Each column: secret letter, your letter.","ప్రతి నిలువు వరుస: రహస్య అక్షరం, మీ అక్షరం.","हर कॉलम: गुप्त अक्षर, आपका अक्षर।"
+CIPHER TERMINAL,సైఫర్ టెర్మినల్,सिफ़र टर्मिनल
+DOCUMENT DESK,పత్రాల బల్ల,दस्तावेज़ डेस्क
+KEYPAD,కీప్యాడ్,कीपैड
+ARCHIVE TERMINAL,ఆర్కైవ్ టెర్మినల్,आर्काइव टर्मिनल
+EXIT,బయటకు,बाहर
+Intercepted message:,అడ్డగించిన సందేశం:,पकड़ा गया संदेश:
+Your decryption:,మీరు విప్పిన సందేశం:,आपका हल किया संदेश:
+Type the plain message and press Enter,అసలు సందేశం టైప్ చేసి Enter నొక్కండి,असली संदेश टाइप करके Enter दबाइए
+Submit,పంపు,भेजें
+Hint,సూచన,संकेत
+Show solution (penalty),సమాధానం చూపించు (జరిమానా),हल दिखाएँ (जुर्माना)
+Leave (Esc),వెళ్లిపో (Esc),छोड़ें (Esc)
+Outer ring: Secret letter,బయటి వలయం: రహస్య అక్షరం,बाहरी घेरा: गुप्त अक्षर
+Inner ring: Real letter,లోపలి వలయం: అసలు అక్షరం,अंदर का घेरा: असली अक्षर
+Check,సరిచూడు,जाँचें
+Back,వెనక్కి,पीछे
+Play again,మళ్లీ చూపించు,फिर से दिखाएँ
+Skip tutorial (Esc),ట్యుటోరియల్ దాటవేయి (Esc),ट्यूटोरियल छोड़ें (Esc)
+CODEX   (Left / Right to switch tabs),CODEX   (ట్యాబ్ మార్చడానికి ఎడమ / కుడి),CODEX   (टैब बदलने के लिए बाएँ / दाएँ)
+Play tutorial,ట్యుటోరియల్ ప్లే చేయి,ट्यूटोरियल चलाएँ
+Back (Esc),వెనక్కి (Esc),वापस (Esc)
+Enter / E / click ▼,Enter / E / క్లిక్ ▼,Enter / E / क्लिक ▼
+Continue,కొనసాగించు,जारी रखें
+PAUSED,ఆట ఆగింది,रुका हुआ
+Resume,కొనసాగించు,जारी रखें
+Settings,సెట్టింగ్స్,सेटिंग्स
+Restart from checkpoint,చెక్‌పాయింట్ నుండి మళ్లీ మొదలుపెట్టు,चेकपॉइंट से फिर शुरू करें
+Quit to desktop,ఆట నుండి నిష్క్రమించు,गेम से बाहर निकलें
+SETTINGS,సెట్టింగ్స్,सेटिंग्स
+Language,భాష,भाषा
+Help language,సహాయ భాష,मदद की भाषा
+Puzzle difficulty,పజిల్ కష్టం స్థాయి,पहेली की कठिनाई
+Master volume,మొత్తం శబ్దం,कुल आवाज़
+Fullscreen,పూర్తి తెర,पूरी स्क्रीन
+Erase save data,సేవ్ డేటా తొలగించు,सेव डेटा मिटाएँ
+Intel,సమాచారం,खुफ़िया
+Tutorials,ట్యుటోరియల్స్,ट्यूटोरियल
+Hold E,E నొక్కి పట్టు,E दबाए रखें
+Note,చీటీ,पर्ची
+Assault Rifle,అసాల్ట్ రైఫిల్,असॉल्ट राइफ़ल
+Gunner Rifle,గన్నర్ రైఫిల్,गनर राइफ़ल
+Silenced Pistol,సైలెన్సర్ పిస్టల్,साइलेंसर पिस्तौल
+Tranquilizer,మత్తు తుపాకీ,बेहोशी की बंदूक

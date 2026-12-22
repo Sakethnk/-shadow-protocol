@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/puzzles/cipher_puzzle.gd" id="1_script"]
 [ext_resource type="PackedScene" path="res://scenes/puzzles/cipher_wheel.tscn" id="2_wheel"]
+[ext_resource type="Script" path="res://scripts/puzzles/cipher_grid.gd" id="3_grid"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBox_panel"]
 bg_color = Color(0.05, 0.07, 0.1, 0.97)
@@ -15,17 +16,20 @@ corner_radius_top_right = 6
 corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
 
-[node name="CipherPuzzle" type="CanvasLayer" node_paths=PackedStringArray("title_label", "prompt_label", "feedback_label", "hint_button", "solution_button", "close_button", "ciphertext_label", "answer_edit", "submit_button", "wheel")]
+[node name="CipherPuzzle" type="CanvasLayer" node_paths=PackedStringArray("title_label", "explain_button", "prompt_label", "feedback_label", "hint_button", "solution_button", "close_button", "grid", "grid_caption", "shift_info", "answer_edit", "submit_button", "wheel")]
 process_mode = 3
 layer = 20
 script = ExtResource("1_script")
-title_label = NodePath("Panel/VBox/Title")
+title_label = NodePath("Panel/VBox/TitleRow/Title")
+explain_button = NodePath("Panel/VBox/TitleRow/ExplainButton")
 prompt_label = NodePath("Panel/VBox/Prompt")
 feedback_label = NodePath("Panel/VBox/Feedback")
 hint_button = NodePath("Panel/VBox/Buttons/HintButton")
 solution_button = NodePath("Panel/VBox/Buttons/SolutionButton")
 close_button = NodePath("Panel/VBox/Buttons/CloseButton")
-ciphertext_label = NodePath("Panel/VBox/Content/Left/Ciphertext")
+grid = NodePath("Panel/VBox/Content/Left/Grid")
+grid_caption = NodePath("Panel/VBox/Content/Left/GridCaption")
+shift_info = NodePath("Panel/VBox/Content/Left/ShiftInfo")
 answer_edit = NodePath("Panel/VBox/Content/Left/AnswerEdit")
 submit_button = NodePath("Panel/VBox/Content/Left/SubmitButton")
 wheel = NodePath("Panel/VBox/Content/CipherWheel")
@@ -44,10 +48,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -420.0
-offset_top = -290.0
-offset_right = 420.0
-offset_bottom = 290.0
+offset_left = -450.0
+offset_top = -314.0
+offset_right = 450.0
+offset_bottom = 314.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBox_panel")
@@ -65,10 +69,22 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 8
 
-[node name="Title" type="Label" parent="Panel/VBox"]
+[node name="TitleRow" type="HBoxContainer" parent="Panel/VBox"]
 layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Panel/VBox/TitleRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 3
 theme_override_colors/font_color = Color(0.45, 1, 0.65, 1)
 theme_override_font_sizes/font_size = 22
+
+[node name="ExplainButton" type="Button" parent="Panel/VBox/TitleRow"]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(0.95, 0.8, 0.35, 1)
+auto_translate_mode = 2
 
 [node name="Prompt" type="Label" parent="Panel/VBox"]
 layout_mode = 2
@@ -91,10 +107,22 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.6, 0.7, 0.8, 1)
 text = "Intercepted message:"
 
-[node name="Ciphertext" type="Label" parent="Panel/VBox/Content/Left"]
+[node name="ShiftInfo" type="Label" parent="Panel/VBox/Content/Left"]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.85, 0.4, 1)
-theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.45, 1, 0.65, 1)
+theme_override_font_sizes/font_size = 16
+
+[node name="Grid" type="HFlowContainer" parent="Panel/VBox/Content/Left"]
+layout_direction = 2
+layout_mode = 2
+theme_override_constants/h_separation = 14
+theme_override_constants/v_separation = 6
+script = ExtResource("3_grid")
+
+[node name="GridCaption" type="Label" parent="Panel/VBox/Content/Left"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.62, 0.72, 1)
+theme_override_font_sizes/font_size = 13
 autowrap_mode = 3
 
 [node name="AnswerCaption" type="Label" parent="Panel/VBox/Content/Left"]

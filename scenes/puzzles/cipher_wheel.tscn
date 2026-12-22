@@ -3,7 +3,8 @@
 [ext_resource type="Script" path="res://scripts/puzzles/cipher_wheel.gd" id="1_wheel"]
 
 [node name="CipherWheel" type="Control" node_paths=PackedStringArray("left_button", "right_button", "shift_label")]
-custom_minimum_size = Vector2(250, 260)
+custom_minimum_size = Vector2(250, 318)
+layout_direction = 2
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_wheel")
@@ -32,3 +33,24 @@ horizontal_alignment = 1
 custom_minimum_size = Vector2(40, 0)
 layout_mode = 2
 text = "▶"
+
+[node name="Legend" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_top = 262.0
+offset_right = 250.0
+offset_bottom = 318.0
+theme_override_constants/separation = 0
+
+[node name="OuterLegend" type="Label" parent="Legend"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.4, 1)
+theme_override_font_sizes/font_size = 14
+text = "Outer ring: Secret letter"
+horizontal_alignment = 1
+
+[node name="InnerLegend" type="Label" parent="Legend"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 1, 0.65, 1)
+theme_override_font_sizes/font_size = 14
+text = "Inner ring: Real letter"
+horizontal_alignment = 1

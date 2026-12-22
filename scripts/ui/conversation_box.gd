@@ -2,9 +2,11 @@ extends CanvasLayer
 ## Conversation box: the game is paused while it's open. Shows the speaker, typed text and
 ## 2-4 choice buttons. Advance with Enter/Space/E, a click, or gamepad A. Pick choices with
 ## the mouse, arrow keys or D-pad + Enter/A, or number keys 1-4. Driven by DialogueManager.
+## The "Explain in my language" button (or H / gamepad Back) asks for the explanation panel.
 
 signal advance_requested
 signal choice_selected(index: int)
+signal explain_requested
 
 @export var root: Control
 @export var portrait: ColorRect
@@ -13,6 +15,7 @@ signal choice_selected(index: int)
 @export var continue_hint: Control
 @export var choice_list: VBoxContainer
 @export var click_catcher: Control
+@export var explain_button: Button
 
 var _choices: Array[String] = []
 
@@ -20,6 +23,7 @@ var _choices: Array[String] = []
 func _ready() -> void:
 	line_text.typing_finished.connect(_on_typing_finished)
 	click_catcher.gui_input.connect(_on_click_catcher_input)
+	explain_button.pressed.connect(explain_requested.emit)
 	hide_box()
 
 
@@ -30,6 +34,7 @@ func show_line(speaker: String, style: Dictionary, text: String, choices: Array[
 	_choices = choices
 	_clear_choices()
 	continue_hint.visible = false
+	explain_button.text = Localization.explain_button_text() + "  [H]"
 	line_text.show_line(text, Color.html(str(style.get("text", "#ffffff"))), bool(style.get("glitch", false)))
 
 
@@ -62,6 +67,10 @@ func _showing_choices() -> bool:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not root.visible:
+		return
+	if event.is_action_pressed("explain"):
+		get_viewport().set_input_as_handled()
+		explain_requested.emit()
 		return
 	if _showing_choices():
 		var key: InputEventKey = event as InputEventKey

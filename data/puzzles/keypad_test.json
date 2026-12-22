@@ -3,9 +3,12 @@
 	"title": "KEYPAD LOCK - STORAGE",
 	"prompt": "A 4-digit code opens this door. Staff here are bad at keeping secrets - look for notes.",
 	"code": "2719",
+	"explain_en": "What to do: enter the 4-digit code to open the door. The code is not written in one place: notes around the building each give part of it. Walk up to a note and press E to read it, put the parts together, then type the code with the number keys or the on-screen buttons.\n\nExample: one note says \"the code starts with 4 8\", another says \"it ends with 2 5\". Together the code is 4825.",
+	"explain_te": "ఏం చేయాలి: తలుపు తెరవడానికి 4 అంకెల కోడ్ నమోదు చేయండి. కోడ్ మొత్తం ఒకే చోట రాసి లేదు. భవనంలోని చీటీలు ఒక్కొక్కటి కోడ్‌లో ఒక భాగం చెబుతాయి. చీటీ దగ్గరికి వెళ్లి E నొక్కి చదవండి, భాగాలను కలపండి, తర్వాత అంకెల కీలతో లేదా తెర మీది బటన్లతో కోడ్ టైప్ చేయండి.\n\nఉదాహరణ: ఒక చీటీ \"కోడ్ 4 8 తో మొదలవుతుంది\" అంటుంది, ఇంకొకటి \"2 5 తో ముగుస్తుంది\" అంటుంది. రెండూ కలిపితే కోడ్ 4825.",
+	"explain_hi": "क्या करना है: दरवाज़ा खोलने के लिए 4 अंकों का कोड डालिए। पूरा कोड एक जगह नहीं लिखा है। इमारत में रखी पर्चियाँ कोड का एक-एक हिस्सा बताती हैं। पर्ची के पास जाकर E दबाइए और पढ़िए, हिस्से जोड़िए, फिर नंबर की या स्क्रीन के बटनों से कोड डालिए।\n\nउदाहरण: एक पर्ची कहती है \"कोड 4 8 से शुरू होता है\", दूसरी कहती है \"2 5 पर खत्म होता है\"। दोनों मिलाकर कोड 4825 है।",
 	"hints": [
-		"The code is split across two notes left around the facility.",
-		"One note is near the training dummy at the start. The other is right next to this door.",
-		"The code is 2719."
+		"Two notes in this building each give half of the code.",
+		"One note is by the training dummy at the start. The other is right next to this keypad.",
+		"The code starts with 2 7 and ends with the year on the plaque: 19."
 	]
 }

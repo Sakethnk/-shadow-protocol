@@ -1,0 +1,30 @@
+{
+	"order": 3,
+	"title": "Tutorial: keypad locks",
+	"steps": [
+		{
+			"kind": "text",
+			"text": "A keypad lock opens with a number code, and the code is hidden in pieces on notes around the level."
+		},
+		{
+			"kind": "fill",
+			"text": "Worked example: one note says the code starts with 4 8, another says it ends with 2 5. Put the pieces together.",
+			"clues": [
+				"Note 1: \"The code starts with 4 8.\"",
+				"Note 2: \"The code ends with 2 5.\""
+			],
+			"code": "4825"
+		},
+		{
+			"kind": "practice",
+			"text": "Practice: put these two notes together and type the 4-digit code.",
+			"clues": [
+				"Note A: \"The code starts with 5 5.\"",
+				"Note B: \"The code ends with 0 1.\""
+			],
+			"code": "____",
+			"answer": "5501",
+			"hint": "The start comes first and the end comes last: 5 5, then 0 1."
+		}
+	]
+}

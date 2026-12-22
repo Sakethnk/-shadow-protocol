@@ -15,7 +15,7 @@ corner_radius_top_right = 6
 corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
 
-[node name="ConversationBox" type="CanvasLayer" node_paths=PackedStringArray("root", "portrait", "name_label", "line_text", "continue_hint", "choice_list", "click_catcher")]
+[node name="ConversationBox" type="CanvasLayer" node_paths=PackedStringArray("root", "portrait", "name_label", "line_text", "continue_hint", "choice_list", "click_catcher", "explain_button")]
 process_mode = 3
 layer = 31
 script = ExtResource("1_box")
@@ -26,6 +26,7 @@ line_text = NodePath("Root/Panel/LineText")
 continue_hint = NodePath("Root/Panel/ContinueHint")
 choice_list = NodePath("Root/Panel/ChoiceList")
 click_catcher = NodePath("Root/ClickCatcher")
+explain_button = NodePath("Root/Panel/ExplainButton")
 
 [node name="Root" type="Control" parent="."]
 layout_mode = 3
@@ -108,3 +109,11 @@ offset_top = 146.0
 offset_right = 780.0
 offset_bottom = 288.0
 theme_override_constants/separation = 4
+
+[node name="ExplainButton" type="Button" parent="Root/Panel"]
+auto_translate_mode = 2
+layout_mode = 0
+offset_top = -42.0
+offset_bottom = -6.0
+theme_override_colors/font_color = Color(0.95, 0.8, 0.35, 1)
+theme_override_font_sizes/font_size = 15

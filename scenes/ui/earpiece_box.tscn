@@ -15,7 +15,7 @@ corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
-[node name="EarpieceBox" type="CanvasLayer" node_paths=PackedStringArray("panel", "portrait", "name_label", "line_text")]
+[node name="EarpieceBox" type="CanvasLayer" node_paths=PackedStringArray("panel", "portrait", "name_label", "line_text", "explain_button")]
 process_mode = 3
 layer = 30
 script = ExtResource("1_box")
@@ -23,6 +23,7 @@ panel = NodePath("Panel")
 portrait = NodePath("Panel/Portrait")
 name_label = NodePath("Panel/NameLabel")
 line_text = NodePath("Panel/LineText")
+explain_button = NodePath("Panel/ExplainButton")
 
 [node name="Panel" type="Panel" parent="."]
 anchors_preset = 7
@@ -67,3 +68,12 @@ offset_bottom = 92.0
 theme_override_font_sizes/font_size = 15
 autowrap_mode = 3
 script = ExtResource("2_text")
+
+[node name="ExplainButton" type="Button" parent="Panel"]
+auto_translate_mode = 2
+layout_mode = 0
+offset_top = -34.0
+offset_bottom = -4.0
+focus_mode = 0
+theme_override_colors/font_color = Color(0.95, 0.8, 0.35, 1)
+theme_override_font_sizes/font_size = 13

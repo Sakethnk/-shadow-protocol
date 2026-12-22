@@ -1,0 +1,55 @@
+{
+	"order": 4,
+	"title": "Tutorial: spotting forgeries",
+	"steps": [
+		{
+			"kind": "text",
+			"text": "In a forgery check, some lines of a document are fake, and you must find the ones that cannot be true."
+		},
+		{
+			"kind": "check",
+			"text": "Worked example: check each line of this ID card, one by one.",
+			"fields": [
+				{
+					"label": "Name",
+					"value": "RAVI KUMAR",
+					"wrong": false
+				},
+				{
+					"label": "Date of issue",
+					"value": "10 JAN 2020",
+					"wrong": false
+				},
+				{
+					"label": "Date of expiry",
+					"value": "10 JAN 2015",
+					"wrong": true,
+					"reason": "It expires before it was issued."
+				}
+			]
+		},
+		{
+			"kind": "pick",
+			"text": "Practice: one line of this library card is fake. Select it.",
+			"fields": [
+				{
+					"label": "Name",
+					"value": "ANU RAO",
+					"wrong": false
+				},
+				{
+					"label": "Card number",
+					"value": "20417",
+					"wrong": false
+				},
+				{
+					"label": "Date of birth",
+					"value": "31 FEB 2001",
+					"wrong": true,
+					"reason": "February never has 31 days."
+				}
+			],
+			"hint": "Look closely at the date. How many days does February have?"
+		}
+	]
+}

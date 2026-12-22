@@ -6,9 +6,12 @@
 	"key": "LANTERN",
 	"answer": "MEET ROSA AT THE DOCKS",
 	"unlocks_codex": "vigenere_cipher",
+	"explain_en": "What to do: this message uses a keyword. Each letter moves back by a different number of places, set by the matching letter of the keyword (A = 0, B = 1, C = 2 ...). Write the keyword again and again under the message, then move each letter back by its key letter.\n\nExample: the secret word DEW with the keyword BED. B = 1, so D goes back 1 to C. E = 4, so E goes back 4 to A. D = 3, so W goes back 3 to T. The real word is CAT.\n\nThe keyword for this terminal is written on a note somewhere in this building.",
+	"explain_te": "ఏం చేయాలి: ఈ సందేశానికి ఒక కీ పదం (keyword) ఉంది. ప్రతి అక్షరం వేర్వేరు సంఖ్యలో వెనక్కి జరుగుతుంది. ఎంత జరగాలో కీ పదంలోని అక్షరం చెబుతుంది (A = 0, B = 1, C = 2 ...). సందేశం కింద కీ పదాన్ని మళ్లీ మళ్లీ రాయండి. తర్వాత ప్రతి అక్షరాన్ని దాని కీ అక్షరం అంత వెనక్కి జరపండి.\n\nఉదాహరణ: రహస్య పదం DEW, కీ పదం BED. B = 1 కాబట్టి D ఒక స్థానం వెనక్కి వెళ్లి C. E = 4 కాబట్టి E నాలుగు వెనక్కి వెళ్లి A. D = 3 కాబట్టి W మూడు వెనక్కి వెళ్లి T. అసలు పదం CAT.\n\nఈ టెర్మినల్ కీ పదం ఈ భవనంలో ఎక్కడో ఒక చీటీ మీద రాసి ఉంది.",
+	"explain_hi": "क्या करना है: इस संदेश में एक कुंजी शब्द (keyword) है। हर अक्षर अलग-अलग जगह पीछे जाता है। कितना पीछे, यह कुंजी शब्द का मिलता-जुलता अक्षर बताता है (A = 0, B = 1, C = 2 ...)। संदेश के नीचे कुंजी शब्द बार-बार लिखिए, फिर हर अक्षर को उसके कुंजी अक्षर जितना पीछे ले जाइए।\n\nउदाहरण: गुप्त शब्द DEW, कुंजी शब्द BED। B = 1, तो D एक पीछे जाकर C। E = 4, तो E चार पीछे जाकर A। D = 3, तो W तीन पीछे जाकर T। असली शब्द CAT है।\n\nइस टर्मिनल का कुंजी शब्द इस इमारत में कहीं एक पर्ची पर लिखा है।",
 	"hints": [
-		"This is a Vigenere cipher: each letter is shifted by a different amount, set by a key word.",
-		"The key word is written on a note up on the catwalk, past the crate.",
-		"The key is LANTERN. The answer is: MEET ROSA AT THE DOCKS."
+		"Each letter moves back by a different number of places. A keyword decides how many.",
+		"The keyword is scratched into the catwalk railing. Each key letter is a number: A = 0, B = 1, C = 2.",
+		"The keyword is LANTERN, and the first word is MEET."
 	]
 }

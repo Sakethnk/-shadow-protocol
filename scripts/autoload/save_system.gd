@@ -2,7 +2,7 @@ extends Node
 ## Autoload "SaveSystem": saves progress to user://save.json and loads it when the game starts.
 ## Saves automatically at checkpoints and at mission end. Holds the last checkpoint (scene, position,
 ## Hunt's health and ammo, gadget charges) and restarts from it after death or from the pause menu.
-## Also stores the settings (master volume, fullscreen).
+## Also stores the settings: master volume, fullscreen, language, help language, puzzle difficulty.
 
 signal checkpoint_reached(checkpoint_id: String)
 ## Hunt and the guards listen to this: Hunt returns to the checkpoint, guards to their patrol.
@@ -14,7 +14,13 @@ signal game_saved
 
 ## Empty until Hunt touches a checkpoint.
 var checkpoint: Dictionary = {}
-var settings: Dictionary = {"master_volume": 1.0, "fullscreen": false}
+var settings: Dictionary = {
+	"master_volume": 1.0,
+	"fullscreen": false,
+	"language": "en",
+	"help_language": "te",
+	"difficulty": "normal",
+}
 
 
 func _ready() -> void:
@@ -101,7 +107,18 @@ func set_setting(key: String, value: Variant) -> void:
 	save_game()
 
 
+## "easy", "normal" or "hard" (puzzle help level).
+func get_difficulty() -> String:
+	return str(settings.get("difficulty", "normal"))
+
+
 func apply_settings() -> void:
+	var language: String = str(settings.get("language", "en"))
+	if language != Localization.language:
+		Localization.set_language(language)
+	var help_language: String = str(settings.get("help_language", "te"))
+	if help_language != Localization.help_language:
+		Localization.set_help_language(help_language)
 	var volume: float = clampf(float(settings.get("master_volume", 1.0)), 0.0, 1.0)
 	AudioServer.set_bus_volume_db(0, linear_to_db(maxf(volume, 0.0001)))
 	var fullscreen: bool = bool(settings.get("fullscreen", false))

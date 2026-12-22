@@ -1,0 +1,154 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/puzzles/puzzle_tutorial.gd" id="1_tutorial"]
+[ext_resource type="Script" path="res://scripts/puzzles/tutorial_demo.gd" id="2_demo"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_panel"]
+bg_color = Color(0.05, 0.07, 0.1, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.4, 0.75, 1, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_demo"]
+bg_color = Color(0.09, 0.12, 0.17, 1)
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="PuzzleTutorial" type="CanvasLayer" node_paths=PackedStringArray("title_label", "step_label", "text_label", "demo", "practice_row", "answer_edit", "check_button", "pick_list", "feedback_label", "back_button", "replay_button", "skip_button", "next_button")]
+process_mode = 3
+layer = 45
+script = ExtResource("1_tutorial")
+title_label = NodePath("Panel/VBox/Title")
+step_label = NodePath("Panel/VBox/StepLabel")
+text_label = NodePath("Panel/VBox/Text")
+demo = NodePath("Panel/VBox/Demo")
+practice_row = NodePath("Panel/VBox/PracticeRow")
+answer_edit = NodePath("Panel/VBox/PracticeRow/AnswerEdit")
+check_button = NodePath("Panel/VBox/PracticeRow/CheckButton")
+pick_list = NodePath("Panel/VBox/PickList")
+feedback_label = NodePath("Panel/VBox/Feedback")
+back_button = NodePath("Panel/VBox/Buttons/BackButton")
+replay_button = NodePath("Panel/VBox/Buttons/ReplayButton")
+skip_button = NodePath("Panel/VBox/Buttons/SkipButton")
+next_button = NodePath("Panel/VBox/Buttons/NextButton")
+
+[node name="Dim" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Panel" type="Panel" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -400.0
+offset_top = -280.0
+offset_right = 400.0
+offset_bottom = 280.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBox_panel")
+
+[node name="VBox" type="VBoxContainer" parent="Panel"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 22.0
+offset_top = 16.0
+offset_right = -22.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="Panel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5, 0.85, 1, 1)
+theme_override_font_sizes/font_size = 22
+
+[node name="StepLabel" type="Label" parent="Panel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.7, 0.8, 1)
+theme_override_font_sizes/font_size = 14
+
+[node name="Text" type="Label" parent="Panel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+autowrap_mode = 3
+
+[node name="Demo" type="RichTextLabel" parent="Panel/VBox"]
+auto_translate_mode = 2
+layout_direction = 2
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/normal_font_size = 24
+theme_override_styles/normal = SubResource("StyleBox_demo")
+bbcode_enabled = true
+scroll_active = false
+script = ExtResource("2_demo")
+
+[node name="PracticeRow" type="HBoxContainer" parent="Panel/VBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 10
+
+[node name="AnswerEdit" type="LineEdit" parent="Panel/VBox/PracticeRow"]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+alignment = 1
+theme_override_font_sizes/font_size = 22
+
+[node name="CheckButton" type="Button" parent="Panel/VBox/PracticeRow"]
+layout_mode = 2
+text = "Check"
+
+[node name="PickList" type="VBoxContainer" parent="Panel/VBox"]
+layout_mode = 2
+
+[node name="Feedback" type="Label" parent="Panel/VBox"]
+custom_minimum_size = Vector2(0, 26)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+autowrap_mode = 3
+
+[node name="Buttons" type="HBoxContainer" parent="Panel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="BackButton" type="Button" parent="Panel/VBox/Buttons"]
+layout_mode = 2
+text = "Back"
+
+[node name="ReplayButton" type="Button" parent="Panel/VBox/Buttons"]
+layout_mode = 2
+text = "Play again"
+
+[node name="Spacer" type="Control" parent="Panel/VBox/Buttons"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SkipButton" type="Button" parent="Panel/VBox/Buttons"]
+layout_mode = 2
+text = "Skip tutorial (Esc)"
+
+[node name="NextButton" type="Button" parent="Panel/VBox/Buttons"]
+layout_mode = 2
+text = "Next"

@@ -1,5 +1,8 @@
 {
 	"style": "earpiece",
+	"explain_en": "Patch is your helper on the radio, telling you the controls: A/D move, Space jump, S crouch, Ctrl walk quietly, J/K attack, L block, Shift roll, U aim, I fire, R reload, E use things. Then SOVEREIGN, the enemy computer, cuts in: it heard everything. You don't need to do anything here, just keep playing.",
+	"explain_te": "Patch రేడియోలో మీకు సహాయం చేసే వ్యక్తి. నియంత్రణలు చెబుతున్నారు: A/D కదలడం, Space దూకడం, S వంగడం, Ctrl నిశ్శబ్దంగా నడవడం, J/K దాడి, L అడ్డుకోవడం, Shift దొర్లడం, U గురి పెట్టడం, I కాల్చడం, R మళ్లీ నింపడం, E వస్తువులు వాడటం. తర్వాత శత్రువు కంప్యూటర్ SOVEREIGN మధ్యలో మాట్లాడుతుంది: అది అంతా వినేసింది. ఇక్కడ మీరు ఏమీ చేయనక్కర్లేదు, ఆట కొనసాగించండి.",
+	"explain_hi": "Patch रेडियो पर आपके मददगार हैं। वे कंट्रोल बता रहे हैं: A/D चलना, Space कूदना, S झुकना, Ctrl चुपचाप चलना, J/K हमला, L बचाव, Shift लुढ़कना, U निशाना लगाना, I गोली चलाना, R फिर से भरना, E चीज़ें इस्तेमाल करना। फिर दुश्मन कंप्यूटर SOVEREIGN बीच में बोलता है: उसने सब सुन लिया। यहाँ आपको कुछ नहीं करना है, बस खेलते रहिए।",
 	"lines": [
 		{ "speaker": "Patch", "text": "Hunt, it's Patch. You're on my channel. Let's run a quick systems check." },
 		{ "speaker": "Patch", "text": "A and D to move, Space to jump, S to crouch. Hold Ctrl to walk without a sound." },
