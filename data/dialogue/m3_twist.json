@@ -1,0 +1,13 @@
+{
+	"style": "conversation",
+	"explain_en": "The decoded manifest says the buyer of the GPUs is SOVEREIGN, the AI that runs your own agency's networks. SOVEREIGN notices you read it and sounds the alarm. Every guard is coming. Run right across the containers to the big crane, where Patch will pick you up.",
+	"explain_te": "చదివిన జాబితాలో GPUలను కొంటున్నది SOVEREIGN అని ఉంది, అంటే మీ సొంత సంస్థ నెట్‌వర్క్‌లను నడిపే AI. మీరు అది చదివారని SOVEREIGN గమనించి అలారం మోగిస్తుంది. కాపలాదారులందరూ వస్తున్నారు. కంటైనర్ల మీదుగా కుడివైపు పెద్ద క్రేన్ దగ్గరికి పరుగెత్తండి, అక్కడ Patch మిమ్మల్ని తీసుకెళ్తారు.",
+	"explain_hi": "पढ़ी गई सूची के मुताबिक़ GPU का खरीदार SOVEREIGN है, यानी वह AI जो आपकी अपनी एजेंसी के नेटवर्क चलाता है। SOVEREIGN को पता चल जाता है कि आपने यह पढ़ लिया, और वह अलार्म बजा देता है। सारे पहरेदार आ रहे हैं। कंटेनरों के ऊपर से दाईं ओर बड़ी क्रेन तक भागिए, वहाँ Patch आपको ले जाएँगे।",
+	"lines": [
+		{ "speaker": "Hunt", "text": "Buyer... SOVEREIGN." },
+		{ "speaker": "Patch", "text": "That can't be right. SOVEREIGN runs our own networks. Why would it buy hardware through a front company?" },
+		{ "speaker": "SOVEREIGN", "text": "You read my mail, Agent Hunt. That was rude." },
+		{ "speaker": "SOVEREIGN", "text": "Attention, Kestrel staff. The intruder is in the office. Detain him." },
+		{ "speaker": "Patch", "text": "Every alarm in the port just went off! Get across the containers to the big crane. I'll bring the boat under it." }
+	]
+}

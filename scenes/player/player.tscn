@@ -26,6 +26,9 @@
 [ext_resource type="PackedScene" path="res://scenes/weapons/bullet.tscn" id="24_bullet"]
 [ext_resource type="PackedScene" path="res://scenes/effects/muzzle_flash.tscn" id="25_flash"]
 [ext_resource type="Script" path="res://scripts/weapons/weapon_data.gd" id="26_weapon_data"]
+[ext_resource type="Script" path="res://scripts/player/gadget_thrower.gd" id="27_gadgets"]
+[ext_resource type="PackedScene" path="res://scenes/gadgets/noise_coin.tscn" id="28_coin"]
+[ext_resource type="Script" path="res://scripts/player/player_states/grapple.gd" id="29_grapple"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
 resource_local_to_scene = true
@@ -40,7 +43,7 @@ size = Vector2(48, 40)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_interact"]
 size = Vector2(140, 60)
 
-[node name="Player" type="CharacterBody2D" groups=["player"] node_paths=PackedStringArray("state_machine", "body_shape", "hurtbox", "hurtbox_shape", "sprite", "visor", "interactor", "weapons")]
+[node name="Player" type="CharacterBody2D" groups=["player"] node_paths=PackedStringArray("state_machine", "body_shape", "hurtbox", "hurtbox_shape", "sprite", "visor", "interactor", "weapons", "gadgets")]
 collision_layer = 2
 collision_mask = 1
 script = ExtResource("1_player")
@@ -52,6 +55,7 @@ sprite = NodePath("Sprite")
 visor = NodePath("Sprite/Visor")
 interactor = NodePath("Interactor")
 weapons = NodePath("Weapons")
+gadgets = NodePath("Gadgets")
 
 [node name="Sprite" type="ColorRect" parent="."]
 offset_left = -12.0
@@ -146,6 +150,18 @@ default_color = Color(1, 0.2, 0.2, 0.55)
 script = ExtResource("22_laser")
 blocking_mask = 5
 
+[node name="Gadgets" type="Node2D" parent="." node_paths=PackedStringArray("player")]
+position = Vector2(0, -40)
+script = ExtResource("27_gadgets")
+player = NodePath("..")
+coin_scene = ExtResource("28_coin")
+
+[node name="Rope" type="Line2D" parent="."]
+visible = false
+z_index = 1
+width = 2.0
+default_color = Color(0.85, 0.85, 0.75, 1)
+
 [node name="Camera2D" type="Camera2D" parent="."]
 position = Vector2(0, -40)
 zoom = Vector2(1.5, 1.5)
@@ -202,3 +218,7 @@ script = ExtResource("19_drag")
 
 [node name="Aim" type="Node" parent="StateMachine"]
 script = ExtResource("20_aim")
+
+[node name="Grapple" type="Node" parent="StateMachine" node_paths=PackedStringArray("rope")]
+script = ExtResource("29_grapple")
+rope = NodePath("../../Rope")

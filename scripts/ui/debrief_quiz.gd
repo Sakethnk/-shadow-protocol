@@ -137,6 +137,7 @@ func _yes_no(value: bool) -> String:
 func _close() -> void:
 	MissionStats.reset_mission()
 	GameState.mission_codex.clear()
+	GameState.mission_intel.clear()
 	get_tree().paused = _was_paused
 	closed.emit()
 	queue_free()

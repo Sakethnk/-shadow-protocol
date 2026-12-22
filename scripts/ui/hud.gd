@@ -1,7 +1,8 @@
 extends CanvasLayer
 ## On-screen HUD: Agent Hunt's health, weapon and ammo, the SOVEREIGN awareness meter and SOVEREIGN's lines,
-## plus pop-ups for new intel, Codex entries and checkpoints. Contains the pause menu.
-## Listens to the player's signals and to the SovereignAI, GameState and SaveSystem autoloads.
+## plus pop-ups for new intel, Codex entries and checkpoints, the noise coin count and the current
+## objective with an arrow pointing to it. Contains the pause menu.
+## Listens to the player's signals and to the SovereignAI, GameState, SaveSystem and MissionFlow autoloads.
 
 @export var player: Player
 @export var health_bar: ProgressBar
@@ -15,6 +16,13 @@ extends CanvasLayer
 @export var toast_label: Label
 ## Seconds an "INTEL ACQUIRED" / "CHECKPOINT" pop-up stays on screen.
 @export var toast_show_time: float = 2.5
+
+@export var coin_label: Label
+
+@export_group("Objective")
+@export var objective_panel: Control
+@export var objective_label: Label
+@export var objective_arrow: ObjectiveArrow
 
 @export_group("SOVEREIGN")
 @export var awareness_bar: ProgressBar
@@ -39,6 +47,12 @@ func _ready() -> void:
 	player.weapons.action_refused.connect(_on_action_refused)
 	refusal_label.modulate.a = 0.0
 	player.weapons.emit_status()
+	player.gadgets.charges_changed.connect(_on_charges_changed)
+	player.gadgets.action_refused.connect(_on_action_refused)
+	coin_label.visible = false
+	MissionFlow.objective_changed.connect(_on_objective_changed.unbind(1))
+	MissionFlow.toast_requested.connect(_show_toast)
+	_on_objective_changed()
 	# Own copy of the fill style so the colour can change at runtime.
 	_awareness_fill = (awareness_bar.get_theme_stylebox(&"fill") as StyleBoxFlat).duplicate()
 	awareness_bar.add_theme_stylebox_override(&"fill", _awareness_fill)
@@ -81,6 +95,23 @@ func _on_action_refused(reason: String) -> void:
 
 func _on_language_changed(_code: String) -> void:
 	player.weapons.emit_status()
+	player.gadgets.emit_status()
+	_on_objective_changed()
+
+
+## Shown once Hunt has (or has had) noise coins.
+func _on_charges_changed(gadget_id: String, charges: int) -> void:
+	if gadget_id != GadgetThrower.COIN:
+		return
+	coin_label.visible = charges > 0 or GameState.gadget_charges.has(gadget_id)
+	coin_label.text = JsonData.ui("hud_coins") % charges
+
+
+func _on_objective_changed() -> void:
+	var text: String = MissionFlow.objective_text()
+	objective_panel.visible = text != ""
+	objective_label.text = text
+	objective_arrow.target = MissionFlow.objective_target()
 
 
 func _on_entry_unlocked(kind: StringName, _id: String, title: String) -> void:

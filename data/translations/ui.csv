@@ -53,10 +53,23 @@ Shift: %d. Move each letter this many places back.,షిఫ్ట్: %d. ప�
 Keyword: %s,కీ పదం: %s,कुंजी शब्द: %s
 "Each column: secret letter, what the wheel says, your letter.","ప్రతి నిలువు వరుస: రహస్య అక్షరం, చక్రం చెప్పేది, మీ అక్షరం.","हर कॉलम: गुप्त अक्षर, पहिया क्या कहता है, आपका अक्षर।"
 "Each column: secret letter, your letter.","ప్రతి నిలువు వరుస: రహస్య అక్షరం, మీ అక్షరం.","हर कॉलम: गुप्त अक्षर, आपका अक्षर।"
+NOISE COINS: %d  [Q],శబ్ద నాణేలు: %d  [Q],आवाज़ वाले सिक्के: %d  [Q]
+Key sheet: find each secret letter in the top row. The real letter is right under it.,కీ షీట్: ప్రతి రహస్య అక్షరాన్ని పై వరుసలో వెతకండి. అసలు అక్షరం దాని కిందే ఉంటుంది.,कुंजी शीट: हर गुप्त अक्षर को ऊपर की पंक्ति में ढूँढिए। असली अक्षर ठीक उसके नीचे है।
+You need the key sheet to read this. It is somewhere in the warehouse.,దీన్ని చదవడానికి మీకు కీ షీట్ కావాలి. అది గోదాములో ఎక్కడో ఉంది.,इसे पढ़ने के लिए आपको कुंजी शीट चाहिए। वह गोदाम में कहीं है।
+"Each column: secret letter, what the key sheet says, your letter.","ప్రతి నిలువు వరుస: రహస్య అక్షరం, కీ షీట్ చెప్పేది, మీ అక్షరం.","हर कॉलम: गुप्त अक्षर, कुंजी शीट क्या कहती है, आपका अक्षर।"
+GHOST ROOM CLEARED UNSEEN: +%d SKILL POINT,ఎవరికీ కనబడకుండా ఘోస్ట్ గది దాటారు: +%d నైపుణ్య పాయింట్,घोस्ट रूम बिना देखे पार किया: +%d कौशल अंक
+GHOST ROOM FAILED: YOU WERE SEEN,ఘోస్ట్ గది విఫలం: మిమ్మల్ని చూశారు,घोस्ट रूम विफल: आपको देख लिया गया
+%d non-lethal / %d lethal,%d ప్రాణం తీయనివి / %d ప్రాణాంతకం,%d बिना जान लिए / %d जानलेवा
+Score: %d,స్కోరు: %d,स्कोर: %d
+locked,లాక్ అయింది,बंद
+Start mission,మిషన్ ప్రారంభించండి,मिशन शुरू करें
+Start over,మళ్ళీ మొదటి నుండి,फिर से शुरू करें
+Press again: lose progress and restart?,మళ్ళీ నొక్కండి: ప్రోగ్రెస్ పోయి మళ్ళీ మొదలవుతుంది?,फिर से दबाइए: प्रगति मिटाकर दोबारा शुरू करें?
 CIPHER TERMINAL,సైఫర్ టెర్మినల్,सिफ़र टर्मिनल
 DOCUMENT DESK,పత్రాల బల్ల,दस्तावेज़ डेस्क
 KEYPAD,కీప్యాడ్,कीपैड
 ARCHIVE TERMINAL,ఆర్కైవ్ టెర్మినల్,आर्काइव टर्मिनल
+GHOST ROOM: stay unseen,ఘోస్ట్ గది: ఎవరికీ కనబడకండి,घोस्ट रूम: किसी को दिखिए मत
 EXIT,బయటకు,बाहर
 Intercepted message:,అడ్డగించిన సందేశం:,पकड़ा गया संदेश:
 Your decryption:,మీరు విప్పిన సందేశం:,आपका हल किया संदेश:
@@ -76,14 +89,26 @@ Play tutorial,ట్యుటోరియల్ ప్లే చేయి,ट्
 Back (Esc),వెనక్కి (Esc),वापस (Esc)
 Enter / E / click ▼,Enter / E / క్లిక్ ▼,Enter / E / क्लिक ▼
 Continue,కొనసాగించు,जारी रखें
+Missions,మిషన్లు,मिशन
+Language,భాష,भाषा
+Help language,సహాయ భాష,मदद की भाषा
+More settings are in the pause menu (Esc) during a mission.,మిషన్ సమయంలో పాజ్ మెనూ (Esc) లో మరిన్ని సెట్టింగులు ఉన్నాయి.,मिशन के दौरान पॉज़ मेनू (Esc) में और सेटिंग्स हैं।
+Quit to desktop,ఆట నుండి నిష్క్రమించు,गेम से बाहर निकलें
+Continue from checkpoint,చెక్‌పాయింట్ నుండి కొనసాగించండి,चेकपॉइंट से जारी रखें
+Time,సమయం,समय
+Detections,పట్టుబడినవి,पकड़े गए
+Takedowns,పడగొట్టినవి,टेकडाउन
+Intel found,దొరికిన సమాచారం,मिली जानकारी
+Hints used,వాడిన సూచనలు,इस्तेमाल किए संकेत
+"Fewer detections, lethal takedowns and hints, and more intel, give a better grade.","తక్కువ సార్లు పట్టుబడితే, తక్కువ ప్రాణాంతక దాడులు, తక్కువ సూచనలు, ఎక్కువ సమాచారం ఉంటే మంచి గ్రేడ్ వస్తుంది.","कम बार पकड़े जाने, कम जानलेवा टेकडाउन, कम संकेत और ज़्यादा जानकारी से बेहतर ग्रेड मिलता है।"
+Continue to debrief,డీబ్రీఫ్‌కు కొనసాగండి,डीब्रीफ़ पर जाएँ
 PAUSED,ఆట ఆగింది,रुका हुआ
 Resume,కొనసాగించు,जारी रखें
 Settings,సెట్టింగ్స్,सेटिंग्स
 Restart from checkpoint,చెక్‌పాయింట్ నుండి మళ్లీ మొదలుపెట్టు,चेकपॉइंट से फिर शुरू करें
-Quit to desktop,ఆట నుండి నిష్క్రమించు,गेम से बाहर निकलें
+Restart mission (from the beginning),మిషన్ మళ్ళీ మొదలు (మొదటి నుండి),मिशन दोबारा शुरू करें (शुरुआत से)
+Main menu,ముఖ్య మెనూ,मुख्य मेनू
 SETTINGS,సెట్టింగ్స్,सेटिंग्स
-Language,భాష,भाषा
-Help language,సహాయ భాష,मदद की भाषा
 Puzzle difficulty,పజిల్ కష్టం స్థాయి,पहेली की कठिनाई
 Master volume,మొత్తం శబ్దం,कुल आवाज़
 Fullscreen,పూర్తి తెర,पूरी स्क्रीन

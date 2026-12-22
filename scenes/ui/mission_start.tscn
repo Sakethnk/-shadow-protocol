@@ -1,0 +1,78 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/mission_start.gd" id="1_start"]
+
+[node name="MissionStart" type="CanvasLayer" node_paths=PackedStringArray("number_label", "name_label", "place_label", "goal_label", "start_button")]
+process_mode = 3
+layer = 60
+script = ExtResource("1_start")
+number_label = NodePath("Center/VBox/Number")
+name_label = NodePath("Center/VBox/Name")
+place_label = NodePath("Center/VBox/Place")
+goal_label = NodePath("Center/VBox/Goal")
+start_button = NodePath("Center/VBox/StartButton")
+
+[node name="Dim" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.03, 0.06, 0.94)
+
+[node name="Center" type="CenterContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="Center"]
+custom_minimum_size = Vector2(640, 0)
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Number" type="Label" parent="Center/VBox"]
+layout_mode = 2
+auto_translate_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.7, 0.8, 1)
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+
+[node name="Name" type="Label" parent="Center/VBox"]
+layout_mode = 2
+auto_translate_mode = 2
+theme_override_colors/font_color = Color(1, 0.75, 0.35, 1)
+theme_override_font_sizes/font_size = 48
+horizontal_alignment = 1
+
+[node name="Place" type="Label" parent="Center/VBox"]
+layout_mode = 2
+auto_translate_mode = 2
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+
+[node name="Line" type="ColorRect" parent="Center/VBox"]
+custom_minimum_size = Vector2(0, 2)
+layout_mode = 2
+color = Color(1, 0.75, 0.35, 0.5)
+
+[node name="GoalTitle" type="Label" parent="Center/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.3, 1)
+theme_override_font_sizes/font_size = 14
+text = "OBJECTIVE"
+horizontal_alignment = 1
+
+[node name="Goal" type="Label" parent="Center/VBox"]
+layout_mode = 2
+auto_translate_mode = 2
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="StartButton" type="Button" parent="Center/VBox"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 20
+text = "Start mission"

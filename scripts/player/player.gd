@@ -7,7 +7,7 @@ signal died
 
 ## Enemies find Agent Hunt through this group.
 const GROUP: StringName = &"player"
-const BUFFERED_ACTIONS: Array[StringName] = [&"light_attack", &"heavy_attack", &"dodge", &"interact", &"fire"]
+const BUFFERED_ACTIONS: Array[StringName] = [&"light_attack", &"heavy_attack", &"dodge", &"interact", &"fire", &"gadget"]
 
 @export_group("Movement")
 @export var run_speed: float = 260.0
@@ -63,6 +63,7 @@ const BUFFERED_ACTIONS: Array[StringName] = [&"light_attack", &"heavy_attack", &
 @export var visor: ColorRect
 @export var interactor: Interactor
 @export var weapons: WeaponHolder
+@export var gadgets: GadgetThrower
 
 var health: float = 0.0
 ## 1 = facing right, -1 = facing left.
@@ -72,6 +73,8 @@ var is_crouching: bool = false
 var hidden_in_locker: bool = false
 ## Set by the Hidden state just before a takedown from a locker, so Takedown can tell SOVEREIGN.
 var takedown_from_locker: bool = false
+## Extra movement from outside (e.g. a swinging platform sliding him sideways), added on top of his own.
+var push_velocity: Vector2 = Vector2.ZERO
 
 var _shadow_count: int = 0
 var _coyote_timer: float = 0.0
@@ -104,7 +107,9 @@ func _physics_process(delta: float) -> void:
 	_update_timers(delta)
 	interactor.refresh(state_machine.current_state.allows_prompts())
 	state_machine.physics_update(delta)
+	velocity += push_velocity
 	move_and_slide()
+	velocity -= push_velocity
 	visor.position.x = sprite.size.x - visor.size.x - 2.0 if facing > 0 else 2.0
 
 

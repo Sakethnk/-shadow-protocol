@@ -12,6 +12,8 @@ func enter() -> void:
 	_time = 0.0
 	enemy.seen_time = enemy.alert_time
 	# last_seen_position was set by whatever caused the alert (sighting, hit, body found).
+	if enemy.can_see_target or enemy.is_target_close():
+		MissionStats.record_detection()
 	enemy.set_alert_icon("!", icon_color)
 
 

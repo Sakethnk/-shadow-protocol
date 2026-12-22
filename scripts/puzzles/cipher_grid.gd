@@ -1,7 +1,7 @@
 class_name CipherGrid
 extends HFlowContainer
 ## Letter-by-letter view of a cipher message. Each column shows the secret letter, what the cipher wheel
-## turns it into at its current rotation (updates live), the letter the player typed, and optionally a
+## (or the key sheet) turns it into (updates live), the letter the player typed, and optionally a
 ## line under it (the key letter on Easy Vigenere). The next letter to type is highlighted.
 ## Emits letter_hovered with the secret letter (0 = A ... 25 = Z) when the mouse is over a column,
 ## and -1 when it leaves. Words wrap as a whole; always laid out left to right.
@@ -52,10 +52,18 @@ func build(secret: String, extras: PackedStringArray) -> void:
 
 
 func set_wheel_shift(shift: int) -> void:
+	var decoded: PackedStringArray = []
+	for letter: int in 26:
+		decoded.append(char(65 + posmod(letter - shift, 26)))
+	set_decoded(decoded)
+
+
+## The middle row from a lookup: decoded[secret letter] = the real letter it stands for.
+func set_decoded(decoded: PackedStringArray) -> void:
 	for column: Dictionary in _columns:
 		var wheel: Label = column["wheel"]
 		wheel.visible = show_wheel_row
-		wheel.text = char(65 + posmod(int(column["letter"]) - shift, 26))
+		wheel.text = decoded[int(column["letter"])]
 
 
 ## Shows the typed letters under the secret ones and highlights the next one.

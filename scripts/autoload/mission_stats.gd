@@ -1,12 +1,16 @@
 extends Node
 ## Autoload "MissionStats": how Agent Hunt dealt with enemies this mission, for the mission rating.
 ## Methods: "lethal" (pistol, rifle), "tranquilizer", "melee" (punches and kicks), "takedown" (silent grab).
-## Also records puzzle hints, wrong answers and shown solutions.
+## Also records puzzle hints, wrong answers and shown solutions, the mission time (paused time
+## doesn't count) and detections (a guard or SOVEREIGN spotting Hunt).
 
 signal stats_changed
+signal detected(count: int)
 
 ## Print each knockout and the running totals to the Output panel.
 @export var log_to_output: bool = true
+## Spottings closer together than this count as one detection.
+@export var detection_cooldown: float = 3.0
 
 var shots: Dictionary[StringName, int] = {}
 var hits: Dictionary[StringName, int] = {}
@@ -14,6 +18,18 @@ var hits: Dictionary[StringName, int] = {}
 var downs: Dictionary[StringName, int] = {}
 ## Per puzzle id: {"hints": int, "wrong": int, "solution_shown": bool, "solved": bool}.
 var puzzles: Dictionary = {}
+var detections: int = 0
+## Seconds played this mission (only counts while the game isn't paused).
+var elapsed: float = 0.0
+## Off during scripted alarms (story scenes), so they don't count against the player.
+var counting_detections: bool = true
+
+var _since_detection: float = INF
+
+
+func _process(delta: float) -> void:
+	elapsed += delta
+	_since_detection += delta
 
 
 func reset_mission() -> void:
@@ -21,7 +37,35 @@ func reset_mission() -> void:
 	hits.clear()
 	downs.clear()
 	puzzles.clear()
+	detections = 0
+	elapsed = 0.0
+	counting_detections = true
+	_since_detection = INF
 	stats_changed.emit()
+
+
+## A guard saw Hunt and went on alert, or SOVEREIGN's cameras raised the alarm.
+func record_detection() -> void:
+	if not counting_detections or _since_detection < detection_cooldown:
+		return
+	_since_detection = 0.0
+	detections += 1
+	stats_changed.emit()
+	detected.emit(detections)
+	if log_to_output:
+		print("[Mission] detected (%d so far)" % detections)
+
+
+func lethal_downs() -> int:
+	return downs.get(&"lethal", 0)
+
+
+func nonlethal_downs() -> int:
+	var total: int = 0
+	for method: StringName in downs:
+		if method != &"lethal":
+			total += downs[method]
+	return total
 
 
 func record_shot(method: StringName) -> void:

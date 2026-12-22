@@ -1,0 +1,10 @@
+{
+	"style": "conversation",
+	"explain_en": "Kade is angry now. He also throws crates: a dark shadow on the floor shows where each crate will land, so move away from it. The container is swinging, which slowly slides you to one side.",
+	"explain_te": "Kade ఇప్పుడు కోపంగా ఉన్నాడు. అతను పెట్టెలను కూడా విసురుతాడు: పెట్టె ఎక్కడ పడుతుందో నేల మీద నల్లని నీడ చూపిస్తుంది, కాబట్టి అక్కడి నుండి దూరంగా జరగండి. కంటైనర్ ఊగుతోంది, దాని వల్ల మీరు నెమ్మదిగా ఒక పక్కకు జారుతారు.",
+	"explain_hi": "Kade अब गुस्से में है। वह बक्से भी फेंकता है: ज़मीन पर काली परछाईं दिखाती है कि बक्सा कहाँ गिरेगा, इसलिए वहाँ से हट जाइए। कंटेनर झूल रहा है, जिससे आप धीरे-धीरे एक तरफ़ खिसकते हैं।",
+	"lines": [
+		{ "speaker": "Kade", "text": "Not bad. But up here, the crane works for me. Feel that?" },
+		{ "speaker": "Patch", "text": "The container is swinging, Hunt! Keep your footing and watch for anything he throws." }
+	]
+}

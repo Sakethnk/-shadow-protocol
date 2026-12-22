@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://scripts/puzzles/cipher_puzzle.gd" id="1_script"]
 [ext_resource type="PackedScene" path="res://scenes/puzzles/cipher_wheel.tscn" id="2_wheel"]
 [ext_resource type="Script" path="res://scripts/puzzles/cipher_grid.gd" id="3_grid"]
+[ext_resource type="Script" path="res://scripts/puzzles/cipher_key_table.gd" id="4_table"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBox_panel"]
 bg_color = Color(0.05, 0.07, 0.1, 0.97)
@@ -16,7 +17,7 @@ corner_radius_top_right = 6
 corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
 
-[node name="CipherPuzzle" type="CanvasLayer" node_paths=PackedStringArray("title_label", "explain_button", "prompt_label", "feedback_label", "hint_button", "solution_button", "close_button", "grid", "grid_caption", "shift_info", "answer_edit", "submit_button", "wheel")]
+[node name="CipherPuzzle" type="CanvasLayer" node_paths=PackedStringArray("title_label", "explain_button", "prompt_label", "feedback_label", "hint_button", "solution_button", "close_button", "grid", "grid_caption", "shift_info", "answer_edit", "submit_button", "wheel", "key_table")]
 process_mode = 3
 layer = 20
 script = ExtResource("1_script")
@@ -33,6 +34,7 @@ shift_info = NodePath("Panel/VBox/Content/Left/ShiftInfo")
 answer_edit = NodePath("Panel/VBox/Content/Left/AnswerEdit")
 submit_button = NodePath("Panel/VBox/Content/Left/SubmitButton")
 wheel = NodePath("Panel/VBox/Content/CipherWheel")
+key_table = NodePath("Panel/VBox/Content/Left/KeyTable")
 
 [node name="Dim" type="ColorRect" parent="."]
 anchors_preset = 15
@@ -124,6 +126,15 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.55, 0.62, 0.72, 1)
 theme_override_font_sizes/font_size = 13
 autowrap_mode = 3
+
+[node name="KeyTable" type="GridContainer" parent="Panel/VBox/Content/Left"]
+visible = false
+layout_direction = 2
+layout_mode = 2
+theme_override_constants/h_separation = 0
+theme_override_constants/v_separation = 2
+columns = 27
+script = ExtResource("4_table")
 
 [node name="AnswerCaption" type="Label" parent="Panel/VBox/Content/Left"]
 layout_mode = 2

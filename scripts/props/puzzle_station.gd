@@ -25,8 +25,14 @@ func _ready() -> void:
 	super._ready()
 	name_label.text = station_name
 	screen.color = idle_color
+	_restore_solved.call_deferred()
+
+
+## Solved in the saved game: stay solved. Checked after the level's _ready, so a level starting
+## its mission over can clear the flag first.
+func _restore_solved() -> void:
 	if GameState.get_flag(PuzzleBase.solved_flag(get_puzzle_id())):
-		_mark_solved.call_deferred()
+		_mark_solved()
 
 
 func get_puzzle_id() -> String:

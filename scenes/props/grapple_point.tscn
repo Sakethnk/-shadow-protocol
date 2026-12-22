@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/props/grapple_point.gd" id="1_grapple"]
+
+[sub_resource type="CircleShape2D" id="Shape_reach"]
+radius = 230.0
+
+[node name="GrapplePoint" type="Area2D" node_paths=PackedStringArray("hook", "prompt_label")]
+collision_layer = 32
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_grapple")
+hook = NodePath("Hook")
+prompt_label = NodePath("PromptLabel")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("Shape_reach")
+
+[node name="Hook" type="Polygon2D" parent="."]
+modulate = Color(0.55, 0.8, 1, 1)
+polygon = PackedVector2Array(0, -9, 9, 0, 0, 9, -9, 0)
+
+[node name="Ring" type="Polygon2D" parent="Hook"]
+color = Color(0.1, 0.12, 0.18, 1)
+polygon = PackedVector2Array(0, -4, 4, 0, 0, 4, -4, 0)
+
+[node name="PromptLabel" type="Label" parent="."]
+visible = false
+offset_left = -30.0
+offset_top = -38.0
+offset_right = 30.0
+offset_bottom = -14.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 16
+text = "E"
+horizontal_alignment = 1
+vertical_alignment = 1

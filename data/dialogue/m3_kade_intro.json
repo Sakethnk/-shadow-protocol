@@ -1,0 +1,12 @@
+{
+	"style": "conversation",
+	"explain_en": "This is Viktor Kade, the enforcer who guards the shipments. He has a powerful robot arm. Boss fight tips: when he glows orange he is about to charge. Roll (Shift) or jump out of the way, and he crashes into the wall and is stunned. Hit him hard then. Jump over the shockwave from his ground slam. A perfect block (L just before a hit) also opens his guard.",
+	"explain_te": "ఇతను Viktor Kade, సరుకులకు కాపలా కాసే బలమైన మనిషి. ఇతనికి శక్తివంతమైన రోబో చేయి ఉంది. బాస్ పోరాట చిట్కాలు: అతను నారింజ రంగులో మెరిస్తే దూసుకురాబోతున్నాడు. Shift తో దొర్లండి లేదా దూకి తప్పించుకోండి, అప్పుడు అతను గోడను ఢీకొట్టి మత్తులో పడతాడు. అప్పుడు గట్టిగా కొట్టండి. అతను నేలను కొట్టినప్పుడు వచ్చే తరంగం మీదుగా దూకండి. దెబ్బ తగిలే ముందు సరిగ్గా L నొక్కి అడ్డుకుంటే కూడా అతని రక్షణ తెరుచుకుంటుంది.",
+	"explain_hi": "यह Viktor Kade है, जो माल की रखवाली करता है। उसके पास ताक़तवर रोबोटिक हाथ है। बॉस लड़ाई के सुझाव: जब वह नारंगी चमके, तो वह धावा बोलने वाला है। Shift से लुढ़किए या कूदकर हट जाइए, तब वह दीवार से टकराकर चकरा जाएगा। उसी समय ज़ोर से वार कीजिए। ज़मीन पर पटकने से जो लहर निकले, उसके ऊपर से कूदिए। वार से ठीक पहले L दबाकर किया गया सही बचाव भी उसकी रक्षा खोल देता है।",
+	"lines": [
+		{ "speaker": "Kade", "text": "Agent Hunt. They said you'd come sniffing after the boxes." },
+		{ "speaker": "Hunt", "text": "Who's buying them, Kade?" },
+		{ "speaker": "Kade", "text": "Someone who pays better than your government. Someone who never sleeps and never misses a payment." },
+		{ "speaker": "Kade", "text": "This arm was a gift from them. Let me show you what it can do." }
+	]
+}

@@ -9,6 +9,21 @@
 			"id": "intel_shipping_manifest",
 			"title": "Intercepted Shipping Manifest",
 			"text": "Cargo: 40 crates, labelled 'agricultural sensors'. Origin: Free Ports League. Destination: an Eastern Compact border station. The crates weigh three times what sensors should. Someone has added a handwritten line at the bottom: 'Rosa knows the dock schedule. Ask her - politely.'"
+		},
+		{
+			"id": "m3_key_sheet",
+			"title": "Key sheet: Kestrel Freight",
+			"text": "A crumpled sheet taped under a desk. \"Manifest key. Don't lose it again. - K.\"\n\nReal:    A B C D E F G H I J K L M N O P Q R S T U V W X Y Z\nSecret:  Q W E R T Y U I O P A S D F G H J K L Z X C V B N M"
+		},
+		{
+			"id": "m3_crane_log",
+			"title": "Crane operator's log",
+			"text": "\"Night 14: container KF-0447 again. No customs seal, no paperwork, and the boss says to load it first. Heavy, warm to the touch and humming like a fridge. Whatever is inside is drawing power. I asked Kade what it was and he told me to forget the number. I wrote it down instead.\""
+		},
+		{
+			"id": "m3_kade_file",
+			"title": "File: Viktor Kade",
+			"text": "Former special forces, dismissed after an accident in a training exercise destroyed his left arm. The cybernetic replacement was paid for by an anonymous donor. Since then he has run security for Kestrel Freight, a company with no customers, no website and three ships. Known to wait for an opponent to over-commit, then strike."
 		}
 	],
 	"codex": [
@@ -46,6 +61,26 @@
 			"quiz": [
 				{ "question": "How long must a one-time pad key be?", "options": ["Exactly three letters", "At least as long as the message", "One word", "It doesn't matter"], "answer": 1 },
 				{ "question": "What mistake let the Venona project read some Soviet messages?", "options": ["Pads were reused", "Pads were too long", "Messages were sent by post", "The pads used Caesar shifts"], "answer": 0 }
+			]
+		},
+		{
+			"id": "substitution_cipher",
+			"title": "The Substitution Cipher",
+			"text": "In a simple substitution cipher every letter of the alphabet is swapped for another, following one key, so A might always become Q and B always W. There are about 400 million billion billion possible keys, far too many to try one by one. But the cipher has a weakness: common letters stay common. In the 9th century the Arab scholar Al-Kindi described frequency analysis: count which secret letters appear most often and match them to the most common letters of the language. In 1586 the code-breaker Thomas Phelippes used this method to read the secret letters of Mary, Queen of Scots, which led to her trial.",
+			"quiz": [
+				{ "question": "How is a simple substitution cipher usually broken?", "options": ["By trying every key", "By frequency analysis", "By guessing the shift", "It cannot be broken"], "answer": 1 },
+				{ "question": "Which scholar first described frequency analysis, in the 9th century?", "options": ["Al-Kindi", "Julius Caesar", "Alan Turing", "Blaise de Vigenere"], "answer": 0 },
+				{ "question": "Whose secret letters were decoded in 1586?", "options": ["Queen Elizabeth I", "Mary, Queen of Scots", "Catherine the Great", "Joan of Arc"], "answer": 1 }
+			]
+		},
+		{
+			"id": "container_shipping",
+			"title": "Shipping Containers",
+			"text": "Before the 1950s, cargo was loaded onto ships box by box and sack by sack, which could take days. In 1956 the American businessman Malcolm McLean sent the Ideal X from Newark to Houston carrying 58 metal boxes that could be lifted straight from a truck onto the ship. Standard containers changed world trade: ships are now measured in TEU, or twenty-foot equivalent units, the size of one standard box. Rotterdam in the Netherlands is the largest port in Europe, and its cranes can unload a giant container ship in a day or two.",
+			"quiz": [
+				{ "question": "What does TEU stand for?", "options": ["Twenty-foot equivalent unit", "Total export unit", "Transport efficiency unit", "Ton equivalent unit"], "answer": 0 },
+				{ "question": "In which year did the Ideal X make the first container voyage?", "options": ["1912", "1956", "1979", "1999"], "answer": 1 },
+				{ "question": "Which is the largest port in Europe?", "options": ["Hamburg", "Antwerp", "Rotterdam", "Marseille"], "answer": 2 }
 			]
 		}
 	]

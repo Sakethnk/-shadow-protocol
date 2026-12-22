@@ -1,8 +1,8 @@
 class_name PuzzleTutorial
 extends CanvasLayer
 ## Step-by-step tutorial from data/tutorials/<id>.json, shown the first time the player meets a puzzle
-## type and replayable from the Codex. Step kinds: "text" (what the puzzle is), "shift" / "fill" /
-## "check" (animated worked example), "practice" (type the answer) and "pick" (select the fake line).
+## type and replayable from the Codex. Step kinds: "text" (what the puzzle is), "shift" / "substitute" /
+## "fill" / "check" (animated worked example), "practice" (type the answer) and "pick" (select the fake line).
 ## Text is written in English and shown in the game language. Pauses the game while open.
 
 signal finished
@@ -76,7 +76,7 @@ func _show_step() -> void:
 	step_label.text = JsonData.ui("tutorial_step") % [_index + 1, _steps.size()]
 	text_label.text = tr(str(step.get("text", "")))
 	feedback_label.text = ""
-	var animated: bool = kind in ["shift", "fill", "check"]
+	var animated: bool = kind in ["shift", "substitute", "fill", "check"]
 	demo.visible = animated or (kind == "practice" and (step.has("secret") or step.has("clues")))
 	if demo.visible:
 		demo.play(step, animated)

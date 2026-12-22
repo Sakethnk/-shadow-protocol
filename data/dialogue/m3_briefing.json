@@ -1,0 +1,13 @@
+{
+	"style": "earpiece",
+	"explain_en": "Patch explains the mission: someone is secretly shipping thousands of computer chips (GPUs) through this port, using a fake company called Kestrel Freight. Your job is to reach their office and read the shipping list to find out who is buying them. Be careful: SOVEREIGN can see through the cameras.",
+	"explain_te": "Patch మిషన్ గురించి చెబుతున్నారు: ఎవరో ఈ ఓడరేవు ద్వారా వేలాది కంప్యూటర్ చిప్‌లను (GPUలను) రహస్యంగా పంపుతున్నారు. దాని కోసం Kestrel Freight అనే నకిలీ కంపెనీని వాడుతున్నారు. మీ పని వాళ్ల ఆఫీసుకు చేరుకుని, సరుకుల జాబితా చదివి, ఎవరు కొంటున్నారో తెలుసుకోవడం. జాగ్రత్త: SOVEREIGN కెమెరాల ద్వారా చూడగలదు.",
+	"explain_hi": "Patch मिशन समझा रहे हैं: कोई इस बंदरगाह से हज़ारों कंप्यूटर चिप (GPU) चुपके से भेज रहा है, Kestrel Freight नाम की एक नकली कंपनी के ज़रिए। आपका काम उनके दफ़्तर तक पहुँचकर माल की सूची पढ़ना और पता लगाना है कि इन्हें कौन खरीद रहा है। सावधान: SOVEREIGN कैमरों से देख सकता है।",
+	"lines": [
+		{ "speaker": "Patch", "text": "Rotterdam, Hunt. Iron Harbor, the busiest port in Europe." },
+		{ "speaker": "Patch", "text": "Someone is moving GPUs through these docks. Thousands of them. The kind of chips you need to build a mind." },
+		{ "speaker": "Patch", "text": "The paperwork says Kestrel Freight. Kestrel Freight has no customers, no website and three ships." },
+		{ "speaker": "Patch", "text": "Find their office and their shipping manifest. I want to know who's buying." },
+		{ "speaker": "Patch", "text": "One more thing: the cameras here are networked. If SOVEREIGN is watching, it sees what they see." }
+	]
+}

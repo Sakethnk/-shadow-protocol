@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/boss/shockwave.gd" id="1_wave"]
+[ext_resource type="Script" path="res://scripts/combat/hitbox.gd" id="2_hitbox"]
+
+[sub_resource type="RectangleShape2D" id="Shape_wave"]
+size = Vector2(34, 22)
+
+[node name="Shockwave" type="Node2D" node_paths=PackedStringArray("hitbox", "visual")]
+z_index = 2
+script = ExtResource("1_wave")
+hitbox = NodePath("Hitbox")
+visual = NodePath("Visual")
+
+[node name="Hitbox" type="Area2D" parent="."]
+position = Vector2(0, -11)
+collision_layer = 16
+collision_mask = 2
+script = ExtResource("2_hitbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+shape = SubResource("Shape_wave")
+
+[node name="Visual" type="Polygon2D" parent="."]
+color = Color(1, 0.75, 0.3, 0.85)
+polygon = PackedVector2Array(-18, 0, -8, -22, 8, -22, 18, 0)

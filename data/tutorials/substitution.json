@@ -1,0 +1,24 @@
+{
+	"order": 5,
+	"title": "Tutorial: the substitution cipher",
+	"steps": [
+		{
+			"kind": "text",
+			"text": "A substitution cipher swaps every letter for a different letter. A key sheet lists the swaps, and the same letter is always swapped the same way."
+		},
+		{
+			"kind": "substitute",
+			"text": "Worked example: the secret word EQZ. Find each secret letter on the key sheet and read the real letter under it.",
+			"secret": "EQZ",
+			"alphabet": "QWERTYUIOPASDFGHJKLZXCVBNM"
+		},
+		{
+			"kind": "practice",
+			"text": "Practice: the secret word is RGU. Use the key sheet and type the real word.",
+			"secret": "RGU",
+			"alphabet": "QWERTYUIOPASDFGHJKLZXCVBNM",
+			"answer": "DOG",
+			"hint": "Find R in the Secret row: the letter under it is D."
+		}
+	]
+}

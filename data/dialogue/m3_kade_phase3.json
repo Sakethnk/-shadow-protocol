@@ -1,0 +1,10 @@
+{
+	"style": "conversation",
+	"explain_en": "SOVEREIGN sends two guards onto the container to help Kade, and Kade is in a rage: his charges are faster. Deal with the guards when you can, and keep making Kade crash into the walls.",
+	"explain_te": "Kade కి సహాయం చేయడానికి SOVEREIGN ఇద్దరు కాపలాదారులను కంటైనర్ మీదికి పంపుతుంది. Kade కోపంతో ఊగిపోతున్నాడు: అతని దూకుడు ఇంకా వేగంగా ఉంటుంది. వీలైనప్పుడు కాపలాదారుల సంగతి చూడండి, Kade గోడలను ఢీకొట్టేలా చేస్తూ ఉండండి.",
+	"explain_hi": "Kade की मदद के लिए SOVEREIGN दो पहरेदार कंटेनर पर भेजता है, और Kade गुस्से से पागल है: उसके धावे अब और तेज़ हैं। मौका मिले तो पहरेदारों से निपटिए, और Kade को दीवारों से टकराते रहने दीजिए।",
+	"lines": [
+		{ "speaker": "SOVEREIGN", "text": "Mr Kade. You are losing. I am sending assistance." },
+		{ "speaker": "Kade", "text": "I don't need help! ...Fine. You two, get up here!" }
+	]
+}

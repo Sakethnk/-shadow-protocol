@@ -38,7 +38,11 @@ func ground_action() -> StringName:
 		return &"Attack"
 	if player.consume_action(&"heavy_attack"):
 		return &"HeavyAttack"
+	if player.consume_action(&"gadget"):
+		player.gadgets.try_throw()
 	if player.consume_action(&"interact"):
+		if player.interactor.interactable is GrapplePoint:
+			return &"Grapple"
 		if player.interactor.takedown_target != null:
 			return &"Takedown"
 		if player.interactor.locker != null:
@@ -53,6 +57,14 @@ func ground_action() -> StringName:
 	if Input.is_action_pressed("block"):
 		return &"Block"
 	return &""
+
+
+## In the air: interact next to a grapple point grapples to it. Returns true if it did.
+func try_air_grapple() -> bool:
+	if player.interactor.interactable is GrapplePoint and player.consume_action(&"interact"):
+		transition_requested.emit(&"Grapple")
+		return true
+	return false
 
 
 ## Go back to Fall, Run or Idle, whichever fits right now.

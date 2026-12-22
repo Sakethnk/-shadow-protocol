@@ -1,0 +1,206 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/main_menu.gd" id="1_menu"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_panel"]
+bg_color = Color(0.05, 0.07, 0.1, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.35, 0.75, 0.55, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="MainMenu" type="Control" node_paths=PackedStringArray("main_panel", "missions_panel", "missions_button", "quit_button", "language_option", "help_language_option", "mission_list", "detail_title", "detail_place", "detail_summary", "start_button", "continue_button", "back_button")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu")
+main_panel = NodePath("Main")
+missions_panel = NodePath("Missions")
+missions_button = NodePath("Main/VBox/MissionsButton")
+quit_button = NodePath("Main/VBox/QuitButton")
+language_option = NodePath("Main/VBox/LanguageRow/LanguageOption")
+help_language_option = NodePath("Main/VBox/HelpRow/HelpOption")
+mission_list = NodePath("Missions/HBox/List")
+detail_title = NodePath("Missions/HBox/Detail/Title")
+detail_place = NodePath("Missions/HBox/Detail/Place")
+detail_summary = NodePath("Missions/HBox/Detail/Summary")
+start_button = NodePath("Missions/HBox/Detail/StartButton")
+continue_button = NodePath("Missions/HBox/Detail/ContinueButton")
+back_button = NodePath("Missions/HBox/List/BackButton")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.03, 0.04, 0.08, 1)
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 60.0
+offset_bottom = 130.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.45, 1, 0.65, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 56
+text = "SHADOW PROTOCOL"
+horizontal_alignment = 1
+
+[node name="Main" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -230.0
+offset_top = -120.0
+offset_right = 230.0
+offset_bottom = 170.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBox_panel")
+
+[node name="VBox" type="VBoxContainer" parent="Main"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = 20.0
+offset_right = -24.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 14
+
+[node name="MissionsButton" type="Button" parent="Main/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Missions"
+
+[node name="LanguageRow" type="HBoxContainer" parent="Main/VBox"]
+layout_mode = 2
+
+[node name="LanguageLabel" type="Label" parent="Main/VBox/LanguageRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Language"
+
+[node name="LanguageOption" type="OptionButton" parent="Main/VBox/LanguageRow"]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+
+[node name="HelpRow" type="HBoxContainer" parent="Main/VBox"]
+layout_mode = 2
+
+[node name="HelpLabel" type="Label" parent="Main/VBox/HelpRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Help language"
+
+[node name="HelpOption" type="OptionButton" parent="Main/VBox/HelpRow"]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+
+[node name="Hint" type="Label" parent="Main/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.62, 0.72, 1)
+theme_override_font_sizes/font_size = 13
+text = "More settings are in the pause menu (Esc) during a mission."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="QuitButton" type="Button" parent="Main/VBox"]
+layout_mode = 2
+text = "Quit to desktop"
+
+[node name="Missions" type="Panel" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -460.0
+offset_top = -170.0
+offset_right = 460.0
+offset_bottom = 250.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBox_panel")
+
+[node name="HBox" type="HBoxContainer" parent="Missions"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 24
+
+[node name="List" type="VBoxContainer" parent="Missions/HBox"]
+custom_minimum_size = Vector2(340, 0)
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Heading" type="Label" parent="Missions/HBox/List"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.4, 1)
+theme_override_font_sizes/font_size = 22
+text = "MISSIONS"
+
+[node name="BackButton" type="Button" parent="Missions/HBox/List"]
+layout_mode = 2
+size_flags_vertical = 10
+text = "Back (Esc)"
+
+[node name="Detail" type="VBoxContainer" parent="Missions/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Missions/HBox/Detail"]
+layout_mode = 2
+auto_translate_mode = 2
+theme_override_colors/font_color = Color(1, 0.75, 0.35, 1)
+theme_override_font_sizes/font_size = 26
+autowrap_mode = 3
+
+[node name="Place" type="Label" parent="Missions/HBox/Detail"]
+layout_mode = 2
+auto_translate_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.7, 0.8, 1)
+
+[node name="Summary" type="Label" parent="Missions/HBox/Detail"]
+layout_mode = 2
+size_flags_vertical = 3
+auto_translate_mode = 2
+autowrap_mode = 3
+
+[node name="ContinueButton" type="Button" parent="Missions/HBox/Detail"]
+layout_mode = 2
+text = "Continue from checkpoint"
+
+[node name="StartButton" type="Button" parent="Missions/HBox/Detail"]
+layout_mode = 2
+text = "Start mission"

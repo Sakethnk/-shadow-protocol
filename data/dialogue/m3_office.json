@@ -1,0 +1,9 @@
+{
+	"style": "earpiece",
+	"explain_en": "This is the Kestrel Freight office. The computer with the shipping manifest is at the back. Get to it and decode the manifest with the key sheet.",
+	"explain_te": "ఇది Kestrel Freight ఆఫీసు. సరుకుల జాబితా ఉన్న కంప్యూటర్ వెనుక భాగంలో ఉంది. అక్కడికి వెళ్లి కీ షీట్‌తో జాబితాను చదవండి.",
+	"explain_hi": "यह Kestrel Freight का दफ़्तर है। माल-सूची वाला कंप्यूटर पीछे की तरफ़ है। वहाँ पहुँचिए और की शीट से सूची पढ़िए।",
+	"lines": [
+		{ "speaker": "Patch", "text": "This is it, the Kestrel Freight office. The manifest should be on the computer at the back." }
+	]
+}

@@ -38,7 +38,7 @@ Gameplay: close combat, stealth, gadgets, code puzzles and diplomacy choices.
 | weapon_prev / weapon_next | — | D-pad left / D-pad right |
 
 ## Systems (all text lives in data/, edit JSON — no code needed)
-Autoloads: GameFeel, NoiseBus, SovereignAI, MissionStats, GameState (flags, trust, intel, codex, skill points), Localization (languages, fonts), DialogueManager, SaveSystem (user://save.json, also settings: language, help_language, difficulty). UI strings: data/ui_text.json.
+Autoloads: GameFeel, NoiseBus, SovereignAI, MissionStats (time, detections, takedowns), GameState (flags, trust, intel, codex, skill points, gadget charges), Localization (languages, fonts), DialogueManager, SaveSystem (user://save.json, also settings: language, help_language, difficulty), MissionFlow (current mission, objectives). The game starts at the main menu (scenes/ui/main_menu.tscn). UI strings: data/ui_text.json.
 Write all text in English in JSON/scenes; translations live in data/translations/*.csv (see "Adding a language").
 
 **New dialogue** — add `data/dialogue/<name>.json`:
@@ -49,14 +49,27 @@ Write all text in English in JSON/scenes; translations live in data/translations
 
 **New puzzle** — add `data/puzzles/<name>.json`, place scenes/props/puzzle_station.tscn and set `puzzle_file`; connect its `solved` signal to a door's `unlock()`.
 - Common: `"type"` (`cipher` | `keypad` | `forgery`), `"title"`, `"prompt"`, `"hints"` (3 strings Patch reads, each more helpful than the last), optional `"unlocks_codex"` (codex id), `"explain_<code>"` (help text with an example), `"tutorial"` (tutorial id; default: the cipher kind or the type).
-- cipher: `"cipher": "caesar"` + `"shift"` + `"show_wheel"`, or `"vigenere"` + `"key"`; `"answer"` is the plain text (the encrypted text is generated).
+- cipher: `"cipher": "caesar"` + `"shift"` + `"show_wheel"`, or `"vigenere"` + `"key"`, or `"substitution"` + `"key"` (26 letters: the secret letter for A, B, C...) + optional `"requires_intel"` (intel id of the key sheet; letters show "?" until it is picked up); `"answer"` is the plain text (the encrypted text is generated).
 - keypad: `"code"` (e.g. `"2719"`). forgery: `"document"`, `"fields"`: list of `{ "label", "value", "wrong", "reason" }` with exactly 2 `"wrong": true`.
 
 **New codex or intel entry** — add to data/codex.json:
 - `"codex"` list: `{ "id", "title", "text", "quiz": [ { "question", "options": [4 strings], "answer": <index 0-3> } ] }`. Unlock it from a puzzle (`"unlocks_codex"`) or an IntelPickup (`codex_id`).
 - `"intel"` list: `{ "id", "title", "text" }`. Place scenes/props/intel_pickup.tscn and set `intel_id`.
 
-**New tutorial** — add `data/tutorials/<id>.json` (`<id>` = `caesar`, `vigenere`, `keypad`, `forgery` or a puzzle's `"tutorial"`): `"order"`, `"title"`, `"steps"`. Step `"kind"`: `text`; `shift` (`"secret"` + `"shift"` or `"key"`, animated); `fill` (`"clues"` + `"code"`); `check` (`"fields"` as in forgery); `practice` (`"answer"`, `"hint"`, optional `"secret"`/`"clues"` to show); `pick` (`"fields"`, `"hint"`). Shown the first time a puzzle type is met; replay from Codex > Tutorials.
+**New tutorial** — add `data/tutorials/<id>.json` (`<id>` = `caesar`, `vigenere`, `keypad`, `forgery` or a puzzle's `"tutorial"`): `"order"`, `"title"`, `"steps"`. Step `"kind"`: `text`; `shift` (`"secret"` + `"shift"` or `"key"`, animated); `fill` (`"clues"` + `"code"`); `substitute` (`"secret"` + `"alphabet"`, animated key sheet); `check` (`"fields"` as in forgery); `practice` (`"answer"`, `"hint"`, optional `"secret"`/`"clues"` to show); `pick` (`"fields"`, `"hint"`). Shown the first time a puzzle type is met; replay from Codex > Tutorials.
+
+**New mission** — add `data/missions/<id>.json`: `"id"`, `"order"` (menu position), `"number"`, `"name"`, `"city"`, `"time"`, `"summary"`, `"goal"`, `"scene"`, `"flag_prefix"` (flags cleared on a fresh start), `"par_time"` (seconds, for the rating), `"unlocked_by_default"`, `"start_gadgets"` `{ "noise_coin": 5 }`, `"intel"` (ids counted on the rating screen), `"objectives"`: list of `{ "id", "text" }` in order. It appears in the main menu automatically.
+- In the level: the level script calls `MissionFlow.start(id, fresh)` and `MissionFlow.advance_to("<objective id>")`; or place scenes/props/objective_trigger.tscn (set `objective_id`, `size`). The HUD arrow points at a Marker2D with scripts/components/objective_target.gd (`objective_id`).
+- End: scenes/props/mission_exit.tscn (`mission_id`, `rating_scene` = scenes/ui/mission_rating.tscn, `return_scene`, `complete_on_touch`; or call `complete()` from code) shows the rating (S/A/B/C), then the debrief quiz.
+- Start screen: scenes/ui/mission_start.tscn. Pause menu has "Main menu".
+
+**Level pieces** (scenes/props/ unless noted):
+- grapple_point.tscn: put the hook at the ledge's top corner; `anchor_offset` = where Hunt lands (negative x if the ledge is to the left). Hunt grapples with E (interact) on the ground or in the air.
+- ghost_room.tscn: `room_id`, `size`, `exit_side`, `skill_points`; cross it unseen to earn the points.
+- dock_light.tscn: flickering lamp; `get_tree().call_group("dock_lights", "set_alarm", true)` turns them red.
+- scripts/components/generated_sound.gd on an AudioStreamPlayer: `kind` WAVES/RAIN/SIREN placeholder sound, or plays `sound_file` once that file exists.
+- Noise coin gadget: Q throws it (charges in GameState.gadget_charges); guards and cameras with `hearing_radius` > 0 turn toward the noise.
+- Enemies: scenes/enemies/brute.tscn (100 HP, no takedown, ignores light stagger via `stagger_threshold`, `back_damage_multiplier` 2). Boss: scenes/levels/parts/crane_arena.tscn holds Viktor Kade (scenes/enemies/boss_kade.tscn, states in scripts/enemies/boss_states/) and his boss bar; phase thresholds, damage multipliers and attack timings are @export values.
 
 ## Adding a language (no code changes)
 1. Add a column to every CSV in data/translations/: the header is the language code (`ar`, `ta`, `bn`...); fill each row with the translation of column A (the English text, which is also the key). Fill the `_language_name` row with the language's own name. Empty cells fall back to English.

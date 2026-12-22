@@ -52,5 +52,18 @@
 	"cipher_shift_info": "Shift: %d. Move each letter this many places back.",
 	"cipher_key_info": "Keyword: %s",
 	"cipher_grid_caption_wheel": "Each column: secret letter, what the wheel says, your letter.",
-	"cipher_grid_caption": "Each column: secret letter, your letter."
+	"cipher_grid_caption": "Each column: secret letter, your letter.",
+	"hud_coins": "NOISE COINS: %d  [Q]",
+	"hud_no_coins": "NO COINS LEFT",
+	"cipher_sheet_info": "Key sheet: find each secret letter in the top row. The real letter is right under it.",
+	"cipher_sheet_missing": "You need the key sheet to read this. It is somewhere in the warehouse.",
+	"cipher_grid_caption_sheet": "Each column: secret letter, what the key sheet says, your letter.",
+	"ghost_cleared": "GHOST ROOM CLEARED UNSEEN: +%d SKILL POINT",
+	"ghost_failed": "GHOST ROOM FAILED: YOU WERE SEEN",
+	"rating_takedowns": "%d non-lethal / %d lethal",
+	"rating_score": "Score: %d",
+	"menu_locked": "locked",
+	"menu_start": "Start mission",
+	"menu_start_over": "Start over",
+	"pause_restart_mission_confirm": "Press again: lose progress and restart?"
 }

@@ -1,0 +1,10 @@
+{
+	"style": "earpiece",
+	"explain_en": "You found the key sheet. It shows which letter stands for which, so it can decode the encrypted shipping manifest in the office. Keep going right toward the office.",
+	"explain_te": "మీకు కీ షీట్ దొరికింది. ఏ అక్షరం దేనికి బదులుగా ఉందో అది చూపిస్తుంది, కాబట్టి ఆఫీసులో ఉన్న రహస్య సరుకుల జాబితాను దానితో చదవచ్చు. ఆఫీసు వైపు కుడికి వెళ్తూ ఉండండి.",
+	"explain_hi": "आपको की शीट मिल गई। यह बताती है कि कौन-सा अक्षर किसकी जगह है, इसलिए इससे दफ़्तर में रखी गुप्त माल-सूची पढ़ी जा सकती है। दफ़्तर की ओर दाईं तरफ़ बढ़ते रहिए।",
+	"lines": [
+		{ "speaker": "Patch", "text": "That's a cipher key. Every letter and its swap. If their manifest is encrypted, this is how we read it." },
+		{ "speaker": "Patch", "text": "The office is on the far side of the yard. Keep moving." }
+	]
+}

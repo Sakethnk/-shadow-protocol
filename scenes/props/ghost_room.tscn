@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/props/ghost_room.gd" id="1_ghost"]
+
+[node name="GhostRoom" type="Area2D" node_paths=PackedStringArray("sign_label")]
+script = ExtResource("1_ghost")
+sign_label = NodePath("Sign")
+
+[node name="Sign" type="Label" parent="."]
+offset_left = -100.0
+offset_top = -230.0
+offset_right = 100.0
+offset_bottom = -206.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 14
+text = "GHOST ROOM: stay unseen"
+horizontal_alignment = 1

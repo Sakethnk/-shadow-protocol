@@ -19,6 +19,13 @@ const HIDING_SPOT_GROUP: StringName = &"hiding_spots"
 @export var knockback_friction: float = 1200.0
 @export var gravity: float = 1600.0
 
+## Hits that deal less than this don't stagger or push the enemy back (0 = every hit staggers).
+@export var stagger_threshold: float = 0.0
+## Damage multiplier for hits that land on the enemy's back (2 = double damage from behind).
+@export var back_damage_multiplier: float = 1.0
+## Tranquilizer darts do nothing (bosses).
+@export var tranquilizer_immune: bool = false
+
 @export_group("Awareness")
 ## Seconds of seeing Hunt before becoming Suspicious.
 @export var suspicious_time: float = 0.5
@@ -34,6 +41,8 @@ const HIDING_SPOT_GROUP: StringName = &"hiding_spots"
 @export var wary_shadow_sight_range: float = 120.0
 
 @export_group("Takedown")
+## False for enemies too big to grab from behind.
+@export var can_be_taken_down: bool = true
 ## How close behind the enemy Hunt must be for a silent takedown.
 @export var takedown_range: float = 50.0
 @export var takedown_height_tolerance: float = 24.0
@@ -185,7 +194,7 @@ func is_target_close() -> bool:
 
 ## True if Hunt is close behind this enemy (or right next to it, from a locker) and it isn't alert.
 func can_be_taken_down_by(player: Player) -> bool:
-	if is_dead or not state_machine.current_state.is_unaware():
+	if is_dead or not can_be_taken_down or not state_machine.current_state.is_unaware():
 		return false
 	var dx: float = player.global_position.x - global_position.x
 	var dy: float = player.global_position.y - global_position.y
@@ -298,16 +307,28 @@ func _on_hurtbox_hit_received(hit: Hitbox) -> void:
 	last_hit_method = hit.method
 	MissionStats.record_hit(hit.method)
 	if hit.tranquilize_time > 0.0:
+		if tranquilizer_immune:
+			_flash_timer = flash_time
+			return
 		# Silent: no damage, no alarm. Knocked out when the timer runs out.
 		if _tranq_timer < 0.0:
 			_tranq_timer = hit.tranquilize_time
 		_flash_timer = flash_time
 		return
-	health = maxf(health - hit.damage, 0.0)
+	var damage: float = _damage_for(hit)
+	health = maxf(health - damage, 0.0)
 	_flash_timer = flash_time
-	_stagger_timer = stagger_time
-	velocity.x = hit.knockback * hit.direction
+	if damage >= stagger_threshold:
+		_stagger_timer = stagger_time
+		velocity.x = hit.knockback * hit.direction
 	if health <= 0.0:
 		state_machine.change_state(&"Dead")
 	else:
 		state_machine.current_state.on_hurt()
+
+
+## How much a hit hurts. Hits pushing the same way the enemy faces came from behind.
+## Subclasses (the boss) can change this.
+func _damage_for(hit: Hitbox) -> float:
+	var from_behind: bool = hit.direction == facing
+	return hit.damage * (back_damage_multiplier if from_behind else 1.0)

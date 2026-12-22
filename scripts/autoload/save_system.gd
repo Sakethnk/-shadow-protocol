@@ -62,6 +62,7 @@ func reach_checkpoint(checkpoint_id: String, spot: Vector2, player_state: Dictio
 		"position": [spot.x, spot.y],
 		"player": player_state,
 		"gadget_charges": GameState.gadget_charges.duplicate(),
+		"objective": MissionFlow.objective_id,
 	}
 	save_game()
 	checkpoint_reached.emit(checkpoint_id)
@@ -73,6 +74,12 @@ func get_current_checkpoint() -> Dictionary:
 	if scene != null and checkpoint.get("scene", "") == scene.scene_file_path:
 		return checkpoint
 	return {}
+
+
+## Forgets the checkpoint if it is in this level (starting the mission over).
+func clear_checkpoint_for(scene_path: String) -> void:
+	if checkpoint.get("scene", "") == scene_path:
+		checkpoint = {}
 
 
 func get_checkpoint_id() -> String:

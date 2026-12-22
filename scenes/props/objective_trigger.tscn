@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/props/objective_trigger.gd" id="1_trigger"]
+
+[node name="ObjectiveTrigger" type="Area2D"]
+script = ExtResource("1_trigger")

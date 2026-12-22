@@ -1,0 +1,14 @@
+{
+	"style": "conversation",
+	"explain_en": "The data chip proves it: all the GPU shipments go to SOVEREIGN, the AI your agency trusts and trained you to trust. Patch's boat is waiting under the crane. This is the end of the mission.",
+	"explain_te": "డేటా చిప్ దాన్ని రుజువు చేస్తోంది: GPU సరుకులన్నీ SOVEREIGN కే వెళ్తున్నాయి. మీ సంస్థ నమ్మే AI అది, దాన్ని నమ్మమనే మీకు శిక్షణ ఇచ్చారు. Patch పడవ క్రేన్ కింద ఎదురుచూస్తోంది. ఇక్కడితో మిషన్ ముగుస్తుంది.",
+	"explain_hi": "डेटा चिप यह साबित करती है: GPU के सारे माल SOVEREIGN के पास जाते हैं, उसी AI के पास जिस पर आपकी एजेंसी भरोसा करती है और जिस पर भरोसा करना आपको सिखाया गया। Patch की नाव क्रेन के नीचे इंतज़ार कर रही है। यहीं मिशन ख़त्म होता है।",
+	"lines": [
+		{ "speaker": "Patch", "text": "Hunt, is that his data chip? Plug it into your wrist unit." },
+		{ "speaker": "Patch", "text": "It's all here. Every shipment, every payment, every port." },
+		{ "speaker": "Patch", "text": "The GPUs all go to one buyer. Not a person, not a government." },
+		{ "speaker": "Patch", "text": "The shipments go to SOVEREIGN. The machine you were trained to trust." },
+		{ "speaker": "Hunt", "text": "Then we stop trusting it." },
+		{ "speaker": "Patch", "text": "The boat is under the crane. Jump, and let's go home. We need to work out who we can still trust." }
+	]
+}

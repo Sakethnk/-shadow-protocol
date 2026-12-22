@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/boss/falling_crate.gd" id="1_crate"]
+[ext_resource type="Script" path="res://scripts/combat/hitbox.gd" id="2_hitbox"]
+
+[sub_resource type="RectangleShape2D" id="Shape_crate"]
+size = Vector2(56, 52)
+
+[node name="FallingCrate" type="Node2D" node_paths=PackedStringArray("hitbox", "shadow", "crate")]
+z_index = 2
+script = ExtResource("1_crate")
+hitbox = NodePath("Hitbox")
+shadow = NodePath("Shadow")
+crate = NodePath("Crate")
+
+[node name="Shadow" type="Polygon2D" parent="."]
+color = Color(0, 0, 0, 0.55)
+polygon = PackedVector2Array(-32, -2, 32, -2, 28, 4, -28, 4)
+
+[node name="Crate" type="Node2D" parent="."]
+
+[node name="Box" type="ColorRect" parent="Crate"]
+offset_left = -26.0
+offset_top = -50.0
+offset_right = 26.0
+mouse_filter = 2
+color = Color(0.55, 0.38, 0.2, 1)
+
+[node name="Band" type="ColorRect" parent="Crate"]
+offset_left = -26.0
+offset_top = -30.0
+offset_right = 26.0
+offset_bottom = -24.0
+mouse_filter = 2
+color = Color(0.35, 0.24, 0.12, 1)
+
+[node name="Hitbox" type="Area2D" parent="."]
+position = Vector2(0, -26)
+collision_layer = 16
+collision_mask = 2
+script = ExtResource("2_hitbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+shape = SubResource("Shape_crate")

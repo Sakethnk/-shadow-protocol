@@ -1,0 +1,18 @@
+{
+	"type": "cipher",
+	"title": "OFFICE COMPUTER - SHIPPING MANIFEST",
+	"prompt": "Kestrel Freight's shipping manifest is encrypted. Decode it with the key sheet from the warehouse to find out who is buying the cargo.",
+	"cipher": "substitution",
+	"key": "QWERTYUIOPASDFGHJKLZXCVBNM",
+	"requires_intel": "m3_key_sheet",
+	"answer": "GPU CARGO BUYER SOVEREIGN",
+	"unlocks_codex": "substitution_cipher",
+	"explain_en": "What to do: every letter of the manifest was swapped for a different letter, always the same way. The key sheet (an intel file in the warehouse) shows all the swaps. Find each secret letter in the 'Secret' row; the letter under it is the real one. Type the real message.\n\nExample: on this sheet the secret letter Q stands for A, and W stands for B. So the secret word EQZ is really CAT (E = C, Q = A, Z = T).\n\nTip: on Hard the sheet shows the real letters on top, so look for each secret letter in the bottom row.",
+	"explain_te": "ఏం చేయాలి: ఈ మానిఫెస్ట్‌లో ప్రతి అక్షరాన్ని వేరే అక్షరంతో మార్చారు, ప్రతిసారీ ఒకే విధంగా. ఏ అక్షరం దేనితో మారిందో కీ షీట్ చూపిస్తుంది (అది గిడ్డంగిలో దొరికే ఒక సమాచార ఫైల్). ప్రతి రహస్య అక్షరాన్ని 'రహస్య' వరుసలో వెతకండి; దాని కింద ఉన్నదే అసలు అక్షరం. అసలు సందేశాన్ని టైప్ చేయండి.\n\nఉదాహరణ: ఈ షీట్‌లో రహస్య అక్షరం Q అంటే A, W అంటే B. కాబట్టి రహస్య పదం EQZ అసలు పదం CAT (E = C, Q = A, Z = T).\n\nచిట్కా: కష్టం స్థాయిలో షీట్ పై వరుసలో అసలు అక్షరాలు ఉంటాయి, కాబట్టి ప్రతి రహస్య అక్షరాన్ని కింది వరుసలో వెతకండి.",
+	"explain_hi": "क्या करना है: इस मैनिफ़ेस्ट के हर अक्षर को किसी दूसरे अक्षर से बदला गया है, हर बार एक ही तरह से। कौन-सा अक्षर किससे बदला गया, यह की शीट बताती है (गोदाम में मिलने वाली एक खुफ़िया फ़ाइल)। हर गुप्त अक्षर को 'गुप्त' वाली पंक्ति में ढूँढिए; उसके ठीक नीचे वाला अक्षर असली है। असली संदेश टाइप कीजिए।\n\nउदाहरण: इस शीट पर गुप्त अक्षर Q का मतलब A है, और W का मतलब B। तो गुप्त शब्द EQZ असल में CAT है (E = C, Q = A, Z = T)।\n\nसुझाव: कठिन स्तर पर शीट की ऊपर वाली पंक्ति में असली अक्षर होते हैं, इसलिए हर गुप्त अक्षर को नीचे वाली पंक्ति में ढूँढिए।",
+	"hints": [
+		"Every letter was swapped for one other letter. The key sheet from the warehouse shows all the swaps.",
+		"Find each secret letter in the Secret row of the key sheet. The real letter is right under it: U is G, H is P.",
+		"The first word is GPU. The last word is the buyer's name, and you know it very well."
+	]
+}

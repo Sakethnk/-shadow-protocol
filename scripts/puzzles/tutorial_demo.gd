@@ -3,6 +3,8 @@ extends RichTextLabel
 ## Animated worked example for puzzle tutorials. Builds a list of frames from a tutorial step and
 ## shows them one after another:
 ## - "secret" (+ "shift" or "key"): each secret letter steps back through the alphabet to its real letter.
+## - "secret" + "alphabet" (the 26 secret letters for A..Z): each secret letter is found on the key sheet
+##   and the real letter under it is written down.
 ## - "clues" + "code": the code slots fill in digit by digit, from each clue in turn.
 ## - "fields": each document line gets a tick or a cross, with the reason for the fake ones.
 
@@ -14,6 +16,8 @@ extends RichTextLabel
 @export var ok_mark: String = "✓"
 @export var wrong_mark: String = "✗"
 @export var empty_slot: String = "_"
+## Font size of the key sheet in substitution examples (26 columns must fit).
+@export var sheet_font_size: int = 15
 
 var _frames: PackedStringArray = []
 var _frame: int = 0
@@ -41,6 +45,8 @@ func _process(delta: float) -> void:
 
 
 func _build(step: Dictionary) -> PackedStringArray:
+	if step.has("secret") and step.has("alphabet"):
+		return _sheet_frames(step)
 	if step.has("secret"):
 		return _shift_frames(step)
 	if step.has("clues"):
@@ -90,6 +96,45 @@ func _shift_view(secret: String, key: String, shifts: Array[int], real: PackedSt
 	if trail != "":
 		view += "\n[center]%s[/center]" % _color(trail, highlight_color)
 	return view
+
+
+# --- Substitution: looking letters up on the key sheet ---
+
+func _sheet_frames(step: Dictionary) -> PackedStringArray:
+	var secret: String = str(step["secret"]).to_upper()
+	var alphabet: String = str(step["alphabet"]).to_upper()
+	var real: PackedStringArray = []
+	for i: int in secret.length():
+		real.append(empty_slot)
+	var frames: PackedStringArray = [_sheet_view(secret, alphabet, real, -1, false)]
+	for i: int in secret.length():
+		frames.append(_sheet_view(secret, alphabet, real, i, false))
+		real[i] = char(65 + maxi(alphabet.find(secret[i]), 0))
+		frames.append(_sheet_view(secret, alphabet, real, i, true))
+	return frames
+
+
+## The key sheet sorted by secret letter, with the current letter's column lit, then the word.
+func _sheet_view(secret: String, alphabet: String, real: PackedStringArray, current: int, found: bool) -> String:
+	var lit: String = secret[current] if current >= 0 else ""
+	var view: String = "[center][font_size=%d][table=27]" % sheet_font_size
+	var top: String = _label_cell("tutorial_row_secret")
+	var bottom: String = _label_cell("tutorial_row_real")
+	for code: int in range(65, 91):
+		var secret_letter: String = char(code)
+		var real_letter: String = char(65 + maxi(alphabet.find(secret_letter), 0))
+		var on: bool = secret_letter == lit
+		top += "[cell] %s [/cell]" % (_color(secret_letter, highlight_color) if on else secret_letter)
+		bottom += "[cell] %s [/cell]" % (_color(real_letter, highlight_color) if on and found else real_letter)
+	view += top + bottom + "[/table][/font_size][/center]\n\n"
+	view += "[center][table=%d]" % (secret.length() + 1)
+	view += _label_cell("tutorial_row_secret")
+	for i: int in secret.length():
+		view += "[cell]  %s  [/cell]" % (_color(secret[i], highlight_color) if i == current else secret[i])
+	view += _label_cell("tutorial_row_real")
+	for i: int in secret.length():
+		view += "[cell]  %s  [/cell]" % (_color(real[i], highlight_color) if i == current and found else real[i])
+	return view + "[/table][/center]"
 
 
 # --- Keypad: code slots filling from clues ---

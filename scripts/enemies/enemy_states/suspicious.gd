@@ -9,6 +9,8 @@ extends EnemyState
 @export var search_time: float = 3.0
 ## Seconds between turning around while searching the spot.
 @export var look_interval: float = 0.8
+## On reaching the spot, seconds spent staring the way he walked before looking around.
+@export var stare_time: float = 1.5
 @export var arrive_distance: float = 6.0
 @export var icon_color: Color = Color(1.0, 0.9, 0.2)
 
@@ -18,7 +20,7 @@ var _look_timer: float = 0.0
 
 func enter() -> void:
 	_search_timer = search_time
-	_look_timer = look_interval
+	_look_timer = stare_time
 	enemy.set_alert_icon("?", icon_color)
 
 
@@ -61,4 +63,4 @@ func on_hurt() -> void:
 func on_noise(origin: Vector2) -> void:
 	enemy.last_seen_position = origin
 	_search_timer = search_time
-	_look_timer = look_interval
+	_look_timer = stare_time

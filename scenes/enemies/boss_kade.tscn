@@ -1,0 +1,195 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/boss/boss_kade.gd" id="1_boss"]
+[ext_resource type="Script" path="res://scripts/components/vision_cone.gd" id="2_vision"]
+[ext_resource type="Script" path="res://scripts/combat/hurtbox.gd" id="3_hurtbox"]
+[ext_resource type="Script" path="res://scripts/combat/hitbox.gd" id="4_hitbox"]
+[ext_resource type="Script" path="res://scripts/enemies/enemy_state_machine.gd" id="5_state_machine"]
+[ext_resource type="Script" path="res://scripts/enemies/boss_states/kade_wait.gd" id="6_wait"]
+[ext_resource type="Script" path="res://scripts/enemies/boss_states/kade_approach.gd" id="7_approach"]
+[ext_resource type="Script" path="res://scripts/enemies/boss_states/kade_charge.gd" id="8_charge"]
+[ext_resource type="Script" path="res://scripts/enemies/boss_states/kade_punch.gd" id="9_punch"]
+[ext_resource type="Script" path="res://scripts/enemies/boss_states/kade_slam.gd" id="10_slam"]
+[ext_resource type="Script" path="res://scripts/enemies/boss_states/kade_throw.gd" id="11_throw"]
+[ext_resource type="Script" path="res://scripts/enemies/boss_states/kade_stunned.gd" id="12_stunned"]
+[ext_resource type="Script" path="res://scripts/enemies/boss_states/kade_phase_shift.gd" id="13_phase"]
+[ext_resource type="Script" path="res://scripts/enemies/boss_states/kade_defeated.gd" id="14_defeated"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/shockwave.tscn" id="15_wave"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/falling_crate.tscn" id="16_crate"]
+
+[sub_resource type="RectangleShape2D" id="Shape_body"]
+size = Vector2(50, 96)
+
+[sub_resource type="RectangleShape2D" id="Shape_punch"]
+size = Vector2(56, 30)
+
+[sub_resource type="RectangleShape2D" id="Shape_charge"]
+size = Vector2(60, 90)
+
+[node name="Kade" type="CharacterBody2D" node_paths=PackedStringArray("face_parts", "state_machine", "hurtbox", "sprite", "vision", "alert_label", "prompt_label")]
+collision_layer = 4
+collision_mask = 1
+script = ExtResource("1_boss")
+max_health = 300.0
+stagger_threshold = 999.0
+tranquilizer_immune = true
+can_be_taken_down = false
+start_facing = -1
+body_color = Color(0.32, 0.34, 0.4, 1)
+face_parts = [NodePath("Sprite/Arm"), NodePath("Sprite/Visor")]
+state_machine = NodePath("StateMachine")
+hurtbox = NodePath("Hurtbox")
+sprite = NodePath("Sprite")
+vision = NodePath("VisionCone")
+alert_label = NodePath("AlertLabel")
+prompt_label = NodePath("PromptLabel")
+
+[node name="VisionCone" type="Node2D" parent="."]
+visible = false
+position = Vector2(0, -80)
+script = ExtResource("2_vision")
+
+[node name="Sprite" type="ColorRect" parent="."]
+offset_left = -25.0
+offset_top = -96.0
+offset_right = 25.0
+mouse_filter = 2
+color = Color(0.32, 0.34, 0.4, 1)
+
+[node name="Arm" type="ColorRect" parent="Sprite"]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 30.0
+offset_right = 46.0
+offset_bottom = 70.0
+mouse_filter = 2
+color = Color(0.35, 0.85, 1, 1)
+
+[node name="Visor" type="ColorRect" parent="Sprite"]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 10.0
+offset_right = 46.0
+offset_bottom = 18.0
+mouse_filter = 2
+color = Color(1, 0.25, 0.2, 1)
+
+[node name="CrateProp" type="ColorRect" parent="."]
+visible = false
+offset_left = -24.0
+offset_top = -150.0
+offset_right = 24.0
+offset_bottom = -102.0
+mouse_filter = 2
+color = Color(0.55, 0.38, 0.2, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -48)
+shape = SubResource("Shape_body")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("3_hurtbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -48)
+shape = SubResource("Shape_body")
+
+[node name="PunchHitbox" type="Area2D" parent="."]
+position = Vector2(48, -50)
+collision_layer = 16
+collision_mask = 2
+script = ExtResource("4_hitbox")
+hit_stop_frames = 6
+shake_strength = 5.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PunchHitbox"]
+shape = SubResource("Shape_punch")
+
+[node name="Slash" type="ColorRect" parent="PunchHitbox"]
+offset_left = -28.0
+offset_top = -15.0
+offset_right = 28.0
+offset_bottom = 15.0
+mouse_filter = 2
+color = Color(0.35, 0.85, 1, 0.5)
+
+[node name="ChargeHitbox" type="Area2D" parent="."]
+position = Vector2(14, -48)
+collision_layer = 16
+collision_mask = 2
+script = ExtResource("4_hitbox")
+hit_stop_frames = 6
+shake_strength = 6.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ChargeHitbox"]
+shape = SubResource("Shape_charge")
+
+[node name="Glow" type="ColorRect" parent="ChargeHitbox"]
+offset_left = -30.0
+offset_top = -45.0
+offset_right = 30.0
+offset_bottom = 45.0
+mouse_filter = 2
+color = Color(1, 0.55, 0.1, 0.3)
+
+[node name="AlertLabel" type="Label" parent="."]
+offset_left = -30.0
+offset_top = -134.0
+offset_right = 30.0
+offset_bottom = -104.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PromptLabel" type="Label" parent="."]
+visible = false
+offset_left = -30.0
+offset_top = -160.0
+offset_right = 30.0
+offset_bottom = -136.0
+
+[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("initial_state")]
+script = ExtResource("5_state_machine")
+initial_state = NodePath("Wait")
+
+[node name="Wait" type="Node" parent="StateMachine"]
+script = ExtResource("6_wait")
+
+[node name="Approach" type="Node" parent="StateMachine"]
+script = ExtResource("7_approach")
+
+[node name="Charge" type="Node" parent="StateMachine" node_paths=PackedStringArray("hitbox")]
+script = ExtResource("8_charge")
+hitbox = NodePath("../../ChargeHitbox")
+
+[node name="Punch" type="Node" parent="StateMachine" node_paths=PackedStringArray("hitbox")]
+script = ExtResource("9_punch")
+hitbox = NodePath("../../PunchHitbox")
+
+[node name="Slam" type="Node" parent="StateMachine"]
+script = ExtResource("10_slam")
+shockwave_scene = ExtResource("15_wave")
+
+[node name="Throw" type="Node" parent="StateMachine" node_paths=PackedStringArray("crate_prop")]
+script = ExtResource("11_throw")
+crate_scene = ExtResource("16_crate")
+crate_prop = NodePath("../../CrateProp")
+
+[node name="Stunned" type="Node" parent="StateMachine"]
+script = ExtResource("12_stunned")
+
+[node name="GuardOpen" type="Node" parent="StateMachine"]
+script = ExtResource("12_stunned")
+duration = 1.2
+icon = "!"
+icon_color = Color(0.5, 1, 1, 1)
+
+[node name="PhaseShift" type="Node" parent="StateMachine"]
+script = ExtResource("13_phase")
+
+[node name="Dead" type="Node" parent="StateMachine"]
+script = ExtResource("14_defeated")

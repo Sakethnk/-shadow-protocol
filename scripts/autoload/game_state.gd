@@ -27,6 +27,8 @@ var codex_entries: Array[String] = []
 var gadget_charges: Dictionary = {}
 ## Codex entries unlocked during the current mission, for the debrief quiz.
 var mission_codex: Array[String] = []
+## Intel collected during the current mission, for the mission rating.
+var mission_intel: Array[String] = []
 
 
 func _ready() -> void:
@@ -45,6 +47,7 @@ func reset_progress() -> void:
 	codex_entries.clear()
 	gadget_charges.clear()
 	mission_codex.clear()
+	mission_intel.clear()
 
 
 func set_flag(flag: String, value: Variant = true) -> void:
@@ -71,6 +74,8 @@ func collect_intel(id: String) -> bool:
 	if id == "" or collected_intel.has(id):
 		return false
 	collected_intel.append(id)
+	if not mission_intel.has(id):
+		mission_intel.append(id)
 	entry_unlocked.emit(&"intel", id, get_entry(&"intel", id).get("title", id))
 	return true
 

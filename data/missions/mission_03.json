@@ -1,0 +1,60 @@
+{
+	"id": "mission_03",
+	"order": 3,
+	"number": "Mission 3",
+	"name": "Iron Harbor",
+	"city": "Rotterdam, the Netherlands",
+	"time": "Night",
+	"summary": "SOVEREIGN's hidden GPU shipments lead to a front company at the Rotterdam docks. Find out who is buying them, and get past the enforcer Viktor Kade.",
+	"goal": "Find out who is buying the GPU shipments moving through Kestrel Freight.",
+	"scene": "res://scenes/levels/mission_03.tscn",
+	"unlocked_by_default": true,
+	"flag_prefix": "m3_",
+	"par_time": 900,
+	"start_gadgets": {
+		"noise_coin": 5
+	},
+	"intel": [
+		"m3_key_sheet",
+		"m3_crane_log",
+		"m3_kade_file"
+	],
+	"objectives": [
+		{
+			"id": "warehouse",
+			"text": "Get into the warehouse"
+		},
+		{
+			"id": "sneak",
+			"text": "Get past the guard and the camera, and find the key sheet"
+		},
+		{
+			"id": "yard",
+			"text": "Cross the container yard"
+		},
+		{
+			"id": "floor",
+			"text": "Get through the warehouse floor"
+		},
+		{
+			"id": "catwalks",
+			"text": "Cross the catwalks"
+		},
+		{
+			"id": "office",
+			"text": "Decode the manifest on the office computer"
+		},
+		{
+			"id": "escape",
+			"text": "Escape across the containers to the crane"
+		},
+		{
+			"id": "kade",
+			"text": "Defeat Viktor Kade"
+		},
+		{
+			"id": "chip",
+			"text": "Take Kade's data chip"
+		}
+	]
+}

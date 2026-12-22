@@ -43,6 +43,8 @@ var guards_wary: bool = false
 var takedown_counts: Dictionary[StringName, int] = {}
 
 var _since_seen: float = 0.0
+## True during story alarms: Awareness doesn't drop until release_hold() or a reset.
+var _held: bool = false
 var _lines: Dictionary = {}
 var _last_line: String = ""
 
@@ -54,7 +56,7 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	_since_seen += delta
-	if _since_seen >= decay_delay and awareness > 0.0:
+	if not _held and _since_seen >= decay_delay and awareness > 0.0:
 		_set_awareness(awareness - decay_rate * delta)
 
 
@@ -62,14 +64,29 @@ func _physics_process(delta: float) -> void:
 func reset_mission() -> void:
 	takedown_counts.clear()
 	guards_wary = false
+	_held = false
 	_since_seen = decay_delay
 	_set_awareness(0.0)
 
 
 ## Respawn at a checkpoint: Awareness back to 0 (learned habits are kept).
 func reset_awareness() -> void:
+	_held = false
 	_since_seen = decay_delay
 	_set_awareness(0.0)
+
+
+## Story moments: jump straight to a value (crossing thresholds reacts as usual, with spot as
+## Hunt's last seen position). hold = true keeps it there until release_hold().
+func force_awareness(value: float, spot: Vector2, hold: bool = false) -> void:
+	last_seen_position = spot
+	_since_seen = 0.0
+	_held = hold
+	_set_awareness(value)
+
+
+func release_hold() -> void:
+	_held = false
 
 
 ## Called by cameras each frame they see Hunt. amount is already multiplied by delta.
@@ -129,6 +146,7 @@ func _react(threshold: float) -> void:
 			nearest.investigate(last_seen_position)
 		speak(&"lockdown")
 	elif threshold == alert_threshold:
+		MissionStats.record_detection()
 		for guard: Enemy in _living_guards():
 			guard.raise_alarm(last_seen_position)
 		speak(&"alert")

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/ui/hud.gd" id="1_hud"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="2_pause"]
+[ext_resource type="Script" path="res://scripts/ui/objective_arrow.gd" id="3_arrow"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBox_bar_bg"]
 bg_color = Color(0.05, 0.05, 0.08, 0.85)
@@ -17,7 +18,7 @@ bg_color = Color(0.3, 0.85, 0.4, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBox_awareness_fill"]
 bg_color = Color(0.25, 0.55, 1, 1)
 
-[node name="HUD" type="CanvasLayer" node_paths=PackedStringArray("health_bar", "health_label", "awareness_bar", "line_label", "weapon_label", "ammo_label", "refusal_label", "toast_label")]
+[node name="HUD" type="CanvasLayer" node_paths=PackedStringArray("health_bar", "health_label", "awareness_bar", "line_label", "weapon_label", "ammo_label", "refusal_label", "toast_label", "coin_label", "objective_panel", "objective_label", "objective_arrow")]
 script = ExtResource("1_hud")
 health_bar = NodePath("Panel/HealthBar")
 health_label = NodePath("Panel/HealthLabel")
@@ -27,6 +28,20 @@ weapon_label = NodePath("Panel/WeaponLabel")
 ammo_label = NodePath("Panel/AmmoLabel")
 refusal_label = NodePath("Panel/RefusalLabel")
 toast_label = NodePath("ToastLabel")
+coin_label = NodePath("Panel/CoinLabel")
+objective_panel = NodePath("Objective")
+objective_label = NodePath("Objective/Text")
+objective_arrow = NodePath("ObjectiveArrow")
+
+[node name="ObjectiveArrow" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3_arrow")
 
 [node name="Panel" type="Control" parent="."]
 layout_mode = 3
@@ -98,6 +113,45 @@ theme_override_colors/font_color = Color(1, 0.75, 0.3, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 13
+
+[node name="CoinLabel" type="Label" parent="Panel"]
+layout_mode = 0
+offset_top = 94.0
+offset_right = 220.0
+offset_bottom = 116.0
+theme_override_colors/font_color = Color(1, 0.85, 0.35, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 14
+
+[node name="Objective" type="VBoxContainer" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -330.0
+offset_top = 14.0
+offset_right = -16.0
+offset_bottom = 74.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="Title" type="Label" parent="Objective"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.3, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 13
+text = "OBJECTIVE"
+horizontal_alignment = 2
+
+[node name="Text" type="Label" parent="Objective"]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 2
+autowrap_mode = 3
 
 [node name="Sovereign" type="Control" parent="."]
 layout_mode = 3

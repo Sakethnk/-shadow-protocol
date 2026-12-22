@@ -17,5 +17,7 @@ func physics_update(delta: float) -> void:
 	player.apply_gravity(delta)
 	player.move_horizontal(delta, player.run_speed, player.air_acceleration)
 
+	if try_air_grapple():
+		return
 	if player.velocity.y >= 0.0:
 		transition_requested.emit(&"Fall")

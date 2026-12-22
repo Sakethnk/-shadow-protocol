@@ -1,5 +1,6 @@
 extends CanvasLayer
-## Pause menu (Esc / Start): Resume, Codex, Settings, Restart from checkpoint, Quit to desktop.
+## Pause menu (Esc / Start): Resume, Codex, Settings, Restart from checkpoint, Restart mission (from the
+## beginning, press twice to confirm), Main menu, Quit to desktop.
 ## Settings: language, help language (for "Explain in my language"), puzzle difficulty, master volume,
 ## fullscreen and erasing the save. Works with mouse, keyboard and gamepad.
 ## Doesn't open while something else has paused the game (conversation, puzzle, quiz).
@@ -13,7 +14,10 @@ extends CanvasLayer
 @export var codex_button: Button
 @export var settings_button: Button
 @export var restart_button: Button
+@export var restart_mission_button: Button
+@export var menu_button: Button
 @export var quit_button: Button
+@export_file("*.tscn") var main_menu_scene: String = "res://scenes/ui/main_menu.tscn"
 @export var volume_slider: HSlider
 @export var fullscreen_check: CheckButton
 @export var erase_button: Button
@@ -26,6 +30,8 @@ extends CanvasLayer
 
 var _erase_armed: bool = false
 var _erase_text: String = ""
+var _restart_mission_armed: bool = false
+var _restart_mission_text: String = ""
 
 
 func _ready() -> void:
@@ -35,6 +41,8 @@ func _ready() -> void:
 	codex_button.pressed.connect(_open_codex)
 	settings_button.pressed.connect(_open_settings)
 	restart_button.pressed.connect(_restart)
+	restart_mission_button.pressed.connect(_on_restart_mission_pressed)
+	menu_button.pressed.connect(_go_to_main_menu)
 	quit_button.pressed.connect(get_tree().quit)
 	settings_back_button.pressed.connect(_show_main)
 	volume_slider.step = volume_step
@@ -47,6 +55,7 @@ func _ready() -> void:
 	difficulty_option.item_selected.connect(_on_difficulty_selected)
 	Localization.language_changed.connect(_on_language_changed)
 	_erase_text = erase_button.text
+	_restart_mission_text = restart_mission_button.text
 
 
 func open() -> void:
@@ -75,6 +84,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _show_main() -> void:
+	_disarm_restart_mission()
 	main_panel.visible = true
 	settings_panel.visible = false
 	codex_menu.visible = false
@@ -134,6 +144,12 @@ func _restart() -> void:
 	SaveSystem.restart_from_checkpoint()
 
 
+func _go_to_main_menu() -> void:
+	close()
+	MissionFlow.stop()
+	get_tree().change_scene_to_file(main_menu_scene)
+
+
 func _on_volume_changed(value: float) -> void:
 	SaveSystem.set_setting("master_volume", value)
 
@@ -151,3 +167,30 @@ func _on_erase_pressed() -> void:
 	_erase_armed = false
 	SaveSystem.erase_save()
 	erase_button.text = JsonData.ui("erase_done")
+
+
+## First press asks for confirmation; the second clears this level's checkpoint and mission flags and
+## reloads it, so the mission starts again from the start screen.
+func _on_restart_mission_pressed() -> void:
+	if not _restart_mission_armed:
+		_restart_mission_armed = true
+		restart_mission_button.text = JsonData.ui("pause_restart_mission_confirm")
+		return
+	var scene_path: String = get_tree().current_scene.scene_file_path
+	var found: String = ""
+	for mission: Dictionary in MissionFlow.list_missions():
+		if str(mission.get("scene", "")) == scene_path:
+			found = str(mission.get("id", ""))
+	if found != "":
+		MissionFlow.prepare(found, true)
+	else:
+		SaveSystem.clear_checkpoint_for(scene_path)
+		SaveSystem.save_game()
+	MissionFlow.stop()
+	close()
+	get_tree().change_scene_to_file(scene_path)
+
+
+func _disarm_restart_mission() -> void:
+	_restart_mission_armed = false
+	restart_mission_button.text = _restart_mission_text

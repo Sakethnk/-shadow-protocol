@@ -1,0 +1,11 @@
+{
+	"style": "earpiece",
+	"explain_en": "A guard and a camera both watch the floor ahead, so you can't walk past them. Jump onto the dark shelf and crouch (S) so nobody sees you. Turn back to the left and press Q to throw a noise coin the way you came. The guard leaves his post to check the sound, and this camera turns toward sounds too. Then drop down on the right and sneak past. Hold Ctrl to walk silently.",
+	"explain_te": "ఒక కాపలాదారు, ఒక కెమెరా ముందున్న నేలను చూస్తున్నాయి, అందుకే మీరు వాటి ముందు నుండి నడవలేరు. చీకటిగా ఉన్న అర (షెల్ఫ్) మీదికి దూకి S తో వంగండి, అప్పుడు ఎవరూ చూడలేరు. ఎడమ వైపుకు తిరిగి Q నొక్కి, మీరు వచ్చిన దారిలోకి శబ్దం చేసే నాణేన్ని విసరండి. కాపలాదారు ఆ శబ్దం చూడటానికి తన చోటు వదిలి వెళ్తాడు, ఈ కెమెరా కూడా శబ్దం వైపు తిరుగుతుంది. అప్పుడు కుడి వైపు కిందికి దిగి మెల్లగా దాటి వెళ్లండి. శబ్దం లేకుండా నడవడానికి Ctrl నొక్కి పట్టండి.",
+	"explain_hi": "एक पहरेदार और एक कैमरा, दोनों आगे के फ़र्श पर नज़र रखे हैं, इसलिए आप उनके सामने से नहीं निकल सकते। अँधेरी शेल्फ़ पर कूदिए और S से झुक जाइए, ताकि कोई आपको न देखे। बाईं ओर मुड़िए और Q दबाकर आवाज़ करने वाला सिक्का उसी रास्ते पर फेंकिए जिससे आप आए। पहरेदार आवाज़ देखने के लिए अपनी जगह छोड़ देगा, और यह कैमरा भी आवाज़ की तरफ़ मुड़ता है। फिर दाईं ओर नीचे उतरिए और चुपके से निकल जाइए। बिना आवाज़ चलने के लिए Ctrl दबाए रखिए।",
+	"lines": [
+		{ "speaker": "Patch", "text": "Camera on the ceiling, guard on the floor. You won't walk past both of them." },
+		{ "speaker": "Patch", "text": "Get up on that dark shelf and crouch. Then turn around and throw a noise coin back the way you came. Q throws it." },
+		{ "speaker": "Patch", "text": "The guard will leave his post to check the noise, and this camera turns toward sounds too. Then drop down and slip past." }
+	]
+}
